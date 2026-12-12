@@ -168,30 +168,29 @@ out yeo "\n\rRambler's slash misses the lizard.\n\r\n\r<29hp 102m 106mv> \xff\xf
 out ram "Your slash misses the lizard.\n\rThe lizard is in excellent condition. \n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51915 4fc7cf4e
 step 50 "@pulse until 400 is DEAD!!"
-pulses 54
-out god "\n\rThe lizard's bite misses Rambler.\n\rRambler's slash misses the lizard.\n\rThe duck's peck misses the lizard.\n\rYeoman's slash mauls the lizard.\n\rYeoman's slash mauls the lizard.\n\r\n\r<100hp 100m 100mv> \xff\xf9\n\rThe lizard's bite misses Rambler.\n\rThe duck's peck misses the lizard.\n\rRambler's slash hits the lizard.\n\rYeoman's slash hits the lizard.\n\r\n\r<100hp 100m 100mv> \xff\xf9\n\rThe lizard's bite misses Rambler.\n\rThe lizard screams and attacks!\n\rThe lizard's bite misses Yeoman.\n\rThe lizard's bite misses Yeoman.\n\rThe duck's peck misses the lizard.\n\rRambler's slash misses the lizard.\n\rYeoman's slash misses the lizard.\n\r\n\r<100hp 100m 100mv> \xff\xf9\n\rThe lizard's bite misses Rambler.\n\rThe lizard's bite misses Yeoman.\n\rThe duck's peck grazes the lizard.\n\rRambler's slash misses the lizard.\n\rYeoman's slash misses the lizard.\n\r\n\r<100hp 100m 100mv> \xff\xf9\n\rThe lizard's bite misses Rambler.\n\rThe lizard's bite misses Yeoman.\n\rThe duck's peck misses the lizard.\n\rRambler's slash decimates the lizard.\n\rThe lizard is DEAD!!\n\rRambler is zapped by wild flowers.\n\rThe lizard's leg is sliced from her dead body.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+pulses 30
+out god "\n\rThe lizard's bite misses Rambler.\n\rRambler's slash misses the lizard.\n\rThe duck's peck misses the lizard.\n\rYeoman's slash mauls the lizard.\n\rYeoman's slash mauls the lizard.\n\r\n\r<100hp 100m 100mv> \xff\xf9\n\rThe lizard's bite misses Rambler.\n\rThe duck's peck misses the lizard.\n\rRambler's slash hits the lizard.\n\rYeoman's slash hits the lizard.\n\r\n\r<100hp 100m 100mv> \xff\xf9\n\rThe lizard's bite misses Rambler.\n\rThe lizard screams and attacks!\n\rThe lizard's bite misses Yeoman.\n\rThe lizard's bite grazes Yeoman.\n\rThe lizard screams and attacks!\n\rThe lizard's bite grazes Yeoman.\n\rThe duck's peck scratches the lizard.\n\rRambler's slash misses the lizard.\n\rYeoman's slash decimates the lizard.\n\rThe lizard is DEAD!!\n\rRambler is zapped by wild flowers.\n\rYeoman is zapped by wild flowers.\n\rThe lizard spills her guts all over the floor.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 out dec "\n\rYou hear something's death cry.\n\r\n\r<29hp 102m 105mv> \xff\xf9"
-out yeo "\n\rThe lizard's bite misses Rambler.\n\rRambler's slash misses the lizard.\n\rThe duck's peck misses the lizard.\n\rYour slash mauls the lizard.\n\rYour slash mauls the lizard.\n\rThe lizard has some big nasty wounds and scratches. \n\r\n\r<29hp 102m 106mv> \xff\xf9\n\rThe lizard's bite misses Rambler.\n\rThe duck's peck misses the lizard.\n\rRambler's slash hits the lizard.\n\rYour slash hits the lizard.\n\rThe lizard looks pretty hurt. \n\r\n\r<29hp 102m 106mv> \xff\xf9\n\rThe lizard's bite misses Rambler.\n\rThe lizard screams and attacks!\n\rThe lizard's bite misses you.\n\rThe lizard's bite misses you.\n\rThe duck's peck misses the lizard.\n\rRambler's slash misses the lizard.\n\rYour slash misses the lizard.\n\rThe lizard looks pretty hurt. \n\r\n\r<29hp 102m 106mv> \xff\xf9\n\rThe lizard's bite misses Rambler.\n\rThe lizard's bite misses you.\n\rThe duck's peck grazes the lizard.\n\rRambler's slash misses the lizard.\n\rYour slash misses the lizard.\n\rThe lizard is in awful condition. \n\r\n\r<29hp 102m 106mv> \xff\xf9\n\rThe lizard's bite misses Rambler.\n\rThe lizard's bite misses you.\n\rThe duck's peck misses the lizard.\n\rRambler's slash decimates the lizard.\n\rThe lizard is DEAD!!\n\rRambler is zapped by wild flowers.\n\rYou receive 21 experience points.\n\rThe lizard's leg is sliced from her dead body.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out ram "\n\rThe lizard's bite misses you.\n\rYour slash misses the lizard.\n\rThe duck's peck misses the lizard.\n\rYeoman's slash mauls the lizard.\n\rYeoman's slash mauls the lizard.\n\rThe lizard has some big nasty wounds and scratches. \n\r\n\r<29hp 102m 106mv> \xff\xf9\n\rThe lizard's bite misses you.\n\rThe duck's peck misses the lizard.\n\rYour slash hits the lizard.\n\rYeoman's slash hits the lizard.\n\rThe lizard looks pretty hurt. \n\r\n\r<29hp 102m 106mv> \xff\xf9\n\rThe lizard's bite misses you.\n\rThe lizard screams and attacks!\n\rThe lizard's bite misses Yeoman.\n\rThe lizard's bite misses Yeoman.\n\rThe duck's peck misses the lizard.\n\rYour slash misses the lizard.\n\rYeoman's slash misses the lizard.\n\rThe lizard looks pretty hurt. \n\r\n\r<29hp 102m 106mv> \xff\xf9\n\rThe lizard's bite misses you.\n\rThe lizard's bite misses Yeoman.\n\rThe duck's peck grazes the lizard.\n\rYour slash misses the lizard.\n\rYeoman's slash misses the lizard.\n\rThe lizard is in awful condition. \n\r\n\r<29hp 102m 106mv> \xff\xf9\n\rThe lizard's bite misses you.\n\rThe lizard's bite misses Yeoman.\n\rThe duck's peck misses the lizard.\n\rYour slash decimates the lizard.\n\rThe lizard is DEAD!!\n\rYou receive 40 experience points.\n\rYou are zapped by wild flowers.\n\rThe lizard's leg is sliced from her dead body.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-rng 52422 ff858dc6
+out yeo "\n\rThe lizard's bite misses Rambler.\n\rRambler's slash misses the lizard.\n\rThe duck's peck misses the lizard.\n\rYour slash mauls the lizard.\n\rYour slash mauls the lizard.\n\rThe lizard has some big nasty wounds and scratches. \n\r\n\r<29hp 102m 106mv> \xff\xf9\n\rThe lizard's bite misses Rambler.\n\rThe duck's peck misses the lizard.\n\rRambler's slash hits the lizard.\n\rYour slash hits the lizard.\n\rThe lizard looks pretty hurt. \n\r\n\r<29hp 102m 106mv> \xff\xf9\n\rThe lizard's bite misses Rambler.\n\rThe lizard screams and attacks!\n\rThe lizard's bite misses you.\n\rThe lizard's bite grazes you.\n\rThe lizard screams and attacks!\n\rThe lizard's bite grazes you.\n\rThe duck's peck scratches the lizard.\n\rRambler's slash misses the lizard.\n\rYour slash decimates the lizard.\n\rThe lizard is DEAD!!\n\rRambler is zapped by wild flowers.\n\rYou receive 20 experience points.\n\rYou are zapped by wild flowers.\n\rThe lizard spills her guts all over the floor.\n\r\n\r<25hp 102m 106mv> \xff\xf9"
+out ram "\n\rThe lizard's bite misses you.\n\rYour slash misses the lizard.\n\rThe duck's peck misses the lizard.\n\rYeoman's slash mauls the lizard.\n\rYeoman's slash mauls the lizard.\n\rThe lizard has some big nasty wounds and scratches. \n\r\n\r<29hp 102m 106mv> \xff\xf9\n\rThe lizard's bite misses you.\n\rThe duck's peck misses the lizard.\n\rYour slash hits the lizard.\n\rYeoman's slash hits the lizard.\n\rThe lizard looks pretty hurt. \n\r\n\r<29hp 102m 106mv> \xff\xf9\n\rThe lizard's bite misses you.\n\rThe lizard screams and attacks!\n\rThe lizard's bite misses Yeoman.\n\rThe lizard's bite grazes Yeoman.\n\rThe lizard screams and attacks!\n\rThe lizard's bite grazes Yeoman.\n\rThe duck's peck scratches the lizard.\n\rYour slash misses the lizard.\n\rYeoman's slash decimates the lizard.\n\rThe lizard is DEAD!!\n\rYou receive 52 experience points.\n\rYou are zapped by wild flowers.\n\rYeoman is zapped by wild flowers.\n\rThe lizard spills her guts all over the floor.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+rng 52092 5310e838
 step 51 "@state"
 state room 3001 light 2 people mob mob mob player player player mob
 state exit 0 to 3054 info 0 key -1
 state exit 2 to 3005 info 0 key -1
 state exit 4 to 3700 info 0 key 0
-state char mob 3710 pos 8 hit 24/24 mana 100/100 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 1048641 affected_by 0 train 0 on 0 stats 10 11 11 11 11
+state char mob 3710 pos 7 hit 24/24 mana 100/100 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 1048641 affected_by 0 train 0 on 0 stats 10 11 11 11 11
 state char mob 3710 pos 7 hit 22/22 mana 100/100 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 1048641 affected_by 0 train 0 on 0 stats 10 11 11 11 11
 state char mob 3124 pos 8 hit 11/11 mana 100/100 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 1048641 affected_by 135004160 train 0 on 0 stats 10 11 11 11 11
-state char Rambler 2 pos 8 hit 29/29 mana 102/102 move 106/106 wait 0 daze 0 exp 2128 gold 0 silver 0 act 65544 affected_by 0 train 1 on 0 stats 19 13 13 13 13
+state char Rambler 2 pos 8 hit 29/29 mana 102/102 move 106/106 wait 0 daze 0 exp 2140 gold 0 silver 0 act 65544 affected_by 0 train 1 on 0 stats 19 13 13 13 13
 state   obj carried 3162 wear -1 timer 0 cost 500 values 1 0 0 0 0
 state   obj carried 3704 wear 11 timer 0 cost 0 values 1 1 1 0 0
 state   obj carried 3702 wear 16 timer 0 cost 360 values 1 1 6 3 0
 state   obj carried 3703 wear 5 timer 0 cost 0 values 1 1 1 0 0
 state   obj carried 3716 wear 0 timer 0 cost 0 values 0 0 197 0 0
-state char Yeoman 5 pos 8 hit 29/29 mana 102/102 move 106/106 wait 0 daze 0 exp 2109 gold 0 silver 0 act 65540 affected_by 0 train 1 on 0 stats 19 13 13 13 13
+state char Yeoman 5 pos 8 hit 25/29 mana 102/102 move 106/106 wait 0 daze 0 exp 2108 gold 0 silver 0 act 65540 affected_by 0 train 1 on 0 stats 19 13 13 13 13
 state   affect 3 level 20 duration 26 location 24 modifier -2 bitvector 0
 state   affect 3 level 20 duration 26 location 18 modifier 2 bitvector 0
-state   obj carried 304 wear 6 timer 0 cost 0 values 0 0 0 0 0
 state   obj carried 3162 wear -1 timer 0 cost 500 values 1 0 0 0 0
 state   obj carried 3704 wear 11 timer 0 cost 0 values 1 1 1 0 0
 state   obj carried 3702 wear 16 timer 0 cost 360 values 1 1 6 3 0
@@ -201,8 +200,9 @@ state char Smokegod 60 pos 8 hit 100/100 mana 100/100 move 100/100 wait 0 daze 0
 state char mob 3011 pos 8 hit 4000/4000 mana 500/500 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 2621443 affected_by 35652140 train 0 on 0 stats 27 21 22 24 25
 state   affect 56 level 45 duration -1 location 2 modifier 4 bitvector 2097152
 state   obj carried 3005 wear 16 timer 0 cost 5600 values 1 4 10 21 48
-state obj floor 10 wear -1 timer 5 cost 0 values 0 0 0 1 0
-state obj floor 15 wear -1 timer 4 cost 0 values 20 20 0 0 0
+state obj floor 10 wear -1 timer 6 cost 0 values 0 0 0 1 0
+state obj floor 16 wear -1 timer 6 cost 0 values 5 5 0 1 0
+state obj floor 304 wear -1 timer 0 cost 0 values 0 0 0 0 0
 state obj floor 304 wear -1 timer 0 cost 0 values 0 0 0 0 0
 state room 3005 light 1 people player
 state exit 0 to 3001 info 0 key -1
@@ -217,36 +217,35 @@ state   obj carried 3702 wear 16 timer 0 cost 360 values 1 1 6 3 0
 state   obj carried 3703 wear 5 timer 0 cost 0 values 1 1 1 0 0
 state   obj carried 3716 wear 0 timer 0 cost 0 values 0 0 197 0 0
 state obj floor 3135 wear -1 timer 0 cost 0 values 0 0 0 0 0
-rng 52422 ff858dc6
+rng 52092 5310e838
 step 52 "kill lizard"
-out god "\n\rRambler's slash injures the lizard.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
-out yeo "\n\rRambler's slash injures the lizard.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out ram "Your slash injures the lizard.\n\rThe lizard has some small wounds and bruises. \n\r\n\r<29hp 102m 106mv> \xff\xf9"
-rng 52434 f392a97b
+out god "\n\rRambler's slash hits the lizard.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out yeo "\n\rRambler's slash hits the lizard.\n\r\n\r<25hp 102m 106mv> \xff\xf9"
+out ram "Your slash hits the lizard.\n\rThe lizard has some small wounds and bruises. \n\r\n\r<29hp 102m 106mv> \xff\xf9"
+rng 52103 a772aac9
 step 53 "@pulse until 400 is DEAD!!"
-pulses 59
-out god "\n\rThe lizard's bite misses Rambler.\n\rThe lizard's bite misses Yeoman.\n\rRambler's slash wounds the lizard.\n\rThe duck's peck misses the lizard.\n\rYeoman's slash wounds the lizard.\n\r\n\r<100hp 100m 100mv> \xff\xf9\n\rThe lizard's bite misses Rambler.\n\rThe duck's peck misses the lizard.\n\rRambler's slash decimates the lizard.\n\rYeoman's slash misses the lizard.\n\r\n\r<100hp 100m 100mv> \xff\xf9\n\rThe lizard's bite misses Rambler.\n\rThe lizard's bite misses Yeoman.\n\rThe duck's peck grazes the lizard.\n\rRambler's slash hits the lizard.\n\rYeoman's slash hits the lizard.\n\r\n\r<100hp 100m 100mv> \xff\xf9\n\rThe lizard's bite grazes Rambler.\n\rThe lizard's bite scratches Yeoman.\n\rThe duck's peck misses the lizard.\n\rRambler's slash misses the lizard.\n\rYeoman's slash decimates the lizard.\n\r\n\r<100hp 100m 100mv> \xff\xf9\n\rThe lizard's bite misses Rambler.\n\rThe lizard's bite misses Yeoman.\n\rThe duck's peck misses the lizard.\n\rRambler's slash hits the lizard.\n\rThe lizard is DEAD!!\n\rThe lizard's severed head plops on the ground.\n\rYeoman's slash mauls the lizard.\n\rThe duck's peck misses the lizard.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+pulses 35
+out god "\n\rThe lizard's bite misses Yeoman.\n\rThe lizard's bite hits Yeoman.\n\rRambler's slash injures the lizard.\n\rThe duck's peck misses the lizard.\n\rYeoman's slash hits the lizard.\n\r\n\r<100hp 100m 100mv> \xff\xf9\n\rThe lizard's bite grazes Yeoman.\n\rThe lizard's bite misses Yeoman.\n\rThe duck's peck hits the lizard.\n\rRambler's slash misses the lizard.\n\rYeoman's slash mauls the lizard.\n\r\n\r<100hp 100m 100mv> \xff\xf9\n\rThe lizard's bite misses Yeoman.\n\rThe lizard's bite hits Yeoman.\n\rThe duck's peck misses the lizard.\n\rRambler's slash injures the lizard.\n\rThe lizard is DEAD!!\n\rThe lizard's heart is torn from her chest.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 out dec "\n\rYou hear something's death cry.\n\r\n\r<29hp 102m 105mv> \xff\xf9"
-out yeo "\n\rThe lizard's bite misses Rambler.\n\rThe lizard's bite misses you.\n\rRambler's slash wounds the lizard.\n\rThe duck's peck misses the lizard.\n\rYour slash wounds the lizard.\n\rThe lizard has some small wounds and bruises. \n\r\n\r<29hp 102m 106mv> \xff\xf9\n\rThe lizard's bite misses Rambler.\n\rYou block the lizard's attack with your shield.\n\rThe duck's peck misses the lizard.\n\rRambler's slash decimates the lizard.\n\rYour slash misses the lizard.\n\rThe lizard has some small wounds and bruises. \n\r\n\r<29hp 102m 106mv> \xff\xf9\n\rThe lizard's bite misses Rambler.\n\rThe lizard's bite misses you.\n\rThe duck's peck grazes the lizard.\n\rRambler's slash hits the lizard.\n\rYour slash hits the lizard.\n\rThe lizard has quite a few wounds. \n\r\n\r<29hp 102m 106mv> \xff\xf9\n\rThe lizard's bite grazes Rambler.\n\rThe lizard's bite scratches you.\n\rThe duck's peck misses the lizard.\n\rRambler's slash misses the lizard.\n\rYour slash decimates the lizard.\n\rThe lizard has some big nasty wounds and scratches. \n\r\n\r<28hp 102m 106mv> \xff\xf9\n\rThe lizard's bite misses Rambler.\n\rThe lizard's bite misses you.\n\rThe duck's peck misses the lizard.\n\rRambler's slash hits the lizard.\n\rThe lizard is DEAD!!\n\rYou receive 25 experience points.\n\rThe lizard's severed head plops on the ground.\n\rYour slash mauls the lizard.\n\rThe duck's peck misses the lizard.\n\rThe lizard is in awful condition. \n\r\n\r<28hp 102m 106mv> \xff\xf9"
-out ram "\n\rThe lizard's bite misses you.\n\rThe lizard's bite misses Yeoman.\n\rYour slash wounds the lizard.\n\rThe duck's peck misses the lizard.\n\rYeoman's slash wounds the lizard.\n\rThe lizard has quite a few wounds. \n\r\n\r<29hp 102m 106mv> \xff\xf9\n\rThe lizard's bite misses you.\n\rThe duck's peck misses the lizard.\n\rYour slash decimates the lizard.\n\rYeoman's slash misses the lizard.\n\rThe lizard looks pretty hurt. \n\r\n\r<29hp 102m 106mv> \xff\xf9\n\rThe lizard's bite misses you.\n\rThe lizard's bite misses Yeoman.\n\rThe duck's peck grazes the lizard.\n\rYour slash hits the lizard.\n\rYeoman's slash hits the lizard.\n\rThe lizard is in awful condition. \n\r\n\r<29hp 102m 106mv> \xff\xf9\n\rThe lizard's bite grazes you.\n\rThe lizard's bite scratches Yeoman.\n\rThe duck's peck misses the lizard.\n\rYour slash misses the lizard.\n\rYeoman's slash decimates the lizard.\n\rThe lizard is in awful condition. \n\r\n\r<27hp 102m 106mv> \xff\xf9\n\rThe lizard's bite misses you.\n\rThe lizard's bite misses Yeoman.\n\rThe duck's peck misses the lizard.\n\rYour slash hits the lizard.\n\rThe lizard is DEAD!!\n\rYou receive 48 experience points.\n\rThe lizard's severed head plops on the ground.\n\rYeoman's slash mauls the lizard.\n\rThe duck's peck misses the lizard.\n\r\n\r<27hp 102m 106mv> \xff\xf9"
-rng 52719 0a1cad79
+out yeo "\n\rThe lizard's bite misses you.\n\rThe lizard's bite hits you.\n\rRambler's slash injures the lizard.\n\rThe duck's peck misses the lizard.\n\rYour slash hits the lizard.\n\rThe lizard has quite a few wounds. \n\r\n\r<21hp 102m 106mv> \xff\xf9\n\rThe lizard's bite grazes you.\n\rThe lizard's bite misses you.\n\rThe duck's peck hits the lizard.\n\rRambler's slash misses the lizard.\n\rYour slash mauls the lizard.\n\rThe lizard is in awful condition. \n\r\n\r<18hp 102m 106mv> \xff\xf9\n\rThe lizard's bite misses you.\n\rThe lizard's bite hits you.\n\rThe duck's peck misses the lizard.\n\rRambler's slash injures the lizard.\n\rThe lizard is DEAD!!\n\rYou receive 30 experience points.\n\rThe lizard's heart is torn from her chest.\n\r\n\r<14hp 102m 106mv> \xff\xf9"
+out ram "\n\rThe lizard's bite misses Yeoman.\n\rThe lizard's bite hits Yeoman.\n\rYour slash injures the lizard.\n\rThe duck's peck misses the lizard.\n\rYeoman's slash hits the lizard.\n\rThe lizard has quite a few wounds. \n\r\n\r<29hp 102m 106mv> \xff\xf9\n\rThe lizard's bite grazes Yeoman.\n\rThe lizard's bite misses Yeoman.\n\rThe duck's peck hits the lizard.\n\rYour slash misses the lizard.\n\rYeoman's slash mauls the lizard.\n\rThe lizard is in awful condition. \n\r\n\r<29hp 102m 106mv> \xff\xf9\n\rThe lizard's bite misses Yeoman.\n\rThe lizard's bite hits Yeoman.\n\rThe duck's peck misses the lizard.\n\rYour slash injures the lizard.\n\rThe lizard is DEAD!!\n\rYou receive 46 experience points.\n\rThe lizard's heart is torn from her chest.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+rng 52257 58435d45
 step 54 "@state"
 state room 3001 light 2 people mob mob player player player mob
 state exit 0 to 3054 info 0 key -1
 state exit 2 to 3005 info 0 key -1
 state exit 4 to 3700 info 0 key 0
-state char mob 3710 pos 7 hit 1/22 mana 100/100 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 1048641 affected_by 0 train 0 on 0 stats 10 11 11 11 11
-state char mob 3124 pos 7 hit 11/11 mana 100/100 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 1048641 affected_by 135004160 train 0 on 0 stats 10 11 11 11 11
-state char Rambler 2 pos 8 hit 27/29 mana 102/102 move 106/106 wait 0 daze 0 exp 2176 gold 0 silver 0 act 65544 affected_by 0 train 1 on 0 stats 19 13 13 13 13
+state char mob 3710 pos 7 hit 22/22 mana 100/100 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 1048641 affected_by 0 train 0 on 0 stats 10 11 11 11 11
+state char mob 3124 pos 8 hit 11/11 mana 100/100 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 1048641 affected_by 135004160 train 0 on 0 stats 10 11 11 11 11
+state char Rambler 2 pos 8 hit 29/29 mana 102/102 move 106/106 wait 0 daze 0 exp 2186 gold 0 silver 0 act 65544 affected_by 0 train 1 on 0 stats 19 13 13 13 13
 state   obj carried 3162 wear -1 timer 0 cost 500 values 1 0 0 0 0
 state   obj carried 3704 wear 11 timer 0 cost 0 values 1 1 1 0 0
 state   obj carried 3702 wear 16 timer 0 cost 360 values 1 1 6 3 0
 state   obj carried 3703 wear 5 timer 0 cost 0 values 1 1 1 0 0
 state   obj carried 3716 wear 0 timer 0 cost 0 values 0 0 197 0 0
-state char Yeoman 5 pos 7 hit 28/29 mana 102/102 move 106/106 wait 0 daze 0 exp 2134 gold 0 silver 0 act 65540 affected_by 0 train 1 on 0 stats 19 13 13 13 13
+state char Yeoman 5 pos 8 hit 14/29 mana 102/102 move 106/106 wait 0 daze 0 exp 2138 gold 0 silver 0 act 65540 affected_by 0 train 1 on 0 stats 19 13 13 13 13
 state   affect 3 level 20 duration 26 location 24 modifier -2 bitvector 0
 state   affect 3 level 20 duration 26 location 18 modifier 2 bitvector 0
-state   obj carried 304 wear 6 timer 0 cost 0 values 0 0 0 0 0
 state   obj carried 3162 wear -1 timer 0 cost 500 values 1 0 0 0 0
 state   obj carried 3704 wear 11 timer 0 cost 0 values 1 1 1 0 0
 state   obj carried 3702 wear 16 timer 0 cost 360 values 1 1 6 3 0
@@ -257,9 +256,10 @@ state char mob 3011 pos 8 hit 4000/4000 mana 500/500 move 100/100 wait 0 daze 0 
 state   affect 56 level 45 duration -1 location 2 modifier 4 bitvector 2097152
 state   obj carried 3005 wear 16 timer 0 cost 5600 values 1 4 10 21 48
 state obj floor 10 wear -1 timer 3 cost 0 values 0 0 0 1 0
-state obj floor 12 wear -1 timer 7 cost 0 values 0 0 0 0 0
-state obj floor 10 wear -1 timer 5 cost 0 values 0 0 0 1 0
-state obj floor 15 wear -1 timer 4 cost 0 values 20 20 0 0 0
+state obj floor 13 wear -1 timer 5 cost 0 values 16 16 0 0 0
+state obj floor 10 wear -1 timer 6 cost 0 values 0 0 0 1 0
+state obj floor 16 wear -1 timer 6 cost 0 values 5 5 0 1 0
+state obj floor 304 wear -1 timer 0 cost 0 values 0 0 0 0 0
 state obj floor 304 wear -1 timer 0 cost 0 values 0 0 0 0 0
 state room 3005 light 1 people player
 state exit 0 to 3001 info 0 key -1
@@ -274,7 +274,7 @@ state   obj carried 3702 wear 16 timer 0 cost 360 values 1 1 6 3 0
 state   obj carried 3703 wear 5 timer 0 cost 0 values 1 1 1 0 0
 state   obj carried 3716 wear 0 timer 0 cost 0 values 0 0 197 0 0
 state obj floor 3135 wear -1 timer 0 cost 0 values 0 0 0 0 0
-rng 52719 0a1cad79
+rng 52257 58435d45
 step 55 "score"
-out ram "You are Rambler the Recruit, level 2, 17 years old (0 hours).\n\rRace: human  Sex: male  Class: warrior\n\rYou have 27/29 hit, 102/102 mana, 106/106 movement.\n\rYou have 1 practices and 1 training sessions.\n\rYou are carrying 5/47 items with weight 14/230 pounds.\n\rStr: 19(19)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)\n\rYou have scored 2176 exp, and have 0 gold and 0 silver coins.\n\rYou need 824 exp to level.\n\rWimpy set to 0 hit points.\n\rYou are standing.\n\rYou are defenseless against piercing.\n\rYou are defenseless against bashing.\n\rYou are defenseless against slashing.\n\rYou are defenseless against magic.\n\rYou are demonic.\n\r\n\r<27hp 102m 106mv> \xff\xf9"
-rng 52719 0a1cad79
+out ram "You are Rambler the Recruit, level 2, 17 years old (0 hours).\n\rRace: human  Sex: male  Class: warrior\n\rYou have 29/29 hit, 102/102 mana, 106/106 movement.\n\rYou have 1 practices and 1 training sessions.\n\rYou are carrying 5/47 items with weight 14/230 pounds.\n\rStr: 19(19)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)\n\rYou have scored 2186 exp, and have 0 gold and 0 silver coins.\n\rYou need 814 exp to level.\n\rWimpy set to 0 hit points.\n\rYou are standing.\n\rYou are defenseless against piercing.\n\rYou are defenseless against bashing.\n\rYou are defenseless against slashing.\n\rYou are defenseless against magic.\n\rYou are demonic.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+rng 52257 58435d45

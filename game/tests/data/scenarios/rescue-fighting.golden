@@ -1,0 +1,109 @@
+python
+boot seed 20261117 clock 1763400000 updates area
+rng 51872 4ba9daca
+step 1 "@connect god"
+rng 51872 4ba9daca
+step 2 "Smokegod"
+out god "\n\r\n\rTHIS IS A MUD BASED ON.....\n\r\n\r                                ROM Version 2.4 beta\n\r\n\r               Original DikuMUD by Hans Staerfeldt, Katja Nyboe,\n\r               Tom Madsen, Michael Seifert, and Sebastian Hammer\n\r               Based on MERC 2.1 code by Hatchet, Furey, and Kahn\n\r               ROM 2.4 copyright (c) 1993-1998 Russ Taylor\n\r\n\rBy what name do you wish to be known? Password: \xff\xfb\x01"
+rng 51895 7f5599b5
+step 3 "smoke123"
+out god "\n\r\xff\xfc\x01Welcome Immortal!\n\r\n\rYou are responsible for following the laws of immortal behavior. These can\n\rbe found by typing 'help laws' or 'help commandments'.\n\r\n\r* Excessive loading is not allowed, and is grounds for deletion.\n\r\n\r* Asking for promotion is grounds for instant deletion.\n\r\n\r* Type 'help jobs' to get some idea of what you should be doing.\n\r\n\r [Hit Return to continue]\n\r"
+rng 51895 7f5599b5
+step 4 "@return"
+out god "\n\r* You are responsible for knowing the rules (type 'rules').  Ignorance of \n\r  the rules is no excuse.\n\r* Important commands: help, commands, news, notes\n\r* Use the delete command to erase unwanted characters\n\r  \n\r[Hit Return to continue]\n\r"
+rng 51895 7f5599b5
+step 5 "@return"
+out god "\n\rWelcome to QuickMUD-Python.  Please don't feed the mobiles!\n\rThe Temple Of Mota\n\r  You are in the southern end of the temple hall in the Temple of Mota.\n\rThe temple has been constructed from giant marble blocks, eternal in\n\rappearance, and most of the walls are covered by ancient wall paintings\n\rpicturing gods, giants and peasants.\n\r   Large steps lead down through the grand temple gate, descending the huge\n\rmound upon which the temple is built and ends on the temple square below.\n\r   Equally large steps lead UP through a small door into the ENTRANCE to MUD \n\rSCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.\n\rHassan is here, waiting to dispense some justice.\n\r\nNum          Name Unread Description\n\r==== ============ ====== =============================\n\r( 1)      General [   0] General discussion\n\r( 2)        Ideas [   0] Suggestion for improvement\n\r( 3)     Announce [   0] Announcements from Immortals\n\r( 4)         Bugs [   0] Typos, bugs, errors\n\r( 5)     Personal [   0] Personal messages\n\r\n\rYou current board is General.\n\rYou can both read and write on this board.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+rng 51895 7f5599b5
+step 6 "@connect lock"
+rng 51895 7f5599b5
+step 7 "Locksmith"
+out lock "\n\r\n\rTHIS IS A MUD BASED ON.....\n\r\n\r                                ROM Version 2.4 beta\n\r\n\r               Original DikuMUD by Hans Staerfeldt, Katja Nyboe,\n\r               Tom Madsen, Michael Seifert, and Sebastian Hammer\n\r               Based on MERC 2.1 code by Hatchet, Furey, and Kahn\n\r               ROM 2.4 copyright (c) 1993-1998 Russ Taylor\n\r\n\rBy what name do you wish to be known? Password: \xff\xfb\x01"
+rng 51895 7f5599b5
+step 8 "psswrd"
+out lock "\n\r\xff\xfc\x01* You are responsible for knowing the rules (type 'rules').  Ignorance of \n\r  the rules is no excuse.\n\r* Important commands: help, commands, news, notes\n\r* Use the delete command to erase unwanted characters\n\r  \n\r[Hit Return to continue]\n\r"
+rng 51895 7f5599b5
+step 9 "@return"
+out lock "\n\rWelcome to QuickMUD-Python.  Please don't feed the mobiles!\n\rCityguard Head Quarters\n\r  You are inside a tidy office.  A big desk made from dark wood is standing\n\rin the centre of the room.\n\r\nNum          Name Unread Description\n\r==== ============ ====== =============================\n\r( 1)      General [   0] General discussion\n\r( 2)        Ideas [   0] Suggestion for improvement\n\r( 3)     Announce [   0] Announcements from Immortals\n\r( 4)         Bugs [   0] Typos, bugs, errors\n\r( 5)     Personal [   0] Personal messages\n\r\n\rYou current board is General.\n\rYou can both read and write on this board.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+rng 51895 7f5599b5
+step 10 "@return"
+out lock "\n\r<29hp 102m 106mv> \xff\xf9"
+rng 51895 7f5599b5
+step 11 "@connect hero"
+rng 51895 7f5599b5
+step 12 "Heroic"
+out hero "\n\r\n\rTHIS IS A MUD BASED ON.....\n\r\n\r                                ROM Version 2.4 beta\n\r\n\r               Original DikuMUD by Hans Staerfeldt, Katja Nyboe,\n\r               Tom Madsen, Michael Seifert, and Sebastian Hammer\n\r               Based on MERC 2.1 code by Hatchet, Furey, and Kahn\n\r               ROM 2.4 copyright (c) 1993-1998 Russ Taylor\n\r\n\rBy what name do you wish to be known? Password: \xff\xfb\x01"
+rng 51895 7f5599b5
+step 13 "psswrd"
+out hero "\n\r\xff\xfc\x01* You are responsible for knowing the rules (type 'rules').  Ignorance of \n\r  the rules is no excuse.\n\r* Important commands: help, commands, news, notes\n\r* Use the delete command to erase unwanted characters\n\r  \n\r[Hit Return to continue]\n\r"
+rng 51895 7f5599b5
+step 14 "@return"
+out god "\n\rHeroic has entered the game.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out hero "\n\rWelcome to QuickMUD-Python.  Please don't feed the mobiles!\n\rThe Temple Of Mota\n\r  You are in the southern end of the temple hall in the Temple of Mota.\n\rThe temple has been constructed from giant marble blocks, eternal in\n\rappearance, and most of the walls are covered by ancient wall paintings\n\rpicturing gods, giants and peasants.\n\r   Large steps lead down through the grand temple gate, descending the huge\n\rmound upon which the temple is built and ends on the temple square below.\n\r   Equally large steps lead UP through a small door into the ENTRANCE to MUD \n\rSCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.\n\rSmokegod the Smoke Test is here.\n\rHassan is here, waiting to dispense some justice.\n\r\nNum          Name Unread Description\n\r==== ============ ====== =============================\n\r( 1)      General [   0] General discussion\n\r( 2)        Ideas [   0] Suggestion for improvement\n\r( 3)     Announce [   0] Announcements from Immortals\n\r( 4)         Bugs [   0] Typos, bugs, errors\n\r( 5)     Personal [   0] Personal messages\n\r\n\rYou current board is General.\n\rYou can both read and write on this board.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+rng 51895 7f5599b5
+step 15 "@return"
+out hero "\n\r<29hp 102m 106mv> \xff\xf9"
+rng 51895 7f5599b5
+step 16 "@as god"
+rng 51895 7f5599b5
+step 17 "set skill heroic all 100"
+out god "\n\r<100hp 100m 100mv> \xff\xf9"
+rng 51895 7f5599b5
+step 18 "transfer heroic 3005"
+out god "Heroic disappears in a mushroom cloud.\n\rOk.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out hero "\n\rSmokegod has transferred you.\n\rThe Temple Square\n\r  You are standing on the temple square.  Huge marble steps lead up to the\n\rtemple gate.  The entrance to the Clerics Guild is to the west, and the old\n\rGrunting Boar Inn, is to the east.  Just south of here you see the market\n\rsquare, the center of Midgaard.\n\r     A small white fountain gushes forth here.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+rng 51895 7f5599b5
+step 19 "transfer locksmith 3005"
+out god "Ok.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out lock "\n\rSmokegod has transferred you.\n\rThe Temple Square\n\r  You are standing on the temple square.  Huge marble steps lead up to the\n\rtemple gate.  The entrance to the Clerics Guild is to the west, and the old\n\rGrunting Boar Inn, is to the east.  Just south of here you see the market\n\rsquare, the center of Midgaard.\n\r     A small white fountain gushes forth here.\n\rHeroic the Recruit is here.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out hero "\n\rLocksmith arrives from a puff of smoke.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+rng 51895 7f5599b5
+step 20 "goto 3005"
+out god "The Temple Square\n\r  You are standing on the temple square.  Huge marble steps lead up to the\n\rtemple gate.  The entrance to the Clerics Guild is to the west, and the old\n\rGrunting Boar Inn, is to the east.  Just south of here you see the market\n\rsquare, the center of Midgaard.\n\r     A small white fountain gushes forth here.\n\rLocksmith the Recruit is here.\n\rHeroic the Recruit is here.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out lock "\n\rSmokegod appears in a swirling mist.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out hero "\n\rSmokegod appears in a swirling mist.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+rng 51895 7f5599b5
+step 21 "@as lock"
+rng 51895 7f5599b5
+step 22 "follow heroic"
+out lock "You now follow Heroic.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out hero "\n\rLocksmith now follows you.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+rng 51895 7f5599b5
+step 23 "@as hero"
+rng 51895 7f5599b5
+step 24 "group locksmith"
+out god "\n\rLocksmith joins Heroic's group.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out lock "You join Heroic's group.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out hero "Locksmith joins your group.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+rng 51895 7f5599b5
+step 25 "@as god"
+rng 51895 7f5599b5
+step 26 "@mob 3060 3005"
+rng 51913 60f3770f
+step 27 "@mob 3060 3005"
+rng 51931 d3e928be
+step 28 "force 1.cityguard kill heroic"
+out god "Ok.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out hero "\n\rYou parry the cityguard's attack.\n\rThe cityguard is in excellent condition. \n\r\n\r<29hp 102m 106mv> \xff\xf9"
+rng 51940 58237e7d
+step 29 "force 2.cityguard kill locksmith"
+out god "The cityguard's punch devastates Locksmith.\n\rThe cityguard's punch maims Locksmith.\n\rOk.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out lock "\n\rThe cityguard's punch devastates you.\n\rThat really did HURT!\n\rThe cityguard's punch maims you.\n\rThat really did HURT!\n\rYou sure are BLEEDING!\n\rThe cityguard is in excellent condition. \n\r\n\r<5hp 102m 106mv> \xff\xf9"
+out hero "\n\rThe cityguard's punch devastates Locksmith.\n\rThe cityguard's punch maims Locksmith.\n\rThe cityguard is in excellent condition. \n\r\n\r<29hp 102m 106mv> \xff\xf9"
+rng 51958 f8bd1d8e
+step 30 "@as hero"
+rng 51958 f8bd1d8e
+step 31 "rescue locksmith"
+out hero "You're busy fighting!\n\rThe cityguard is in excellent condition. \n\r\n\r<29hp 102m 106mv> \xff\xf9"
+rng 51958 f8bd1d8e
+step 32 "@as god"
+rng 51958 f8bd1d8e
+step 33 "stat heroic"
+out god "Name: Heroic\n\rVnum: 0  Format: pc  Race: human  Group: 0  Sex: male  Room: 3005\n\rStr: 19(19)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)\n\rHp: 29/29  Mana: 102/102  Move: 106/106  Practices: 1\n\rLv: 51  Class: warrior  Align: 750  Gold: 0  Silver: 0  Exp: 2088\n\rArmor: pierce: 95  bash: 95  slash: 95  magic: 99\n\rHit: 4  Dam: 4  Saves: -1  Size: medium  Position: fighting  Wimpy: 0\n\rFighting: cityguard guard\n\rThirst: 45  Hunger: 45  Full: 42  Drunk: 0\n\rCarry number: 5  Carry weight: 14\n\rAge: 17  Played: 0  Last Level: 0  Timer: 0\n\rAct: player no_summon\n\rComm: prompt combine\n\rForm: edible sentient biped mammal\n\rParts: head arms legs heart brains guts hands feet fingers ears eyes\n\rMaster: (none)  Leader: (none)  Pet: (none)\n\rSecurity: 0.\n\rShort description: \n\rLong  description: (none)\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+rng 51958 f8bd1d8e
+step 34 "stat 1.cityguard"
+out god "Name: cityguard guard\n\rVnum: 3060  Format: new  Race: human  Group: 3000  Sex: female  Room: 3005\n\rCount: 13  Killed: 0\n\rStr: 17(17)  Int: 13(13)  Wis: 14(14)  Dex: 14(14)  Con: 16(16)\n\rHp: 289/289  Mana: 150/150  Move: 100/100  Practices: 0\n\rLv: 15  Class: mobile  Align: 1000  Gold: 1  Silver: 63  Exp: 0\n\rArmor: pierce: 0  bash: 0  slash: 0  magic: 80\n\rHit: 5  Dam: 7  Saves: 0  Size: medium  Position: fighting  Wimpy: 0\n\rDamage: 2d4  Message:  punch\n\rFighting: Heroic\n\rCarry number: 0  Carry weight: 0\n\rAct: npc scavenger stay_area warrior\n\rComm: no_shout no_tell no_channels\n\rOffense: bash berserk disarm parry rescue assist_guard assist_vnum\n\rResist: magic\n\rForm: edible sentient biped mammal\n\rParts: head arms legs heart brains guts hands feet fingers ears eyes\n\rMaster: (none)  Leader: (none)  Pet: (none)\n\rShort description: the cityguard\n\rLong  description: A cityguard stands here.\n\rMobile has special procedure spec_guard.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+rng 51958 f8bd1d8e
+step 35 "stat 2.cityguard"
+out god "Name: cityguard guard\n\rVnum: 3060  Format: new  Race: human  Group: 3000  Sex: male  Room: 3005\n\rCount: 13  Killed: 0\n\rStr: 17(17)  Int: 13(13)  Wis: 14(14)  Dex: 14(14)  Con: 16(16)\n\rHp: 275/275  Mana: 125/150  Move: 50/100  Practices: 0\n\rLv: 15  Class: mobile  Align: 1000  Gold: 1  Silver: 115  Exp: 0\n\rArmor: pierce: 0  bash: 0  slash: 0  magic: 80\n\rHit: 5  Dam: 7  Saves: 0  Size: medium  Position: fighting  Wimpy: 0\n\rDamage: 2d4  Message:  punch\n\rFighting: Locksmith\n\rCarry number: 0  Carry weight: 1\n\rAct: npc scavenger stay_area warrior\n\rComm: no_shout no_tell no_channels\n\rOffense: bash berserk disarm parry rescue assist_guard assist_vnum\n\rResist: magic\n\rForm: edible sentient biped mammal\n\rParts: head arms legs heart brains guts hands feet fingers ears eyes\n\rMaster: (none)  Leader: (none)  Pet: (none)\n\rShort description: the cityguard\n\rLong  description: A cityguard stands here.\n\rMobile has special procedure spec_guard.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+rng 51958 f8bd1d8e

@@ -239,11 +239,11 @@ step 70 "@spec"
 spec 1
 rng 52024 919901b6
 step 71 "peace"
-out god "\n\rThe cityguard screams 'PROTECT THE INNOCENT!!  BANZAI!!\n\rThe cityguard's punch does UNSPEAKABLE things to the beastly fido!\n\rThe beastly fido is DEAD!!\n\rYou hear the beastly fido's death cry.\n\rOk.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
-out out "\n\rThe cityguard screams 'PROTECT THE INNOCENT!!  BANZAI!!\n\rThe cityguard's punch does UNSPEAKABLE things to the beastly fido!\n\rThe beastly fido is DEAD!!\n\rYou hear the beastly fido's death cry.\n\r\n\r<4845hp 102m 106mv> \xff\xf9"
-out purse "\n\rThe cityguard screams 'PROTECT THE INNOCENT!!  BANZAI!!\n\rThe cityguard's punch does UNSPEAKABLE things to the beastly fido!\n\rThe beastly fido is DEAD!!\n\rYou hear the beastly fido's death cry.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out god "\n\rThe cityguard screams 'PROTECT THE INNOCENT!!  BANZAI!!'\n\rThe cityguard's punch does UNSPEAKABLE things to the beastly fido!\n\rThe beastly fido is DEAD!!\n\rYou hear the beastly fido's death cry.\n\rOk.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out out "\n\rThe cityguard screams 'PROTECT THE INNOCENT!!  BANZAI!!'\n\rThe cityguard's punch does UNSPEAKABLE things to the beastly fido!\n\rThe beastly fido is DEAD!!\n\rYou hear the beastly fido's death cry.\n\r\n\r<4845hp 102m 106mv> \xff\xf9"
+out purse "\n\rThe cityguard screams 'PROTECT THE INNOCENT!!  BANZAI!!'\n\rThe cityguard's punch does UNSPEAKABLE things to the beastly fido!\n\rThe beastly fido is DEAD!!\n\rYou hear the beastly fido's death cry.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 out dec "\n\rYou hear something's death cry.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out hero "\n\rThe cityguard screams 'PROTECT THE INNOCENT!!  BANZAI!!\n\rThe cityguard's punch does UNSPEAKABLE things to the beastly fido!\n\rThe beastly fido is DEAD!!\n\rYou hear the beastly fido's death cry.\n\r\n\r<30000hp 102m 106mv> \xff\xf9"
+out hero "\n\rThe cityguard screams 'PROTECT THE INNOCENT!!  BANZAI!!'\n\rThe cityguard's punch does UNSPEAKABLE things to the beastly fido!\n\rThe beastly fido is DEAD!!\n\rYou hear the beastly fido's death cry.\n\r\n\r<30000hp 102m 106mv> \xff\xf9"
 rng 52024 919901b6
 step 72 "@pulse 12"
 rng 52024 919901b6
@@ -264,31 +264,31 @@ rng 52024 919901b6
 step 76 "@mob 3005 3700"
 rng 52033 d933ea17
 step 77 "@spec 100"
-spec 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 1 0 0 0 0 0 0 0 0 1 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0 0
-rng 52371 8d2331e8
+spec 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 1 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1
+rng 52365 381ec1c8
 step 78 "purge"
 out god "Outlaw discovers the thief's hands in his wallet!\n\rOk.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 out out "\n\rYou discover someone's hands in your wallet!\n\rSmokegod purges the room!\n\r\n\r<5000hp 102m 106mv> \xff\xf9"
 out purse "\n\rOutlaw discovers someone's hands in his wallet!\n\rSmokegod purges the room!\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 out hero "\n\rOutlaw discovers someone's hands in his wallet!\n\rSmokegod purges the room!\n\r\n\r<30000hp 102m 106mv> \xff\xf9"
-rng 52371 8d2331e8
+rng 52365 381ec1c8
 step 79 "set char outlaw gold 100"
 out god "\n\r<100hp 100m 100mv> \xff\xf9"
-rng 52371 8d2331e8
+rng 52365 381ec1c8
 step 80 "@mob 3163 3700"
-rng 52380 9625d010
+rng 52374 b75ef086
 step 81 "@spec"
 spec 0
-rng 52380 9625d010
+rng 52374 b75ef086
 step 82 "set char thief level 10"
 out god "\n\r<100hp 100m 100mv> \xff\xf9"
-rng 52380 9625d010
+rng 52374 b75ef086
 step 83 "@spec 12"
 spec 1 1 1 0 1 0 0 0 1 1 1 1
 rng 52446 cbb8fa7b
 step 84 "purge"
 out god "Outlaw yells 'Help! I am being attacked by the thief!'\n\rThe thief's stab scratches Outlaw.\n\rOutlaw's coin purse is ripped apart!\n\rOutlaw's coin purse is ripped apart!\n\rOutlaw's coin purse is ripped apart!\n\rOk.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
-out out "\n\rYou yell 'Help! I am being attacked by the thief!'\n\rThe thief's stab scratches you.\n\rThe thief rips apart your coin purse, spilling your gold!\n\rThe thief rips apart your coin purse, spilling your gold!\n\rThe thief rips apart your coin purse, spilling your gold!\n\rSmokegod purges the room!\n\r\n\r<4987hp 102m 106mv> \xff\xf9"
+out out "\n\rYou yell 'Help! I am being attacked by the thief!'\n\rYou block the thief's attack with your shield.\n\rThe thief's stab scratches you.\n\rThe thief rips apart your coin purse, spilling your gold!\n\rThe thief rips apart your coin purse, spilling your gold!\n\rThe thief rips apart your coin purse, spilling your gold!\n\rSmokegod purges the room!\n\r\n\r<4987hp 102m 106mv> \xff\xf9"
 out purse "\n\rOutlaw yells 'Help! I am being attacked by the thief!'\n\rThe thief's stab scratches Outlaw.\n\rOutlaw's coin purse is ripped apart!\n\rOutlaw's coin purse is ripped apart!\n\rOutlaw's coin purse is ripped apart!\n\rSmokegod purges the room!\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 out hero "\n\rOutlaw yells 'Help! I am being attacked by the thief!'\n\rThe thief's stab scratches Outlaw.\n\rOutlaw's coin purse is ripped apart!\n\rOutlaw's coin purse is ripped apart!\n\rOutlaw's coin purse is ripped apart!\n\rSmokegod purges the room!\n\r\n\r<30000hp 102m 106mv> \xff\xf9"
 rng 52446 cbb8fa7b
@@ -318,7 +318,7 @@ rng 52446 cbb8fa7b
 step 89 "@mob 3707 3700"
 rng 52446 cbb8fa7b
 step 90 "@spec 60"
-spec 0 0 0 1 0 0 0 0 1 0 1 0 0 0 0 0 1 0 1 0 1 0 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 1 0 1 0 1 0 0 1 0 0 1 0 0 1 0 0 0 1
+spec 0 0 0 1 0 0 0 1 1 0 1 0 0 1 0 0 1 0 1 0 1 0 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 1 0 1 1 1 0 0 1 0 0 1 0 0 1 0 0 0 1
 rng 52704 a9d19620
 step 91 "purge"
 out god "The adept of Satin utters the word 'fido'.\n\rThe adept of Satin utters the words 'judicandus eugzagz'.\n\rThe adept of Satin utters the word 'fido'.\n\rThe adept of Satin utters the words 'judicandus sausabru'.\n\rThe adept of Satin utters the words 'judicandus eugzagz'.\n\rThe adept of Satin utters the words 'judicandus sausabru'.\n\rThe adept of Satin utters the words 'judicandus sausabru'.\n\rThe adept of Satin utters the words 'judicandus noselacri'.\n\rThe adept of Satin utters the word 'abrazak'.\n\rThe adept of Satin utters the word 'abrazak'.\n\rThe adept of Satin utters the word 'fido'.\n\rThe adept of Satin utters the words 'judicandus sausabru'.\n\rThe adept of Satin utters the words 'judicandus eugzagz'.\n\rThe adept of Satin utters the word 'abrazak'.\n\rThe adept of Satin utters the word 'candusima'.\n\rThe adept of Satin utters the word 'fido'.\n\rThe adept of Satin utters the word 'abrazak'.\n\rThe adept of Satin utters the words 'judicandus noselacri'.\n\rOk.\n\r\n\r<100hp 100m 100mv> \xff\xf9"

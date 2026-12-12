@@ -448,22 +448,22 @@ out seer "Your slash DISEMBOWELS the duck!\n\rThe duck has some big nasty wounds
 out sot "\n\rSeer's slash DISEMBOWELS the duck!\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 52236 8aae1dbf
 step 88 "@pulse 12"
-out god "\n\rThe duck's peck misses Seer.\n\rThe duck screams and attacks!\n\rThe duck's peck misses Seer.\n\rSeer's slash MASSACRES the duck!\n\rThe duck is DEAD!!\n\rThe duck's heart is torn from his chest.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
-out dec "\n\rThe duck's peck misses Seer.\n\rThe duck screams and attacks!\n\rThe duck's peck misses Seer.\n\rSeer's slash MASSACRES the duck!\n\rThe duck is DEAD!!\n\rThe duck's heart is torn from his chest.\n\r\n\r<4hp 102m 106mv> \xff\xf9"
-out yeo "\n\rThe duck's peck misses Seer.\n\rThe duck screams and attacks!\n\rThe duck's peck misses Seer.\n\rSeer's slash MASSACRES the duck!\n\rThe duck is DEAD!!\n\rThe duck's heart is torn from his chest.\n\r\n\r<15hp 102m 106mv> \xff\xf9"
-out ram "\n\rThe duck's peck misses Seer.\n\rThe duck screams and attacks!\n\rThe duck's peck misses Seer.\n\rSeer's slash MASSACRES the duck!\n\rThe duck is DEAD!!\n\rThe duck's heart is torn from his chest.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out clan "\n\rThe duck's peck misses Seer.\n\rThe duck screams and attacks!\n\rThe duck's peck misses Seer.\n\rSeer's slash MASSACRES the duck!\n\rThe duck is DEAD!!\n\rThe duck's heart is torn from his chest.\n\r\n\r<4hp 102m 106mv> \xff\xf9"
-out uns "\n\rThe duck's peck misses Seer.\n\rThe duck screams and attacks!\n\rThe duck's peck misses Seer.\n\rSeer's slash MASSACRES the duck!\n\rThe duck is DEAD!!\n\rThe duck's heart is torn from his chest.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out seer "\n\rThe duck's peck misses you.\n\rThe duck screams and attacks!\n\rYou dodge the duck's attack.\n\rThe duck's peck misses you.\n\rYour slash MASSACRES the duck!\n\rThe duck is DEAD!!\n\rYou receive 0 experience points.\n\rThe duck's heart is torn from his chest.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out sot "\n\rThe duck's peck misses Seer.\n\rThe duck screams and attacks!\n\rThe duck's peck misses Seer.\n\rSeer's slash MASSACRES the duck!\n\rThe duck is DEAD!!\n\rThe duck's heart is torn from his chest.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-rng 52524 bfbfd0a4
+out god "\n\rThe duck's peck misses Seer.\n\rThe duck screams and attacks!\n\rThe duck's peck grazes Seer.\n\rSeer's slash DISEMBOWELS the duck!\n\rThe duck is DEAD!!\n\rThe duck's leg is sliced from his dead body.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out dec "\n\rThe duck's peck misses Seer.\n\rThe duck screams and attacks!\n\rThe duck's peck grazes Seer.\n\rSeer's slash DISEMBOWELS the duck!\n\rThe duck is DEAD!!\n\rThe duck's leg is sliced from his dead body.\n\r\n\r<4hp 102m 106mv> \xff\xf9"
+out yeo "\n\rThe duck's peck misses Seer.\n\rThe duck screams and attacks!\n\rThe duck's peck grazes Seer.\n\rSeer's slash DISEMBOWELS the duck!\n\rThe duck is DEAD!!\n\rThe duck's leg is sliced from his dead body.\n\r\n\r<15hp 102m 106mv> \xff\xf9"
+out ram "\n\rThe duck's peck misses Seer.\n\rThe duck screams and attacks!\n\rThe duck's peck grazes Seer.\n\rSeer's slash DISEMBOWELS the duck!\n\rThe duck is DEAD!!\n\rThe duck's leg is sliced from his dead body.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out clan "\n\rThe duck's peck misses Seer.\n\rThe duck screams and attacks!\n\rThe duck's peck grazes Seer.\n\rSeer's slash DISEMBOWELS the duck!\n\rThe duck is DEAD!!\n\rThe duck's leg is sliced from his dead body.\n\r\n\r<4hp 102m 106mv> \xff\xf9"
+out uns "\n\rThe duck's peck misses Seer.\n\rThe duck screams and attacks!\n\rThe duck's peck grazes Seer.\n\rSeer's slash DISEMBOWELS the duck!\n\rThe duck is DEAD!!\n\rThe duck's leg is sliced from his dead body.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out seer "\n\rThe duck's peck misses you.\n\rThe duck screams and attacks!\n\rThe duck's peck grazes you.\n\rYou dodge the duck's attack.\n\rYour slash DISEMBOWELS the duck!\n\rThe duck is DEAD!!\n\rYou receive 0 experience points.\n\rThe duck's leg is sliced from his dead body.\n\r\n\r<27hp 102m 106mv> \xff\xf9"
+out sot "\n\rThe duck's peck misses Seer.\n\rThe duck screams and attacks!\n\rThe duck's peck grazes Seer.\n\rSeer's slash DISEMBOWELS the duck!\n\rThe duck is DEAD!!\n\rThe duck's leg is sliced from his dead body.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+rng 52273 7bd4e66e
 step 89 "@as god"
-rng 52524 bfbfd0a4
+rng 52273 7bd4e66e
 step 90 "peace"
 out god "Ok.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
-rng 52524 bfbfd0a4
+rng 52273 7bd4e66e
 step 91 "@mob 3124 3001"
-rng 52527 a5331de5
+rng 52276 7d4bfd76
 step 92 "force duck rest"
 out god "The duck sits down and rests.\n\rOk.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 out dec "\n\rThe duck sits down and rests.\n\r\n\r<4hp 102m 106mv> \xff\xf9"
@@ -471,38 +471,38 @@ out yeo "\n\rThe duck sits down and rests.\n\r\n\r<15hp 102m 106mv> \xff\xf9"
 out ram "\n\rThe duck sits down and rests.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 out clan "\n\rThe duck sits down and rests.\n\r\n\r<4hp 102m 106mv> \xff\xf9"
 out uns "\n\rThe duck sits down and rests.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out seer "\n\rThe duck sits down and rests.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out seer "\n\rThe duck sits down and rests.\n\r\n\r<27hp 102m 106mv> \xff\xf9"
 out sot "\n\rThe duck sits down and rests.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-rng 52527 a5331de5
+rng 52276 7d4bfd76
 step 93 "@as seer"
-rng 52527 a5331de5
+rng 52276 7d4bfd76
 step 94 "kill duck"
-out god "Seer's slash >>> ANNIHILATES <<< the duck!\n\r\n\r<100hp 100m 100mv> \xff\xf9"
-out dec "\n\rSeer's slash >>> ANNIHILATES <<< the duck!\n\r\n\r<4hp 102m 106mv> \xff\xf9"
-out yeo "\n\rSeer's slash >>> ANNIHILATES <<< the duck!\n\r\n\r<15hp 102m 106mv> \xff\xf9"
-out ram "\n\rSeer's slash >>> ANNIHILATES <<< the duck!\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out clan "\n\rSeer's slash >>> ANNIHILATES <<< the duck!\n\r\n\r<4hp 102m 106mv> \xff\xf9"
-out uns "\n\rSeer's slash >>> ANNIHILATES <<< the duck!\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out seer "Your slash >>> ANNIHILATES <<< the duck!\n\rThe duck is in awful condition. \n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out sot "\n\rSeer's slash >>> ANNIHILATES <<< the duck!\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-rng 52541 cd68da8c
+out god "Seer's slash MUTILATES the duck!\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out dec "\n\rSeer's slash MUTILATES the duck!\n\r\n\r<4hp 102m 106mv> \xff\xf9"
+out yeo "\n\rSeer's slash MUTILATES the duck!\n\r\n\r<15hp 102m 106mv> \xff\xf9"
+out ram "\n\rSeer's slash MUTILATES the duck!\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out clan "\n\rSeer's slash MUTILATES the duck!\n\r\n\r<4hp 102m 106mv> \xff\xf9"
+out uns "\n\rSeer's slash MUTILATES the duck!\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out seer "Your slash MUTILATES the duck!\n\rThe duck has quite a few wounds. \n\r\n\r<27hp 102m 106mv> \xff\xf9"
+out sot "\n\rSeer's slash MUTILATES the duck!\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+rng 52291 cad89b5e
 step 95 "@pulse 12"
-out god "\n\rSeer's slash maims the duck.\n\rThe duck is DEAD!!\n\rThe duck's heart is torn from his chest.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
-out dec "\n\rSeer's slash maims the duck.\n\rThe duck is DEAD!!\n\rThe duck's heart is torn from his chest.\n\r\n\r<4hp 102m 106mv> \xff\xf9"
-out yeo "\n\rSeer's slash maims the duck.\n\rThe duck is DEAD!!\n\rThe duck's heart is torn from his chest.\n\r\n\r<15hp 102m 106mv> \xff\xf9"
-out ram "\n\rSeer's slash maims the duck.\n\rThe duck is DEAD!!\n\rThe duck's heart is torn from his chest.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out clan "\n\rSeer's slash maims the duck.\n\rThe duck is DEAD!!\n\rThe duck's heart is torn from his chest.\n\r\n\r<4hp 102m 106mv> \xff\xf9"
-out uns "\n\rSeer's slash maims the duck.\n\rThe duck is DEAD!!\n\rThe duck's heart is torn from his chest.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out seer "\n\rYou block the duck's attack with your shield.\n\rYour slash maims the duck.\n\rThe duck is DEAD!!\n\rYou receive 0 experience points.\n\rThe duck's heart is torn from his chest.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out sot "\n\rSeer's slash maims the duck.\n\rThe duck is DEAD!!\n\rThe duck's heart is torn from his chest.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-rng 52568 70af7fbf
+out god "\n\rSeer's slash >>> ANNIHILATES <<< the duck!\n\rThe duck is DEAD!!\n\rThe duck's heart is torn from his chest.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out dec "\n\rSeer's slash >>> ANNIHILATES <<< the duck!\n\rThe duck is DEAD!!\n\rThe duck's heart is torn from his chest.\n\r\n\r<4hp 102m 106mv> \xff\xf9"
+out yeo "\n\rSeer's slash >>> ANNIHILATES <<< the duck!\n\rThe duck is DEAD!!\n\rThe duck's heart is torn from his chest.\n\r\n\r<15hp 102m 106mv> \xff\xf9"
+out ram "\n\rSeer's slash >>> ANNIHILATES <<< the duck!\n\rThe duck is DEAD!!\n\rThe duck's heart is torn from his chest.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out clan "\n\rSeer's slash >>> ANNIHILATES <<< the duck!\n\rThe duck is DEAD!!\n\rThe duck's heart is torn from his chest.\n\r\n\r<4hp 102m 106mv> \xff\xf9"
+out uns "\n\rSeer's slash >>> ANNIHILATES <<< the duck!\n\rThe duck is DEAD!!\n\rThe duck's heart is torn from his chest.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out seer "\n\rYou dodge the duck's attack.\n\rYour slash >>> ANNIHILATES <<< the duck!\n\rThe duck is DEAD!!\n\rYou receive 0 experience points.\n\rThe duck's heart is torn from his chest.\n\r\n\r<27hp 102m 106mv> \xff\xf9"
+out sot "\n\rSeer's slash >>> ANNIHILATES <<< the duck!\n\rThe duck is DEAD!!\n\rThe duck's heart is torn from his chest.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+rng 52314 1b76e645
 step 96 "@as god"
-rng 52568 70af7fbf
+rng 52314 1b76e645
 step 97 "peace"
 out god "Ok.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
-rng 52568 70af7fbf
+rng 52314 1b76e645
 step 98 "@mob 3124 3001"
-rng 52573 034bcd65
+rng 52317 565e3d7b
 step 99 "force duck kill sot"
 out god "The duck's peck misses Sot.\n\rOk.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 out dec "\n\rThe duck's peck misses Sot.\n\r\n\r<4hp 102m 106mv> \xff\xf9"
@@ -510,35 +510,36 @@ out yeo "\n\rThe duck's peck misses Sot.\n\r\n\r<15hp 102m 106mv> \xff\xf9"
 out ram "\n\rThe duck's peck misses Sot.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 out clan "\n\rThe duck's peck misses Sot.\n\r\n\r<4hp 102m 106mv> \xff\xf9"
 out uns "\n\rThe duck's peck misses Sot.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out seer "\n\rThe duck's peck misses Sot.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out seer "\n\rThe duck's peck misses Sot.\n\r\n\r<27hp 102m 106mv> \xff\xf9"
 out sot "\n\rThe duck's peck misses you.\n\rThe duck is in excellent condition. \n\r\n\r<29hp 102m 106mv> \xff\xf9"
-rng 52584 55b5cc20
+rng 52328 f959f773
 step 100 "@pulse 24"
-out god "\n\rThe duck's peck misses Sot.\n\rSot's slash MUTILATES the duck!\n\r\n\r<100hp 100m 100mv> \xff\xf9\n\rThe duck's peck misses Sot.\n\rThe duck screams and attacks!\n\rThe duck's peck grazes Sot.\n\rSot's slash MANGLES the duck!\n\rThe duck is DEAD!!\n\rThe duck spills her guts all over the floor.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
-out dec "\n\rThe duck's peck misses Sot.\n\rSot's slash MUTILATES the duck!\n\r\n\r<4hp 102m 106mv> \xff\xf9\n\rThe duck's peck misses Sot.\n\rThe duck screams and attacks!\n\rThe duck's peck grazes Sot.\n\rSot's slash MANGLES the duck!\n\rThe duck is DEAD!!\n\rThe duck spills her guts all over the floor.\n\r\n\r<4hp 102m 106mv> \xff\xf9"
-out yeo "\n\rThe duck's peck misses Sot.\n\rSot's slash MUTILATES the duck!\n\r\n\r<15hp 102m 106mv> \xff\xf9\n\rThe duck's peck misses Sot.\n\rThe duck screams and attacks!\n\rThe duck's peck grazes Sot.\n\rSot's slash MANGLES the duck!\n\rThe duck is DEAD!!\n\rThe duck spills her guts all over the floor.\n\r\n\r<15hp 102m 106mv> \xff\xf9"
-out ram "\n\rThe duck's peck misses Sot.\n\rSot's slash MUTILATES the duck!\n\r\n\r<29hp 102m 106mv> \xff\xf9\n\rThe duck's peck misses Sot.\n\rThe duck screams and attacks!\n\rThe duck's peck grazes Sot.\n\rSot's slash MANGLES the duck!\n\rThe duck is DEAD!!\n\rThe duck spills her guts all over the floor.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out clan "\n\rThe duck's peck misses Sot.\n\rSot's slash MUTILATES the duck!\n\r\n\r<4hp 102m 106mv> \xff\xf9\n\rThe duck's peck misses Sot.\n\rThe duck screams and attacks!\n\rThe duck's peck grazes Sot.\n\rSot's slash MANGLES the duck!\n\rThe duck is DEAD!!\n\rThe duck spills her guts all over the floor.\n\r\n\r<4hp 102m 106mv> \xff\xf9"
-out uns "\n\rThe duck's peck misses Sot.\n\rSot's slash MUTILATES the duck!\n\r\n\r<29hp 102m 106mv> \xff\xf9\n\rThe duck's peck misses Sot.\n\rThe duck screams and attacks!\n\rThe duck's peck grazes Sot.\n\rSot's slash MANGLES the duck!\n\rThe duck is DEAD!!\n\rThe duck spills her guts all over the floor.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out seer "\n\rThe duck's peck misses Sot.\n\rSot's slash MUTILATES the duck!\n\r\n\r<29hp 102m 106mv> \xff\xf9\n\rThe duck's peck misses Sot.\n\rThe duck screams and attacks!\n\rThe duck's peck grazes Sot.\n\rSot's slash MANGLES the duck!\n\rThe duck is DEAD!!\n\rThe duck spills her guts all over the floor.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out sot "\n\rThe duck's peck misses you.\n\rYour slash MUTILATES the duck!\n\rThe duck has quite a few wounds. \n\r\n\r<29hp 102m 106mv> \xff\xf9\n\rThe duck's peck misses you.\n\rThe duck screams and attacks!\n\rThe duck's peck grazes you.\n\rYou parry the duck's attack.\n\rYour slash MANGLES the duck!\n\rThe duck is DEAD!!\n\rYou receive 0 experience points.\n\rThe duck spills her guts all over the floor.\n\r\n\r<27hp 102m 106mv> \xff\xf9"
-rng 52903 853a9dd2
+out god "\n\rThe duck screams and attacks!\n\rThe duck's peck misses Sot.\n\rThe duck's peck grazes Sot.\n\rSot's slash wounds the duck.\n\r\n\r<100hp 100m 100mv> \xff\xf9\n\rSot's slash mauls the duck.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out dec "\n\rThe duck screams and attacks!\n\rThe duck's peck misses Sot.\n\rThe duck's peck grazes Sot.\n\rSot's slash wounds the duck.\n\r\n\r<4hp 102m 106mv> \xff\xf9\n\rSot's slash mauls the duck.\n\r\n\r<4hp 102m 106mv> \xff\xf9"
+out yeo "\n\rThe duck screams and attacks!\n\rThe duck's peck misses Sot.\n\rThe duck's peck grazes Sot.\n\rSot's slash wounds the duck.\n\r\n\r<15hp 102m 106mv> \xff\xf9\n\rSot's slash mauls the duck.\n\r\n\r<15hp 102m 106mv> \xff\xf9"
+out ram "\n\rThe duck screams and attacks!\n\rThe duck's peck misses Sot.\n\rThe duck's peck grazes Sot.\n\rSot's slash wounds the duck.\n\r\n\r<29hp 102m 106mv> \xff\xf9\n\rSot's slash mauls the duck.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out clan "\n\rThe duck screams and attacks!\n\rThe duck's peck misses Sot.\n\rThe duck's peck grazes Sot.\n\rSot's slash wounds the duck.\n\r\n\r<4hp 102m 106mv> \xff\xf9\n\rSot's slash mauls the duck.\n\r\n\r<4hp 102m 106mv> \xff\xf9"
+out uns "\n\rThe duck screams and attacks!\n\rThe duck's peck misses Sot.\n\rThe duck's peck grazes Sot.\n\rSot's slash wounds the duck.\n\r\n\r<29hp 102m 106mv> \xff\xf9\n\rSot's slash mauls the duck.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out seer "\n\rThe duck screams and attacks!\n\rThe duck's peck misses Sot.\n\rThe duck's peck grazes Sot.\n\rSot's slash wounds the duck.\n\r\n\r<27hp 102m 106mv> \xff\xf9\n\rSot's slash mauls the duck.\n\r\n\r<27hp 102m 106mv> \xff\xf9"
+out sot "\n\rYou dodge the duck's attack.\n\rThe duck screams and attacks!\n\rThe duck's peck misses you.\n\rThe duck's peck grazes you.\n\rYour slash wounds the duck.\n\rThe duck has some small wounds and bruises. \n\r\n\r<26hp 102m 106mv> \xff\xf9\n\rYou block the duck's attack with your shield.\n\rYou dodge the duck's attack.\n\rYour slash mauls the duck.\n\rThe duck has quite a few wounds. \n\r\n\r<26hp 102m 106mv> \xff\xf9"
+rng 52402 575ebd42
 step 101 "peace"
 out god "Ok.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
-rng 52903 853a9dd2
+rng 52402 575ebd42
 step 102 "@state"
-state room 3001 light 7 people mob player player player player player player player player mob
+state room 3001 light 7 people mob mob player player player player player player player player mob
 state exit 0 to 3054 info 0 key -1
 state exit 2 to 3005 info 0 key -1
 state exit 4 to 3700 info 0 key 0
+state char mob 3124 pos 8 hit 7/14 mana 100/100 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 1048641 affected_by 134742016 train 0 on 0 stats 10 11 11 11 11
 state char mob 3124 pos 8 hit 1/8 mana 100/100 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 1048641 affected_by 134742016 train 0 on 0 stats 10 11 11 11 11
-state char Sot 10 pos 8 hit 27/29 mana 102/102 move 106/106 wait 0 daze 0 exp 2088 gold 0 silver 0 act 65536 affected_by 0 train 1 on 0 stats 19 13 13 13 13
+state char Sot 10 pos 8 hit 26/29 mana 102/102 move 106/106 wait 0 daze 0 exp 2088 gold 0 silver 0 act 65536 affected_by 0 train 1 on 0 stats 19 13 13 13 13
 state   obj carried 3162 wear -1 timer 0 cost 500 values 1 0 0 0 0
 state   obj carried 3704 wear 11 timer 0 cost 0 values 1 1 1 0 0
 state   obj carried 3702 wear 16 timer 0 cost 360 values 1 1 6 3 0
 state   obj carried 3703 wear 5 timer 0 cost 0 values 1 1 1 0 0
 state   obj carried 3716 wear 0 timer 0 cost 0 values 0 0 197 0 0
-state char Seer 20 pos 8 hit 29/29 mana 102/102 move 106/106 wait 0 daze 0 exp 2088 gold 0 silver 0 act 65536 affected_by 8 train 1 on 0 stats 19 13 13 13 13
+state char Seer 20 pos 8 hit 27/29 mana 102/102 move 106/106 wait 0 daze 0 exp 2088 gold 0 silver 0 act 65536 affected_by 8 train 1 on 0 stats 19 13 13 13 13
 state   obj carried 3162 wear -1 timer 0 cost 500 values 1 0 0 0 0
 state   obj carried 3704 wear 11 timer 0 cost 0 values 1 1 1 0 0
 state   obj carried 3702 wear 16 timer 0 cost 360 values 1 1 6 3 0
@@ -585,99 +586,102 @@ state char Smokegod 60 pos 8 hit 100/100 mana 100/100 move 100/100 wait 0 daze 0
 state char mob 3011 pos 8 hit 4000/4000 mana 500/500 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 2621443 affected_by 35652140 train 0 on 0 stats 27 21 22 24 25
 state   affect 56 level 45 duration -1 location 2 modifier 4 bitvector 2097152
 state   obj carried 3005 wear 16 timer 0 cost 5600 values 1 4 10 21 48
-state obj floor 10 wear -1 timer 5 cost 0 values 0 0 0 1 0
-state obj floor 16 wear -1 timer 4 cost 0 values 5 5 0 1 0
 state obj floor 10 wear -1 timer 4 cost 0 values 0 0 0 1 0
-state obj floor 13 wear -1 timer 5 cost 0 values 16 16 0 0 0
-state obj floor 10 wear -1 timer 5 cost 0 values 0 0 0 1 0
-state obj floor 13 wear -1 timer 4 cost 0 values 16 16 0 0 0
+state obj floor 13 wear -1 timer 6 cost 0 values 16 16 0 0 0
+state obj floor 10 wear -1 timer 4 cost 0 values 0 0 0 1 0
+state obj floor 15 wear -1 timer 5 cost 0 values 20 20 0 0 0
 state obj floor 10 wear -1 timer 5 cost 0 values 0 0 0 1 0
 state obj floor 10 wear -1 timer 6 cost 0 values 0 0 0 1 0
 state obj floor 10 wear -1 timer 5 cost 0 values 0 0 0 1 0
-rng 52903 853a9dd2
+rng 52402 575ebd42
 step 103 "@as ram"
-rng 52903 853a9dd2
+rng 52402 575ebd42
 step 104 "wimpy 14"
 out ram "Wimpy set to 14 hit points.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-rng 52903 853a9dd2
+rng 52402 575ebd42
 step 105 "@as god"
-rng 52903 853a9dd2
+rng 52402 575ebd42
 step 106 "@mob 9006 3001"
-rng 52991 5110d666
+rng 52476 477a1dad
 step 107 "force septon kill rambler"
-out god "The septon's beating *** DEMOLISHES *** Rambler!\n\rRambler leaves south.\n\rRambler has fled!\n\rOk.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
-out dec "\n\rThe septon's beating *** DEMOLISHES *** Rambler!\n\rRambler leaves south.\n\rRambler has fled!\n\r\n\r<4hp 102m 106mv> \xff\xf9"
-out yeo "\n\rThe septon's beating *** DEMOLISHES *** Rambler!\n\rRambler leaves south.\n\rRambler has fled!\n\r\n\r<15hp 102m 106mv> \xff\xf9"
-out ram "\n\rThe septon's beating *** DEMOLISHES *** you!\n\rThat really did HURT!\n\rThe Temple Square\n\r  You are standing on the temple square.  Huge marble steps lead up to the\n\rtemple gate.  The entrance to the Clerics Guild is to the west, and the old\n\rGrunting Boar Inn, is to the east.  Just south of here you see the market\n\rsquare, the center of Midgaard.\n\r\n\r[Exits: north east south west up]\n\r     A small white fountain gushes forth here.\n\rYou flee from combat!\n\rYou lost 10 exp.\n\r\n\r<8hp 102m 105mv> \xff\xf9"
-out clan "\n\rThe septon's beating *** DEMOLISHES *** Rambler!\n\rRambler leaves south.\n\rRambler has fled!\n\r\n\r<4hp 102m 106mv> \xff\xf9"
-out uns "\n\rThe septon's beating *** DEMOLISHES *** Rambler!\n\rRambler leaves south.\n\rRambler has fled!\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out seer "\n\rThe septon's beating *** DEMOLISHES *** Rambler!\n\rRambler leaves south.\n\rRambler has fled!\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out sot "\n\rThe septon's beating *** DEMOLISHES *** Rambler!\n\rRambler leaves south.\n\rRambler has fled!\n\r\n\r<27hp 102m 106mv> \xff\xf9"
-rng 53005 ec8bfc8d
+out god "The septon's beating >>> ANNIHILATES <<< Rambler!\n\rRambler leaves up.\n\rRambler has fled!\n\rOk.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out dec "\n\rThe septon's beating >>> ANNIHILATES <<< Rambler!\n\rRambler leaves up.\n\rRambler has fled!\n\r\n\r<4hp 102m 106mv> \xff\xf9"
+out yeo "\n\rThe septon's beating >>> ANNIHILATES <<< Rambler!\n\rRambler leaves up.\n\rRambler has fled!\n\r\n\r<15hp 102m 106mv> \xff\xf9"
+out ram "\n\rThe septon's beating >>> ANNIHILATES <<< you!\n\rThat really did HURT!\n\rYou sure are BLEEDING!\n\rEntrance to Mud School\n\r  This is the entrance to the Merc Mud School.  Go north to go through mud\n\rschool.  If you have been here before and want to go directly to the arena,\n\rgo south.\n\r\n\rA sign warns 'You may not pass these doors once you have passed level 5.'\n\r\n\r[Exits: north down]\n\rYou flee from combat!\n\rYou lost 10 exp.\n\r\n\r<4hp 102m 105mv> \xff\xf9"
+out clan "\n\rThe septon's beating >>> ANNIHILATES <<< Rambler!\n\rRambler leaves up.\n\rRambler has fled!\n\r\n\r<4hp 102m 106mv> \xff\xf9"
+out uns "\n\rThe septon's beating >>> ANNIHILATES <<< Rambler!\n\rRambler leaves up.\n\rRambler has fled!\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out seer "\n\rThe septon's beating >>> ANNIHILATES <<< Rambler!\n\rRambler leaves up.\n\rRambler has fled!\n\r\n\r<27hp 102m 106mv> \xff\xf9"
+out sot "\n\rThe septon's beating >>> ANNIHILATES <<< Rambler!\n\rRambler leaves up.\n\rRambler has fled!\n\r\n\r<26hp 102m 106mv> \xff\xf9"
+rng 52488 ad957260
 step 108 "@pulse 12"
-rng 53005 ec8bfc8d
+rng 52488 ad957260
 step 109 "peace"
 out god "Ok.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
-rng 53005 ec8bfc8d
+rng 52488 ad957260
 step 110 "slay septon"
 out god "You slay it in cold blood!\n\rYou hear the septon's death cry.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 out dec "\n\rSmokegod slays the septon in cold blood!\n\rYou hear the septon's death cry.\n\r\n\r<4hp 102m 106mv> \xff\xf9"
 out yeo "\n\rSmokegod slays the septon in cold blood!\n\rYou hear the septon's death cry.\n\r\n\r<15hp 102m 106mv> \xff\xf9"
-out ram "\n\rYou hear something's death cry.\n\r\n\r<8hp 102m 105mv> \xff\xf9"
+out ram "\n\rYou hear something's death cry.\n\r\n\r<4hp 102m 105mv> \xff\xf9"
 out clan "\n\rSmokegod slays the septon in cold blood!\n\rYou hear the septon's death cry.\n\r\n\r<4hp 102m 106mv> \xff\xf9"
 out uns "\n\rSmokegod slays the septon in cold blood!\n\rYou hear the septon's death cry.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out seer "\n\rSmokegod slays the septon in cold blood!\n\rYou hear the septon's death cry.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out sot "\n\rSmokegod slays the septon in cold blood!\n\rYou hear the septon's death cry.\n\r\n\r<27hp 102m 106mv> \xff\xf9"
-rng 53007 7975576c
+out seer "\n\rSmokegod slays the septon in cold blood!\n\rYou hear the septon's death cry.\n\r\n\r<27hp 102m 106mv> \xff\xf9"
+out sot "\n\rSmokegod slays the septon in cold blood!\n\rYou hear the septon's death cry.\n\r\n\r<26hp 102m 106mv> \xff\xf9"
+rng 52490 af7a1f3d
 step 111 "@as yeo"
-rng 53007 7975576c
+rng 52490 af7a1f3d
 step 112 "@mob 3124 3001"
-rng 53014 3ac934e3
+rng 52496 7eae647a
 step 113 "@charm"
-rng 53014 3ac934e3
+rng 52496 7eae647a
 step 114 "@as god"
-rng 53014 3ac934e3
+rng 52496 7eae647a
 step 115 "transfer yeoman 3005"
 out god "Yeoman disappears in a mushroom cloud.\n\rOk.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 out dec "\n\rYeoman disappears in a mushroom cloud.\n\r\n\r<4hp 102m 106mv> \xff\xf9"
-out yeo "\n\rThe duck now follows you.\n\rSmokegod has transferred you.\n\rThe Temple Square\n\r  You are standing on the temple square.  Huge marble steps lead up to the\n\rtemple gate.  The entrance to the Clerics Guild is to the west, and the old\n\rGrunting Boar Inn, is to the east.  Just south of here you see the market\n\rsquare, the center of Midgaard.\n\r     A small white fountain gushes forth here.\n\rRambler the Recruit is here.\n\r\n\r<15hp 102m 106mv> \xff\xf9"
-out ram "\n\rYeoman arrives from a puff of smoke.\n\r\n\r<8hp 102m 105mv> \xff\xf9"
+out yeo "\n\rThe duck now follows you.\n\rSmokegod has transferred you.\n\rThe Temple Square\n\r  You are standing on the temple square.  Huge marble steps lead up to the\n\rtemple gate.  The entrance to the Clerics Guild is to the west, and the old\n\rGrunting Boar Inn, is to the east.  Just south of here you see the market\n\rsquare, the center of Midgaard.\n\r     A small white fountain gushes forth here.\n\r\n\r<15hp 102m 106mv> \xff\xf9"
 out clan "\n\rYeoman disappears in a mushroom cloud.\n\r\n\r<4hp 102m 106mv> \xff\xf9"
 out uns "\n\rYeoman disappears in a mushroom cloud.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out seer "\n\rYeoman disappears in a mushroom cloud.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out sot "\n\rYeoman disappears in a mushroom cloud.\n\r\n\r<27hp 102m 106mv> \xff\xf9"
-rng 53014 3ac934e3
+out seer "\n\rYeoman disappears in a mushroom cloud.\n\r\n\r<27hp 102m 106mv> \xff\xf9"
+out sot "\n\rYeoman disappears in a mushroom cloud.\n\r\n\r<26hp 102m 106mv> \xff\xf9"
+rng 52496 7eae647a
 step 116 "@mob 3062 3001"
-rng 53016 c725ec35
+rng 52498 fa7de208
 step 117 "force fido kill duck"
-out god "The beastly fido's bite grazes the duck.\n\rThe duck leaves south.\n\rThe duck has fled!\n\rOk.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
-out dec "\n\rThe beastly fido's bite grazes the duck.\n\rThe duck leaves south.\n\rThe duck has fled!\n\r\n\r<4hp 102m 106mv> \xff\xf9"
-out yeo "\n\rThe duck has arrived.\n\r\n\r<15hp 102m 106mv> \xff\xf9"
-out ram "\n\rThe duck has arrived.\n\r\n\r<8hp 102m 105mv> \xff\xf9"
-out clan "\n\rThe beastly fido's bite grazes the duck.\n\rThe duck leaves south.\n\rThe duck has fled!\n\r\n\r<4hp 102m 106mv> \xff\xf9"
-out uns "\n\rThe beastly fido's bite grazes the duck.\n\rThe duck leaves south.\n\rThe duck has fled!\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out seer "\n\rThe beastly fido's bite grazes the duck.\n\rThe duck leaves south.\n\rThe duck has fled!\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out sot "\n\rThe beastly fido's bite grazes the duck.\n\rThe duck leaves south.\n\rThe duck has fled!\n\r\n\r<27hp 102m 106mv> \xff\xf9"
-rng 53030 f2efc2af
+out god "The beastly fido's bite misses the duck.\n\rOk.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out dec "\n\rThe beastly fido's bite misses the duck.\n\r\n\r<4hp 102m 106mv> \xff\xf9"
+out clan "\n\rThe beastly fido's bite misses the duck.\n\r\n\r<4hp 102m 106mv> \xff\xf9"
+out uns "\n\rThe beastly fido's bite misses the duck.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out seer "\n\rThe beastly fido's bite misses the duck.\n\r\n\r<27hp 102m 106mv> \xff\xf9"
+out sot "\n\rThe beastly fido's bite misses the duck.\n\r\n\r<26hp 102m 106mv> \xff\xf9"
+rng 52508 947f561e
 step 118 "@pulse 12"
-rng 53030 f2efc2af
+out god "\n\rThe beastly fido's bite misses the duck.\n\rThe duck's peck injures the beastly fido.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out dec "\n\rThe beastly fido's bite misses the duck.\n\rThe duck's peck injures the beastly fido.\n\r\n\r<4hp 102m 106mv> \xff\xf9"
+out clan "\n\rThe beastly fido's bite misses the duck.\n\rThe duck's peck injures the beastly fido.\n\r\n\r<4hp 102m 106mv> \xff\xf9"
+out uns "\n\rThe beastly fido's bite misses the duck.\n\rThe duck's peck injures the beastly fido.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out seer "\n\rThe beastly fido's bite misses the duck.\n\rThe duck's peck injures the beastly fido.\n\r\n\r<27hp 102m 106mv> \xff\xf9"
+out sot "\n\rThe beastly fido's bite misses the duck.\n\rThe duck's peck injures the beastly fido.\n\r\n\r<26hp 102m 106mv> \xff\xf9"
+rng 52531 96ed3b5d
 step 119 "peace"
 out god "Ok.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
-rng 53030 f2efc2af
+rng 52531 96ed3b5d
 step 120 "@state"
-state room 3001 light 5 people mob mob player player player player player player mob
+state room 3001 light 5 people mob mob mob mob player player player player player player mob
 state exit 0 to 3054 info 0 key -1
 state exit 2 to 3005 info 0 key -1
 state exit 4 to 3700 info 0 key 0
-state char mob 3062 pos 8 hit 9/9 mana 100/100 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 1048769 affected_by 0 train 0 on 0 stats 10 11 11 11 11
+state char mob 3062 pos 8 hit 5/6 mana 100/100 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 1048769 affected_by 0 train 0 on 0 stats 10 11 11 11 11
+state char mob 3124 pos 8 hit 12/12 mana 100/100 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 1048641 affected_by 135004160 train 0 on 0 stats 10 11 11 11 11
+state char mob 3124 pos 8 hit 7/14 mana 100/100 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 1048641 affected_by 134742016 train 0 on 0 stats 10 11 11 11 11
 state char mob 3124 pos 8 hit 1/8 mana 100/100 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 1048641 affected_by 134742016 train 0 on 0 stats 10 11 11 11 11
-state char Sot 10 pos 8 hit 27/29 mana 102/102 move 106/106 wait 0 daze 0 exp 2088 gold 0 silver 0 act 65536 affected_by 0 train 1 on 0 stats 19 13 13 13 13
+state char Sot 10 pos 8 hit 26/29 mana 102/102 move 106/106 wait 0 daze 0 exp 2088 gold 0 silver 0 act 65536 affected_by 0 train 1 on 0 stats 19 13 13 13 13
 state   obj carried 3162 wear -1 timer 0 cost 500 values 1 0 0 0 0
 state   obj carried 3704 wear 11 timer 0 cost 0 values 1 1 1 0 0
 state   obj carried 3702 wear 16 timer 0 cost 360 values 1 1 6 3 0
 state   obj carried 3703 wear 5 timer 0 cost 0 values 1 1 1 0 0
 state   obj carried 3716 wear 0 timer 0 cost 0 values 0 0 197 0 0
-state char Seer 20 pos 8 hit 29/29 mana 102/102 move 106/106 wait 0 daze 0 exp 2088 gold 0 silver 0 act 65536 affected_by 8 train 1 on 0 stats 19 13 13 13 13
+state char Seer 20 pos 8 hit 27/29 mana 102/102 move 106/106 wait 0 daze 0 exp 2088 gold 0 silver 0 act 65536 affected_by 8 train 1 on 0 stats 19 13 13 13 13
 state   obj carried 3162 wear -1 timer 0 cost 500 values 1 0 0 0 0
 state   obj carried 3704 wear 11 timer 0 cost 0 values 1 1 1 0 0
 state   obj carried 3702 wear 16 timer 0 cost 360 values 1 1 6 3 0
@@ -708,23 +712,20 @@ state char Smokegod 60 pos 8 hit 100/100 mana 100/100 move 100/100 wait 0 daze 0
 state char mob 3011 pos 8 hit 4000/4000 mana 500/500 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 2621443 affected_by 35652140 train 0 on 0 stats 27 21 22 24 25
 state   affect 56 level 45 duration -1 location 2 modifier 4 bitvector 2097152
 state   obj carried 3005 wear 16 timer 0 cost 5600 values 1 4 10 21 48
-state obj floor 10 wear -1 timer 3 cost 0 values 0 0 0 1 0
 state obj floor 10 wear -1 timer 5 cost 0 values 0 0 0 1 0
-state obj floor 16 wear -1 timer 4 cost 0 values 5 5 0 1 0
 state obj floor 10 wear -1 timer 4 cost 0 values 0 0 0 1 0
-state obj floor 13 wear -1 timer 5 cost 0 values 16 16 0 0 0
-state obj floor 10 wear -1 timer 5 cost 0 values 0 0 0 1 0
-state obj floor 13 wear -1 timer 4 cost 0 values 16 16 0 0 0
+state obj floor 13 wear -1 timer 6 cost 0 values 16 16 0 0 0
+state obj floor 10 wear -1 timer 4 cost 0 values 0 0 0 1 0
+state obj floor 15 wear -1 timer 5 cost 0 values 20 20 0 0 0
 state obj floor 10 wear -1 timer 5 cost 0 values 0 0 0 1 0
 state obj floor 10 wear -1 timer 6 cost 0 values 0 0 0 1 0
 state obj floor 10 wear -1 timer 5 cost 0 values 0 0 0 1 0
-state room 3005 light 2 people mob player player
+state room 3005 light 1 people player
 state exit 0 to 3001 info 0 key -1
 state exit 1 to 3006 info 0 key -1
 state exit 2 to 3014 info 0 key -1
 state exit 3 to 3004 info 0 key -1
 state exit 4 to 3057 info 0 key -1
-state char mob 3124 pos 8 hit 15/16 mana 100/100 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 1048641 affected_by 135004160 train 0 on 0 stats 10 11 11 11 11
 state char Yeoman 5 pos 8 hit 15/29 mana 102/102 move 106/106 wait 0 daze 0 exp 2088 gold 0 silver 0 act 65536 affected_by 0 train 1 on 0 stats 19 13 13 13 13
 state   affect 3 level 20 duration 26 location 24 modifier -2 bitvector 0
 state   affect 3 level 20 duration 26 location 18 modifier 2 bitvector 0
@@ -734,12 +735,16 @@ state   obj carried 3704 wear 11 timer 0 cost 0 values 1 1 1 0 0
 state   obj carried 3702 wear -1 timer 0 cost 360 values 1 1 6 3 0
 state   obj carried 3703 wear 5 timer 0 cost 0 values 1 1 1 0 0
 state   obj carried 3716 wear 0 timer 0 cost 0 values 0 0 197 0 0
-state char Rambler 2 pos 8 hit 8/29 mana 102/102 move 105/106 wait 0 daze 0 exp 2078 gold 0 silver 0 act 65544 affected_by 0 train 1 on 0 stats 19 13 13 13 13
+state obj floor 3135 wear -1 timer 0 cost 0 values 0 0 0 0 0
+state room 3700 light 1 people player
+state exit 0 to 3757 info 0 key 0
+state exit 2 to 3744 info 3 key -1
+state exit 5 to 3001 info 0 key 0
+state char Rambler 2 pos 8 hit 4/29 mana 102/102 move 105/106 wait 0 daze 0 exp 2078 gold 0 silver 0 act 65544 affected_by 0 train 1 on 0 stats 19 13 13 13 13
 state   obj carried 3023 wear -1 timer 0 cost 220 values 4 1 7 7 0
 state   obj carried 3162 wear -1 timer 0 cost 500 values 1 0 0 0 0
 state   obj carried 3704 wear 11 timer 0 cost 0 values 1 1 1 0 0
 state   obj carried 3702 wear 16 timer 0 cost 360 values 1 1 6 3 0
 state   obj carried 3703 wear 5 timer 0 cost 0 values 1 1 1 0 0
 state   obj carried 3716 wear 0 timer 0 cost 0 values 0 0 197 0 0
-state obj floor 3135 wear -1 timer 0 cost 0 values 0 0 0 0 0
-rng 53030 f2efc2af
+rng 52531 96ed3b5d

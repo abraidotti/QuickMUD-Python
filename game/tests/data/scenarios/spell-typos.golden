@@ -1,0 +1,605 @@
+python
+boot seed 20261117 clock 1763400000 updates area
+rng 51872 4ba9daca
+step 1 "@connect dec"
+rng 51872 4ba9daca
+step 2 "Decimus"
+out dec "\n\r\n\rTHIS IS A MUD BASED ON.....\n\r\n\r                                ROM Version 2.4 beta\n\r\n\r               Original DikuMUD by Hans Staerfeldt, Katja Nyboe,\n\r               Tom Madsen, Michael Seifert, and Sebastian Hammer\n\r               Based on MERC 2.1 code by Hatchet, Furey, and Kahn\n\r               ROM 2.4 copyright (c) 1993-1998 Russ Taylor\n\r\n\rBy what name do you wish to be known? Password: \xff\xfb\x01"
+rng 51895 7f5599b5
+step 3 "psswrd"
+out dec "\n\r\xff\xfc\x01* You are responsible for knowing the rules (type 'rules').  Ignorance of \n\r  the rules is no excuse.\n\r* Important commands: help, commands, news, notes\n\r* Use the delete command to erase unwanted characters\n\r  \n\r[Hit Return to continue]\n\r"
+rng 51895 7f5599b5
+step 4 "@return"
+out dec "\n\rWelcome to QuickMUD-Python.  Please don't feed the mobiles!\n\rThe Temple Of Mota\n\r  You are in the southern end of the temple hall in the Temple of Mota.\n\rThe temple has been constructed from giant marble blocks, eternal in\n\rappearance, and most of the walls are covered by ancient wall paintings\n\rpicturing gods, giants and peasants.\n\r   Large steps lead down through the grand temple gate, descending the huge\n\rmound upon which the temple is built and ends on the temple square below.\n\r   Equally large steps lead UP through a small door into the ENTRANCE to MUD \n\rSCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.\n\rHassan is here, waiting to dispense some justice.\n\r\nNum          Name Unread Description\n\r==== ============ ====== =============================\n\r( 1)      General [   0] General discussion\n\r( 2)        Ideas [   0] Suggestion for improvement\n\r( 3)     Announce [   0] Announcements from Immortals\n\r( 4)         Bugs [   0] Typos, bugs, errors\n\r( 5)     Personal [   0] Personal messages\n\r\n\rYou current board is General.\n\rYou can both read and write on this board.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+rng 51895 7f5599b5
+step 5 "@return"
+out dec "\n\r<29hp 102m 106mv> \xff\xf9"
+rng 51895 7f5599b5
+step 6 "@connect cher"
+rng 51895 7f5599b5
+step 7 "Cherub"
+out cher "\n\r\n\rTHIS IS A MUD BASED ON.....\n\r\n\r                                ROM Version 2.4 beta\n\r\n\r               Original DikuMUD by Hans Staerfeldt, Katja Nyboe,\n\r               Tom Madsen, Michael Seifert, and Sebastian Hammer\n\r               Based on MERC 2.1 code by Hatchet, Furey, and Kahn\n\r               ROM 2.4 copyright (c) 1993-1998 Russ Taylor\n\r\n\rBy what name do you wish to be known? Password: \xff\xfb\x01"
+rng 51895 7f5599b5
+step 8 "smoke123"
+out cher "\n\r\xff\xfc\x01Welcome Immortal!\n\r\n\rYou are responsible for following the laws of immortal behavior. These can\n\rbe found by typing 'help laws' or 'help commandments'.\n\r\n\r* Excessive loading is not allowed, and is grounds for deletion.\n\r\n\r* Asking for promotion is grounds for instant deletion.\n\r\n\r* Type 'help jobs' to get some idea of what you should be doing.\n\r\n\r [Hit Return to continue]\n\r"
+rng 51895 7f5599b5
+step 9 "@return"
+out cher "\n\r* You are responsible for knowing the rules (type 'rules').  Ignorance of \n\r  the rules is no excuse.\n\r* Important commands: help, commands, news, notes\n\r* Use the delete command to erase unwanted characters\n\r  \n\r[Hit Return to continue]\n\r"
+rng 51895 7f5599b5
+step 10 "@return"
+out dec "\n\rCherub has entered the game.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rWelcome to QuickMUD-Python.  Please don't feed the mobiles!\n\rThe Temple Of Mota\n\r  You are in the southern end of the temple hall in the Temple of Mota.\n\rThe temple has been constructed from giant marble blocks, eternal in\n\rappearance, and most of the walls are covered by ancient wall paintings\n\rpicturing gods, giants and peasants.\n\r   Large steps lead down through the grand temple gate, descending the huge\n\rmound upon which the temple is built and ends on the temple square below.\n\r   Equally large steps lead UP through a small door into the ENTRANCE to MUD \n\rSCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.\n\rDecimus the Recruit is here.\n\rHassan is here, waiting to dispense some justice.\n\r\nNum          Name Unread Description\n\r==== ============ ====== =============================\n\r( 1)      General [   0] General discussion\n\r( 2)        Ideas [   0] Suggestion for improvement\n\r( 3)     Announce [   0] Announcements from Immortals\n\r( 4)         Bugs [   0] Typos, bugs, errors\n\r( 5)     Personal [   0] Personal messages\n\r\n\rYou current board is General.\n\rYou can both read and write on this board.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+rng 51895 7f5599b5
+step 11 "@connect god"
+rng 51895 7f5599b5
+step 12 "Smokegod"
+out god "\n\r\n\rTHIS IS A MUD BASED ON.....\n\r\n\r                                ROM Version 2.4 beta\n\r\n\r               Original DikuMUD by Hans Staerfeldt, Katja Nyboe,\n\r               Tom Madsen, Michael Seifert, and Sebastian Hammer\n\r               Based on MERC 2.1 code by Hatchet, Furey, and Kahn\n\r               ROM 2.4 copyright (c) 1993-1998 Russ Taylor\n\r\n\rBy what name do you wish to be known? Password: \xff\xfb\x01"
+rng 51895 7f5599b5
+step 13 "smoke123"
+out god "\n\r\xff\xfc\x01Welcome Immortal!\n\r\n\rYou are responsible for following the laws of immortal behavior. These can\n\rbe found by typing 'help laws' or 'help commandments'.\n\r\n\r* Excessive loading is not allowed, and is grounds for deletion.\n\r\n\r* Asking for promotion is grounds for instant deletion.\n\r\n\r* Type 'help jobs' to get some idea of what you should be doing.\n\r\n\r [Hit Return to continue]\n\r"
+rng 51895 7f5599b5
+step 14 "@return"
+out god "\n\r* You are responsible for knowing the rules (type 'rules').  Ignorance of \n\r  the rules is no excuse.\n\r* Important commands: help, commands, news, notes\n\r* Use the delete command to erase unwanted characters\n\r  \n\r[Hit Return to continue]\n\r"
+rng 51895 7f5599b5
+step 15 "@return"
+out dec "\n\rSmokegod has entered the game.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod has entered the game.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "\n\rWelcome to QuickMUD-Python.  Please don't feed the mobiles!\n\rThe Temple Of Mota\n\r  You are in the southern end of the temple hall in the Temple of Mota.\n\rThe temple has been constructed from giant marble blocks, eternal in\n\rappearance, and most of the walls are covered by ancient wall paintings\n\rpicturing gods, giants and peasants.\n\r   Large steps lead down through the grand temple gate, descending the huge\n\rmound upon which the temple is built and ends on the temple square below.\n\r   Equally large steps lead UP through a small door into the ENTRANCE to MUD \n\rSCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.\n\rCherub the Smoke Test is here.\n\rDecimus the Recruit is here.\n\rHassan is here, waiting to dispense some justice.\n\r\nNum          Name Unread Description\n\r==== ============ ====== =============================\n\r( 1)      General [   0] General discussion\n\r( 2)        Ideas [   0] Suggestion for improvement\n\r( 3)     Announce [   0] Announcements from Immortals\n\r( 4)         Bugs [   0] Typos, bugs, errors\n\r( 5)     Personal [   0] Personal messages\n\r\n\rYou current board is General.\n\rYou can both read and write on this board.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+rng 51895 7f5599b5
+step 16 "set skill smokegod all 100"
+out god "\n\r<100hp 100m 100mv> \xff\xf9"
+rng 51895 7f5599b5
+step 17 "set char smokegod mana 30000"
+out god "\n\r<100hp 100m 100mv> \xff\xf9"
+rng 51895 7f5599b5
+step 18 "restore smokegod"
+out god "Ok.\n\r\n\r<100hp 30000m 100mv> \xff\xf9"
+rng 51895 7f5599b5
+step 19 "holylight"
+out god "Holy light mode on.\n\r\n\r<100hp 30000m 100mv> \xff\xf9"
+rng 51895 7f5599b5
+step 20 "cast invis decimus"
+out dec "\n\rSmokegod utters the words, 'uizuguburuhl'.\n\rYou fade out of existence.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'invisibility'.\n\rDecimus fades out of existence.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Decimus fades out of existence.\n\r\n\r<100hp 29995m 100mv> \xff\xf9"
+rng 51896 5ed8996e
+step 21 "@pulse 24"
+rng 51896 5ed8996e
+step 22 "cast cancellation decimus"
+out dec "\n\rSmokegod utters the words, 'qaiqzrrahuai'.\n\rYou are no longer invisible.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'cancellation'.\n\rDecimus fades into existence.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Decimus fades into existence.\n\rOk.\n\r\n\r<100hp 29975m 100mv> \xff\xf9"
+rng 51899 d1eb3d36
+step 23 "@pulse 24"
+rng 51899 d1eb3d36
+step 24 "cast invis decimus"
+out dec "\n\rSmokegod utters the words, 'uizuguburuhl'.\n\rYou fade out of existence.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'invisibility'.\n\rDecimus fades out of existence.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Decimus fades out of existence.\n\r\n\r<100hp 29970m 100mv> \xff\xf9"
+rng 51900 e9723077
+step 25 "@pulse 24"
+rng 51900 e9723077
+step 26 "cast cancellation decimus"
+out dec "\n\rSmokegod utters the words, 'qaiqzrrahuai'.\n\rYou are no longer invisible.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'cancellation'.\n\rDecimus fades into existence.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Decimus fades into existence.\n\rOk.\n\r\n\r<100hp 29950m 100mv> \xff\xf9"
+rng 51903 5850559a
+step 27 "@pulse 24"
+rng 51903 5850559a
+step 28 "cast invis decimus"
+out dec "\n\rSmokegod utters the words, 'uizuguburuhl'.\n\rYou fade out of existence.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'invisibility'.\n\rDecimus fades out of existence.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Decimus fades out of existence.\n\r\n\r<100hp 29945m 100mv> \xff\xf9"
+rng 51904 da7aaa40
+step 29 "@pulse 24"
+rng 51904 da7aaa40
+step 30 "cast cancellation decimus"
+out dec "\n\rSmokegod utters the words, 'qaiqzrrahuai'.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'cancellation'.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Spell failed.\n\r\n\r<100hp 29925m 100mv> \xff\xf9"
+rng 51906 1b2d656f
+step 31 "@pulse 24"
+rng 51906 1b2d656f
+step 32 "cast invis decimus"
+out dec "\n\rSmokegod utters the words, 'uizuguburuhl'.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'invisibility'.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "\n\r<100hp 29920m 100mv> \xff\xf9"
+rng 51907 f84fac3e
+step 33 "@pulse 24"
+rng 51907 f84fac3e
+step 34 "cast cancellation decimus"
+out dec "\n\rSmokegod utters the words, 'qaiqzrrahuai'.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'cancellation'.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Spell failed.\n\r\n\r<100hp 29900m 100mv> \xff\xf9"
+rng 51911 df511cc4
+step 35 "@pulse 24"
+rng 51911 df511cc4
+step 36 "cast invis decimus"
+out dec "\n\rSmokegod utters the words, 'uizuguburuhl'.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'invisibility'.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "\n\r<100hp 29895m 100mv> \xff\xf9"
+rng 51912 93eb034d
+step 37 "@pulse 24"
+rng 51912 93eb034d
+step 38 "cast cancellation decimus"
+out dec "\n\rSmokegod utters the words, 'qaiqzrrahuai'.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'cancellation'.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Spell failed.\n\r\n\r<100hp 29875m 100mv> \xff\xf9"
+rng 51915 4fc7cf4e
+step 39 "@pulse 24"
+rng 51915 4fc7cf4e
+step 40 "cast invis decimus"
+out dec "\n\rSmokegod utters the words, 'uizuguburuhl'.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'invisibility'.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "\n\r<100hp 29870m 100mv> \xff\xf9"
+rng 51916 2850a178
+step 41 "@pulse 24"
+rng 51916 2850a178
+step 42 "cast cancellation decimus"
+out dec "\n\rSmokegod utters the words, 'qaiqzrrahuai'.\n\rYou are no longer invisible.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'cancellation'.\n\rDecimus fades into existence.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Decimus fades into existence.\n\rOk.\n\r\n\r<100hp 29850m 100mv> \xff\xf9"
+rng 51919 9e0ded87
+step 43 "@pulse 24"
+rng 51919 9e0ded87
+step 44 "cast invis decimus"
+out dec "\n\rSmokegod utters the words, 'uizuguburuhl'.\n\rYou fade out of existence.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'invisibility'.\n\rDecimus fades out of existence.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Decimus fades out of existence.\n\r\n\r<100hp 29845m 100mv> \xff\xf9"
+rng 51920 c09b44b3
+step 45 "@pulse 24"
+rng 51920 c09b44b3
+step 46 "cast cancellation decimus"
+out dec "\n\rSmokegod utters the words, 'qaiqzrrahuai'.\n\rYou are no longer invisible.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'cancellation'.\n\rDecimus fades into existence.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Decimus fades into existence.\n\rOk.\n\r\n\r<100hp 29825m 100mv> \xff\xf9"
+rng 51923 585652cd
+step 47 "@pulse 24"
+rng 51923 585652cd
+step 48 "cast invis decimus"
+out dec "\n\rSmokegod utters the words, 'uizuguburuhl'.\n\rYou fade out of existence.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'invisibility'.\n\rDecimus fades out of existence.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Decimus fades out of existence.\n\r\n\r<100hp 29820m 100mv> \xff\xf9"
+rng 51924 9fdf4911
+step 49 "@pulse 24"
+rng 51924 9fdf4911
+step 50 "cast cancellation decimus"
+out dec "\n\rSmokegod utters the words, 'qaiqzrrahuai'.\n\rYou are no longer invisible.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'cancellation'.\n\rDecimus fades into existence.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Decimus fades into existence.\n\rOk.\n\r\n\r<100hp 29800m 100mv> \xff\xf9"
+rng 51926 ad863a1b
+step 51 "@pulse 24"
+rng 51926 ad863a1b
+step 52 "cast invis decimus"
+out dec "\n\rSmokegod utters the words, 'uizuguburuhl'.\n\rYou fade out of existence.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'invisibility'.\n\rDecimus fades out of existence.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Decimus fades out of existence.\n\r\n\r<100hp 29795m 100mv> \xff\xf9"
+rng 51927 ac0787c3
+step 53 "@pulse 24"
+rng 51927 ac0787c3
+step 54 "cast 'dispel magic' decimus"
+out dec "\n\rSmokegod utters the words, 'eugszr waouq'.\n\rYou feel a brief tingling sensation.\n\rJoin a clan if you want to kill players.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'dispel magic'.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "You failed.\n\r\n\r<100hp 29780m 100mv> \xff\xf9"
+rng 51937 98fa3ef8
+step 55 "@pulse 24"
+rng 51937 98fa3ef8
+step 56 "cast invis decimus"
+out dec "\n\rSmokegod utters the words, 'uizuguburuhl'.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'invisibility'.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "\n\r<100hp 29775m 100mv> \xff\xf9"
+rng 51938 1f8c2006
+step 57 "@pulse 24"
+rng 51948 32afb1e5
+step 58 "cast 'dispel magic' decimus"
+out dec "\n\rSmokegod utters the words, 'eugszr waouq'.\n\rYou are no longer invisible.\n\rJoin a clan if you want to kill players.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'dispel magic'.\n\rDecimus fades into existence.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Decimus fades into existence.\n\rOk.\n\r\n\r<100hp 29760m 100mv> \xff\xf9"
+rng 51956 7c15f411
+step 59 "@pulse 24"
+rng 51956 7c15f411
+step 60 "cast invis decimus"
+out dec "\n\rSmokegod utters the words, 'uizuguburuhl'.\n\rYou fade out of existence.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'invisibility'.\n\rDecimus fades out of existence.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Decimus fades out of existence.\n\r\n\r<100hp 29755m 100mv> \xff\xf9"
+rng 51958 f8bd1d8e
+step 61 "@pulse 24"
+rng 51958 f8bd1d8e
+step 62 "cast 'dispel magic' decimus"
+out dec "\n\rSmokegod utters the words, 'eugszr waouq'.\n\rJoin a clan if you want to kill players.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'dispel magic'.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Spell failed.\n\r\n\r<100hp 29740m 100mv> \xff\xf9"
+rng 51962 a7dda492
+step 63 "@pulse 24"
+rng 51962 a7dda492
+step 64 "cast invis decimus"
+out dec "\n\rSmokegod utters the words, 'uizuguburuhl'.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'invisibility'.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "\n\r<100hp 29735m 100mv> \xff\xf9"
+rng 51965 542a0729
+step 65 "@pulse 24"
+rng 51965 542a0729
+step 66 "cast 'dispel magic' decimus"
+out dec "\n\rSmokegod utters the words, 'eugszr waouq'.\n\rYou are no longer invisible.\n\rJoin a clan if you want to kill players.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'dispel magic'.\n\rDecimus fades into existence.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Decimus fades into existence.\n\rOk.\n\r\n\r<100hp 29720m 100mv> \xff\xf9"
+rng 51973 a400b2cc
+step 67 "@pulse 24"
+rng 51973 a400b2cc
+step 68 "cast invis decimus"
+out dec "\n\rSmokegod utters the words, 'uizuguburuhl'.\n\rYou fade out of existence.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'invisibility'.\n\rDecimus fades out of existence.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Decimus fades out of existence.\n\r\n\r<100hp 29715m 100mv> \xff\xf9"
+rng 51974 fb1b8648
+step 69 "@pulse 24"
+rng 51974 fb1b8648
+step 70 "cast 'dispel magic' decimus"
+out dec "\n\rSmokegod utters the words, 'eugszr waouq'.\n\rJoin a clan if you want to kill players.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'dispel magic'.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Spell failed.\n\r\n\r<100hp 29700m 100mv> \xff\xf9"
+rng 51979 8fd201c6
+step 71 "@pulse 24"
+rng 51979 8fd201c6
+step 72 "cast invis decimus"
+out dec "\n\rSmokegod utters the words, 'uizuguburuhl'.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'invisibility'.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "\n\r<100hp 29695m 100mv> \xff\xf9"
+rng 51981 9bd555ac
+step 73 "@pulse 24"
+rng 51981 9bd555ac
+step 74 "cast 'dispel magic' decimus"
+out dec "\n\rSmokegod utters the words, 'eugszr waouq'.\n\rJoin a clan if you want to kill players.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'dispel magic'.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Spell failed.\n\r\n\r<100hp 29680m 100mv> \xff\xf9"
+rng 51989 1390e204
+step 75 "@pulse 24"
+rng 51989 1390e204
+step 76 "cast invis decimus"
+out dec "\n\rSmokegod utters the words, 'uizuguburuhl'.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'invisibility'.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "\n\r<100hp 29675m 100mv> \xff\xf9"
+rng 51991 3b089521
+step 77 "@pulse 24"
+rng 51991 3b089521
+step 78 "cast 'dispel magic' decimus"
+out dec "\n\rSmokegod utters the words, 'eugszr waouq'.\n\rJoin a clan if you want to kill players.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'dispel magic'.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Spell failed.\n\r\n\r<100hp 29660m 100mv> \xff\xf9"
+rng 52003 a0b2a27f
+step 79 "@pulse 24"
+rng 52003 a0b2a27f
+step 80 "cast invis decimus"
+out dec "\n\rSmokegod utters the words, 'uizuguburuhl'.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'invisibility'.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "\n\r<100hp 29655m 100mv> \xff\xf9"
+rng 52004 7f0f430e
+step 81 "@pulse 24"
+rng 52004 7f0f430e
+step 82 "cast 'dispel magic' decimus"
+out dec "\n\rSmokegod utters the words, 'eugszr waouq'.\n\rJoin a clan if you want to kill players.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'dispel magic'.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Spell failed.\n\r\n\r<100hp 29640m 100mv> \xff\xf9"
+rng 52014 ad1bfe55
+step 83 "@pulse 24"
+rng 52014 ad1bfe55
+step 84 "@obj 3021 3001"
+rng 52014 ad1bfe55
+step 85 "get sword"
+out dec "\n\rSmokegod gets a small sword.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod gets a small sword.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "You get a small sword.\n\r\n\r<100hp 29640m 100mv> \xff\xf9"
+rng 52014 ad1bfe55
+step 86 "cast 'enchant weapon' sword"
+out dec "\n\rSmokegod utters the words, 'unsoqpaih xzasai'.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'enchant weapon'.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Nothing seemed to happen.\n\r\n\r<100hp 29540m 100mv> \xff\xf9"
+rng 52016 4d3c1b5b
+step 87 "@pulse 24"
+rng 52016 4d3c1b5b
+step 88 "cast 'enchant weapon' sword"
+out dec "\n\rSmokegod utters the words, 'unsoqpaih xzasai'.\n\rA small sword glows blue.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'enchant weapon'.\n\rA small sword glows blue.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "A small sword glows blue.\n\r\n\r<100hp 29440m 100mv> \xff\xf9"
+rng 52018 6742c869
+step 89 "@pulse 24"
+rng 52018 6742c869
+step 90 "cast 'enchant weapon' sword"
+out dec "\n\rSmokegod utters the words, 'unsoqpaih xzasai'.\n\rA small sword glows blue.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'enchant weapon'.\n\rA small sword glows blue.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "A small sword glows blue.\n\r\n\r<100hp 29340m 100mv> \xff\xf9"
+rng 52020 0e9a6874
+step 91 "@pulse 24"
+rng 52020 0e9a6874
+step 92 "cast 'enchant weapon' sword"
+out dec "\n\rSmokegod utters the words, 'unsoqpaih xzasai'.\n\rA small sword glows a brillant blue!\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'enchant weapon'.\n\rA small sword glows a brillant blue!\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "A small sword glows a brillant blue!\n\r\n\r<100hp 29240m 100mv> \xff\xf9"
+rng 52022 b45e5dae
+step 93 "@pulse 24"
+rng 52022 b45e5dae
+step 94 "cast 'enchant weapon' sword"
+out dec "\n\rSmokegod utters the words, 'unsoqpaih xzasai'.\n\rA small sword glows blue.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'enchant weapon'.\n\rA small sword glows blue.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "A small sword glows blue.\n\r\n\r<100hp 29140m 100mv> \xff\xf9"
+rng 52024 919901b6
+step 95 "@pulse 24"
+rng 52024 919901b6
+step 96 "cast 'enchant weapon' sword"
+out dec "\n\rSmokegod utters the words, 'unsoqpaih xzasai'.\n\rA small sword glows a brillant blue!\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'enchant weapon'.\n\rA small sword glows a brillant blue!\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "A small sword glows a brillant blue!\n\r\n\r<100hp 29040m 100mv> \xff\xf9"
+rng 52026 3d9ef0ef
+step 97 "@pulse 24"
+rng 52028 c7ae9756
+step 98 "cast 'enchant weapon' sword"
+out dec "\n\rSmokegod utters the words, 'unsoqpaih xzasai'.\n\rA small sword shivers violently and explodes!\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out cher "\n\rSmokegod utters the words, 'enchant weapon'.\n\rA small sword shivers violently and explodes!\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "A small sword shivers violently and explodes!\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52031 72699fcb
+step 99 "@pulse 24"
+rng 52031 72699fcb
+step 100 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52031 72699fcb
+step 101 "@pulse 24"
+rng 52031 72699fcb
+step 102 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52031 72699fcb
+step 103 "@pulse 24"
+rng 52031 72699fcb
+step 104 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52031 72699fcb
+step 105 "@pulse 24"
+rng 52031 72699fcb
+step 106 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52031 72699fcb
+step 107 "@pulse 24"
+rng 52031 72699fcb
+step 108 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52031 72699fcb
+step 109 "@pulse 24"
+rng 52031 72699fcb
+step 110 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52031 72699fcb
+step 111 "@pulse 24"
+rng 52031 72699fcb
+step 112 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52031 72699fcb
+step 113 "@pulse 24"
+rng 52031 72699fcb
+step 114 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52031 72699fcb
+step 115 "@pulse 24"
+rng 52031 72699fcb
+step 116 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52031 72699fcb
+step 117 "@pulse 24"
+rng 52031 72699fcb
+step 118 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52031 72699fcb
+step 119 "@pulse 24"
+rng 52031 72699fcb
+step 120 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52031 72699fcb
+step 121 "@pulse 24"
+rng 52031 72699fcb
+step 122 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52031 72699fcb
+step 123 "@pulse 24"
+rng 52031 72699fcb
+step 124 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52031 72699fcb
+step 125 "@pulse 24"
+rng 52031 72699fcb
+step 126 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52031 72699fcb
+step 127 "@pulse 24"
+rng 52031 72699fcb
+step 128 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52031 72699fcb
+step 129 "@pulse 24"
+rng 52031 72699fcb
+step 130 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52031 72699fcb
+step 131 "@pulse 24"
+rng 52031 72699fcb
+step 132 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52031 72699fcb
+step 133 "@pulse 24"
+rng 52031 72699fcb
+step 134 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52031 72699fcb
+step 135 "@pulse 24"
+rng 52032 e191970d
+step 136 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52032 e191970d
+step 137 "@pulse 24"
+rng 52032 e191970d
+step 138 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52032 e191970d
+step 139 "@pulse 24"
+rng 52032 e191970d
+step 140 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52032 e191970d
+step 141 "@pulse 24"
+rng 52032 e191970d
+step 142 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52032 e191970d
+step 143 "@pulse 24"
+rng 52032 e191970d
+step 144 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52032 e191970d
+step 145 "@pulse 24"
+rng 52032 e191970d
+step 146 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52032 e191970d
+step 147 "@pulse 24"
+rng 52032 e191970d
+step 148 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52032 e191970d
+step 149 "@pulse 24"
+rng 52032 e191970d
+step 150 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52032 e191970d
+step 151 "@pulse 24"
+rng 52032 e191970d
+step 152 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52032 e191970d
+step 153 "@pulse 24"
+rng 52032 e191970d
+step 154 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52032 e191970d
+step 155 "@pulse 24"
+rng 52032 e191970d
+step 156 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52032 e191970d
+step 157 "@pulse 24"
+rng 52032 e191970d
+step 158 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52032 e191970d
+step 159 "@pulse 24"
+rng 52032 e191970d
+step 160 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52032 e191970d
+step 161 "@pulse 24"
+rng 52032 e191970d
+step 162 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52032 e191970d
+step 163 "@pulse 24"
+rng 52032 e191970d
+step 164 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52032 e191970d
+step 165 "@pulse 24"
+rng 52032 e191970d
+step 166 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52032 e191970d
+step 167 "@pulse 24"
+rng 52032 e191970d
+step 168 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52032 e191970d
+step 169 "@pulse 24"
+rng 52032 e191970d
+step 170 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52032 e191970d
+step 171 "@pulse 24"
+rng 52032 e191970d
+step 172 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52032 e191970d
+step 173 "@pulse 24"
+rng 52032 e191970d
+step 174 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52032 e191970d
+step 175 "@pulse 24"
+rng 52033 d933ea17
+step 176 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52033 d933ea17
+step 177 "@pulse 24"
+rng 52033 d933ea17
+step 178 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52033 d933ea17
+step 179 "@pulse 24"
+rng 52033 d933ea17
+step 180 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52033 d933ea17
+step 181 "@pulse 24"
+rng 52033 d933ea17
+step 182 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52033 d933ea17
+step 183 "@pulse 24"
+rng 52033 d933ea17
+step 184 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52033 d933ea17
+step 185 "@pulse 24"
+rng 52033 d933ea17
+step 186 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52033 d933ea17
+step 187 "@pulse 24"
+rng 52033 d933ea17
+step 188 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52033 d933ea17
+step 189 "@pulse 24"
+rng 52033 d933ea17
+step 190 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52033 d933ea17
+step 191 "@pulse 24"
+rng 52033 d933ea17
+step 192 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52033 d933ea17
+step 193 "@pulse 24"
+rng 52033 d933ea17
+step 194 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52033 d933ea17
+step 195 "@pulse 24"
+rng 52033 d933ea17
+step 196 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52033 d933ea17
+step 197 "@pulse 24"
+rng 52033 d933ea17
+step 198 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52033 d933ea17
+step 199 "@pulse 24"
+rng 52033 d933ea17
+step 200 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52033 d933ea17
+step 201 "@pulse 24"
+rng 52033 d933ea17
+step 202 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52033 d933ea17
+step 203 "@pulse 24"
+rng 52033 d933ea17
+step 204 "cast 'enchant weapon' sword"
+out god "You are not carrying that.\n\r\n\r<100hp 28940m 100mv> \xff\xf9"
+rng 52033 d933ea17
+step 205 "@pulse 24"
+rng 52033 d933ea17

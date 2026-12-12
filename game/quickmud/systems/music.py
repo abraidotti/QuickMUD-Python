@@ -108,10 +108,9 @@ def song_update(game) -> None:
 def load_songs(game) -> None:
     """Read music.txt: each song is its group and name (strings ending in ~), then lines of lyrics up to a ~ alone,
     and the file ends with #."""
-    from quickmud.core.errors import CWouldCrash
     from quickmud.core.log import bug
     from quickmud.entities.game import c_path
-    from quickmud.world.areafile.reader import Reader
+    from quickmud.world.areafile.reader import EOF, Reader
 
     channel = game.channel_songs
     for i in range(MAX_GLOBAL + 1):  # "reset global"
@@ -120,7 +119,7 @@ def load_songs(game) -> None:
     path = c_path(game, C.MUSIC_FILE)
     if not path.is_file():
         bug("Couldn't open music file, no songs available.", 0)
-        raise CWouldCrash("music.c load_songs: fclose (NULL) when music.txt won't open (#83)")
+        return
     r = Reader.from_path(path)
     songs = game.songs
     for count in range(MAX_SONGS):
@@ -141,7 +140,11 @@ def load_songs(game) -> None:
             r.ungetc()
             if lines >= MAX_LINES:
                 bug("Too many lines in a song -- limit is  %d.", MAX_LINES)
-                break  # sic (#83): lines isn't set, and the rest of its lyrics are read as the next song
+                songs[count].lines = lines
+                while not (r.read_letter() == "~" or r.at_eof):  # skip the rest of its lyrics, to the song's ~
+                    while r.getc() not in ("\n", EOF):
+                        pass
+                break
             songs[count].lyrics[lines] = r.read_string_eol()
             lines += 1
 
@@ -174,8 +177,11 @@ def do_play(ch, argument: str) -> None:
 
     if str_cmp(arg, "list"):
         buffer = new_buf()
-        argument, arg = one_argument(str_)  # sic (#83): "play list NAME" takes NAME as the option, and lists all
+        argument = str_
+        str_, arg = one_argument(argument)
         artist = str_cmp(arg, "artist")
+        if artist:  # else the word is part of the match
+            argument = str_
         match = argument != ""
         add_buf(buffer, capitalize("%s has the following songs available:\n\r" % juke.short_descr))
         col = 0

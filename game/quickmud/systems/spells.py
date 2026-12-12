@@ -214,8 +214,7 @@ def spell_calm(sn: int, level: int, ch, vo, target: int) -> None:
                 affect_to_char(vch, _af(C.TO_AFFECTS, sn, level, c_div(level, 4), location, modifier, C.AFF_CALM))
 
 
-# (spell, the message to the room when it's dispelled, or None) for check_dispel's run through, in the C's order;
-# sic: "existance" (#79)
+# (spell, the message to the room when it's dispelled, or None) for check_dispel's run through, in the C's order
 _DISPELLABLE = (
     ("armor", None), ("bless", None), ("blindness", "$n is no longer blinded."),
     ("calm", "$n no longer looks so peaceful..."), ("change sex", "$n looks more like $mself again."),
@@ -224,7 +223,7 @@ _DISPELLABLE = (
     ("detect magic", None), ("faerie fire", "$n's outline fades."), ("fly", "$n falls to the ground!"),
     ("frenzy", "$n no longer looks so wild."), ("giant strength", "$n no longer looks so mighty."),
     ("haste", "$n is no longer moving so quickly."), ("infravision", None),
-    ("invis", "$n fades into existance."), ("mass invis", "$n fades into existance."), ("pass door", None),
+    ("invis", "$n fades into existence."), ("mass invis", "$n fades into existence."), ("pass door", None),
     ("protection evil", None), ("protection good", None),
     ("sanctuary", "The white aura around $n's body vanishes."), ("shield", "The shield protecting $n vanishes."),
     ("sleep", None), ("slow", "$n is no longer moving so slowly."),
@@ -679,9 +678,8 @@ def _dispel_alignment(sn: int, level: int, ch, victim, protected: str, dam_type:
     if victim.hit > ch.level * 4:
         dam = dice(level, 4)
     else:
-        # UMAX (victim->hit, dice (level, 4)) is a macro: the dice are rolled to compare, and again for the result
-        # if they win (sic, #79)
-        dam = victim.hit if victim.hit > dice(level, 4) else dice(level, 4)
+        dam = dice(level, 4)  # once: UMAX would roll it twice
+        dam = max(victim.hit, dam)
     if _saves(level, victim, dam_type):
         dam = c_div(dam, 2)
     _damage(ch, victim, dam, sn, dam_type, True)
@@ -846,7 +844,7 @@ def spell_enchant_weapon(sn: int, level: int, ch, vo, target: int) -> None:
     # "the moment of truth"
     if result < c_div(fail, 5):  # "item destroyed"
         act("$p shivers violently and explodes!", ch, obj, None, C.TO_CHAR)
-        act("$p shivers violently and explodeds!", ch, obj, None, C.TO_ROOM)  # sic (#79)
+        act("$p shivers violently and explodes!", ch, obj, None, C.TO_ROOM)
         extract_obj(_game(), obj)
         return
     if result < c_div(fail, 2):  # "item disenchanted"
@@ -870,8 +868,7 @@ def spell_enchant_weapon(sn: int, level: int, ch, vo, target: int) -> None:
     if obj.level < C.LEVEL_HERO - 1:
         obj.level = min(C.LEVEL_HERO - 1, obj.level + 1)
     _enchant_bonus(obj, sn, level, C.APPLY_DAMROLL, found[C.APPLY_DAMROLL], added, C.TO_OBJECT, True)
-    # sic: the new hitroll affect's where is new_affect's zero, TO_AFFECTS, not TO_OBJECT (#79)
-    _enchant_bonus(obj, sn, level, C.APPLY_HITROLL, found[C.APPLY_HITROLL], added, C.TO_AFFECTS, True)
+    _enchant_bonus(obj, sn, level, C.APPLY_HITROLL, found[C.APPLY_HITROLL], added, C.TO_OBJECT, True)
 
 
 # C: magic.c spell_energy_drain
@@ -1097,9 +1094,8 @@ def spell_giant_strength(sn: int, level: int, ch, vo, target: int) -> None:
 # C: magic.c spell_harm
 def spell_harm(sn: int, level: int, ch, vo, target: int) -> None:
     victim = vo
-    # UMAX (20, victim->hit - dice (1, 4)) is a macro: the die is rolled to compare, and again for the result if
-    # it wins (sic, #81)
-    dam = 20 if 20 > victim.hit - dice(1, 4) else victim.hit - dice(1, 4)
+    dam = dice(1, 4)  # once: UMAX would roll it twice
+    dam = max(20, victim.hit - dam)
     if _saves(level, victim, C.DAM_HARM):
         dam = min(50, c_div(dam, 2))
     dam = min(100, dam)
@@ -1204,7 +1200,7 @@ def _heat_drop(victim, obj, room_msg: str) -> int:
 
     if can_drop_obj(victim, obj):
         act(room_msg, victim, obj, None, C.TO_ROOM)
-        act("You and drop $p before it burns you.", victim, obj, None, C.TO_CHAR)  # sic (#81)
+        act("You drop $p before it burns you.", victim, obj, None, C.TO_CHAR)
         dam = c_div(number_range(1, obj.level), 6)
         obj_from_char(obj)
         obj_to_room(obj, victim.in_room)
@@ -1259,16 +1255,17 @@ def _skill_name(n: int) -> str:
 
 
 def _identify_bit(paf, weapon_too: bool) -> str:
-    """The line for an affect's bit. Sic: the affect, object and weapon lines end in "\\n" alone (#81)."""
+    """The line for an affect's bit. Sic: the immunity line ends in "\\n" alone, as in 2.4b6-fixed
+    (abraidotti/2.4b6-fixed#112)."""
     from quickmud.entities.handler import affect_bit_name, extra_bit_name, imm_bit_name, weapon_bit_name
 
     where = paf.where
     if where == C.TO_AFFECTS:
-        return "Adds %s affect.\n" % affect_bit_name(paf.bitvector)
+        return "Adds %s affect.\n\r" % affect_bit_name(paf.bitvector)
     if where == C.TO_OBJECT:
-        return "Adds %s object flag.\n" % extra_bit_name(paf.bitvector)
+        return "Adds %s object flag.\n\r" % extra_bit_name(paf.bitvector)
     if where == C.TO_WEAPON and weapon_too:
-        return "Adds %s weapon flags.\n" % weapon_bit_name(paf.bitvector)
+        return "Adds %s weapon flags.\n\r" % weapon_bit_name(paf.bitvector)
     if where == C.TO_IMMUNE:
         return "Adds immunity to %s.\n" % imm_bit_name(paf.bitvector)
     if where == C.TO_RESIST:
@@ -1346,9 +1343,9 @@ def spell_identify(sn: int, level: int, ch, vo, target: int) -> None:
 def spell_infravision(sn: int, level: int, ch, vo, target: int) -> None:
     victim = vo
     if is_affected(victim, C.AFF_INFRARED):
-        _already(ch, victim, "You can already see in the dark.\n\r", "$N already has infravision.\n\r")
+        _already(ch, victim, "You can already see in the dark.\n\r", "$N already has infravision.")
         return
-    act("$n's eyes glow red.\n\r", ch, None, None, C.TO_ROOM)  # sic: act adds a line end of its own too (#81)
+    act("$n's eyes glow red.", ch, None, None, C.TO_ROOM)
     affect_to_char(victim, _af(C.TO_AFFECTS, sn, level, 2 * level, C.APPLY_NONE, 0, C.AFF_INFRARED))
     send_to_char("Your eyes glow red.\n\r", victim)
 
@@ -1616,7 +1613,7 @@ def spell_recharge(sn: int, level: int, ch, vo, target: int) -> None:
         v[1] = 0
     elif percent <= chance:
         act("$p glows softly.", ch, obj, None, C.TO_CHAR)
-        act("$p glows softly.", ch, obj, None, C.TO_CHAR)  # sic: twice to the caster, not to the room (#81)
+        act("$p glows softly.", ch, obj, None, C.TO_ROOM)
         chargemax = v[1] - v[2]
         chargeback = max(1, c_div(chargemax * percent, 100)) if chargemax > 0 else 0
         v[2] += chargeback
@@ -1951,9 +1948,8 @@ def spell_gas_breath(sn: int, level: int, ch, vo, target: int) -> None:
     vch = people[0] if people else None
     while vch is not None:
         vch_next = next_in_room(vch)
-        # sic: a mob breathing spares the mobs it's fighting, where fire and frost spare those it isn't (#81)
         if not (is_safe_spell(ch, vch, True)
-                or (ch.is_npc and vch.is_npc and (ch.fighting is vch or vch.fighting is ch))):
+                or (ch.is_npc and vch.is_npc and (ch.fighting is not vch or vch.fighting is not ch))):
             if _saves(level, vch, C.DAM_POISON):
                 poison_effect(vch, c_div(level, 2), c_div(dam, 4), C.TARGET_CHAR)
                 _damage(ch, vch, c_div(dam, 2), sn, C.DAM_POISON, True)

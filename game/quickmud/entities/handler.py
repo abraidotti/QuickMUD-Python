@@ -889,13 +889,11 @@ def check_immune(ch: Char, dam_type: int) -> int:
     bit = _IMM_BIT.get(dam_type)
     if bit is None:
         return default
-    # sic: as in the C, immune is still -1 on each test below, so the vulnerable branch's first two cases never
-    # happen (#75)
     if ch.imm_flags & bit:
         immune = C.IS_IMMUNE
     elif ch.res_flags & bit and immune != C.IS_IMMUNE:
         immune = C.IS_RESISTANT
-    elif ch.vuln_flags & bit:
+    if ch.vuln_flags & bit:
         if immune == C.IS_IMMUNE:
             immune = C.IS_RESISTANT
         elif immune == C.IS_RESISTANT:

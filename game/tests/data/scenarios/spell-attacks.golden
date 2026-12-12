@@ -190,98 +190,98 @@ step 62 "set char smokegod align 0"
 out god "\n\r<10hp 29888m 100mv> \xff\xf9"
 rng 52669 bfd784c9
 step 63 "cast 'dispel evil' goblin"
-out cher "\n\rSmokegod utters the words, 'dispel evil'.\n\rSmokegod's dispel evil does UNSPEAKABLE things to the goblin!\n\rThe goblin is DEAD!!\n\rThe goblin hits the ground ... DEAD.\n\r\n\r<62hp 29910m 100mv> \xff\xf9"
-out god "Your dispel evil does UNSPEAKABLE things to the goblin!\n\rThe goblin is DEAD!!\n\rYou receive 0 experience points.\n\rThe goblin hits the ground ... DEAD.\n\r\n\r<10hp 29873m 100mv> \xff\xf9"
-rng 52793 10340797
+out cher "\n\rSmokegod utters the words, 'dispel evil'.\n\rSmokegod's dispel evil does UNSPEAKABLE things to the goblin!\n\rThe goblin is DEAD!!\n\rYou hear the goblin's death cry.\n\r\n\r<62hp 29910m 100mv> \xff\xf9"
+out god "Your dispel evil does UNSPEAKABLE things to the goblin!\n\rThe goblin is DEAD!!\n\rYou receive 0 experience points.\n\rYou hear the goblin's death cry.\n\r\n\r<10hp 29873m 100mv> \xff\xf9"
+rng 52735 e21a6607
 step 64 "@pulse 24"
-rng 52793 10340797
+rng 52735 e21a6607
 step 65 "cast 'dispel evil' 2.drunk"
 out god "They aren't here.\n\r\n\r<10hp 29873m 100mv> \xff\xf9"
-rng 52793 10340797
+rng 52735 e21a6607
 step 66 "@pulse 24"
-rng 52793 10340797
+rng 52735 e21a6607
 step 67 "cast 'dispel evil' fido"
 out cher "\n\rSmokegod utters the words, 'dispel evil'.\n\r\n\r<62hp 29910m 100mv> \xff\xf9"
 out god "The beastly fido does not seem to be affected.\n\rYou dodge the beastly fido's attack.\n\rThe beastly fido is in excellent condition. \n\r\n\r<10hp 29858m 100mv> \xff\xf9"
-rng 52804 ddd864b1
+rng 52743 31750a24
 step 68 "@pulse 24"
-rng 52804 ddd864b1
+rng 52743 31750a24
 step 69 "cast 'dispel good' 2.drunk"
 out god "They aren't here.\n\rThe beastly fido is in excellent condition. \n\r\n\r<10hp 29858m 100mv> \xff\xf9"
-rng 52804 ddd864b1
+rng 52743 31750a24
 step 70 "@pulse 24"
-rng 52804 ddd864b1
+rng 52743 31750a24
 step 71 "cast 'dispel good' goblin"
 out god "They aren't here.\n\rThe beastly fido is in excellent condition. \n\r\n\r<10hp 29858m 100mv> \xff\xf9"
-rng 52804 ddd864b1
+rng 52743 31750a24
 step 72 "@pulse 24"
-rng 52804 ddd864b1
+rng 52743 31750a24
 step 73 "cast 'dispel good' fido"
 out cher "\n\rSmokegod utters the words, 'dispel good'.\n\r\n\r<62hp 29910m 100mv> \xff\xf9"
 out god "The beastly fido does not seem to be affected.\n\rThe beastly fido is in excellent condition. \n\r\n\r<10hp 29843m 100mv> \xff\xf9"
-rng 52805 9d8cc235
+rng 52744 ec4d69fb
 step 74 "@pulse 24"
-rng 52805 9d8cc235
+rng 52744 ec4d69fb
 step 75 "peace"
 out god "Ok.\n\r\n\r<10hp 29843m 100mv> \xff\xf9"
-rng 52805 9d8cc235
+rng 52744 ec4d69fb
 step 76 "@mob 3124 3700"
-rng 52809 32d9d422
+rng 52747 47c37d52
 step 77 "@mob 9006 3700"
-rng 52898 7b7a7110
+rng 52829 97aacff4
 step 78 "@as cher"
-rng 52898 7b7a7110
+rng 52829 97aacff4
 step 79 "cast 'energy drain' duck"
-out cher "Wow....what a rush!\n\rYour energy drain does UNSPEAKABLE things to the duck!\n\rThe duck is DEAD!!\n\rYou receive 0 experience points.\n\rThe duck spills her guts all over the floor.\n\r\n\r<62hp 29875m 100mv> \xff\xf9"
-out god "\n\rCherub utters the words, 'energy drain'.\n\rCherub's energy drain does UNSPEAKABLE things to the duck!\n\rThe duck is DEAD!!\n\rThe duck spills her guts all over the floor.\n\r\n\r<10hp 29843m 100mv> \xff\xf9"
-rng 52903 853a9dd2
+out cher "Wow....what a rush!\n\rYour energy drain does UNSPEAKABLE things to the duck!\n\rThe duck is DEAD!!\n\rYou receive 0 experience points.\n\rYou hear the duck's death cry.\n\r\n\r<62hp 29875m 100mv> \xff\xf9"
+out god "\n\rCherub utters the words, 'energy drain'.\n\rCherub's energy drain does UNSPEAKABLE things to the duck!\n\rThe duck is DEAD!!\n\rYou hear the duck's death cry.\n\r\n\r<10hp 29843m 100mv> \xff\xf9"
+rng 52834 2b41b3b1
 step 80 "@pulse 24"
-rng 52903 853a9dd2
+rng 52834 2b41b3b1
 step 81 "cast 'energy drain' septon"
-out cher "The septon's beating mauls you.\n\rThat really did HURT!\n\rThe septon is in excellent condition. \n\r\n\r<36hp 29840m 100mv> \xff\xf9"
-out god "\n\rCherub utters the words, 'energy drain'.\n\rThe septon's beating mauls Cherub.\n\r\n\r<10hp 29843m 100mv> \xff\xf9"
-rng 52919 d0195ad4
+out cher "You dodge the septon's attack.\n\rThe septon is in excellent condition. \n\r\n\r<62hp 29840m 100mv> \xff\xf9"
+out god "\n\rCherub utters the words, 'energy drain'.\n\r\n\r<10hp 29843m 100mv> \xff\xf9"
+rng 52851 739338e3
 step 82 "@pulse 24"
-rng 52919 d0195ad4
+rng 52851 739338e3
 step 83 "@as god"
-rng 52919 d0195ad4
+rng 52851 739338e3
 step 84 "peace"
 out god "Ok.\n\r\n\r<10hp 29843m 100mv> \xff\xf9"
-rng 52919 d0195ad4
+rng 52851 739338e3
 step 85 "@mob 350 3700"
-rng 52940 5715a129
+rng 52878 1a4bec85
 step 86 "@as god"
-rng 52940 5715a129
+rng 52878 1a4bec85
 step 87 "cast earthquake"
-out cher "\n\rSmokegod utters the words, 'earthquake'.\n\rSmokegod makes the earth tremble and shiver.\n\rSmokegod's earthquake misses the pet dragon.\n\rSmokegod's earthquake grazes the septon.\n\rSmokegod's earthquake does UNSPEAKABLE things to the beastly fido!\n\rThe beastly fido is DEAD!!\n\rYou hear the beastly fido's death cry.\n\r\n\r<36hp 29840m 100mv> \xff\xf9"
-out god "The earth trembles beneath your feet!\n\rYour earthquake misses the pet dragon.\n\rYour earthquake grazes the septon.\n\rYour earthquake does UNSPEAKABLE things to the beastly fido!\n\rThe beastly fido is DEAD!!\n\rYou receive 0 experience points.\n\rYou hear the beastly fido's death cry.\n\rThe pet dragon is in excellent condition. \n\r\n\r<10hp 29828m 100mv> \xff\xf9"
-rng 52947 01a0f42b
+out cher "\n\rSmokegod utters the words, 'earthquake'.\n\rSmokegod makes the earth tremble and shiver.\n\rSmokegod's earthquake misses the pet dragon.\n\rSmokegod's earthquake grazes the septon.\n\rSmokegod's earthquake does UNSPEAKABLE things to the beastly fido!\n\rThe beastly fido is DEAD!!\n\rThe beastly fido hits the ground ... DEAD.\n\r\n\r<62hp 29840m 100mv> \xff\xf9"
+out god "The earth trembles beneath your feet!\n\rYour earthquake misses the pet dragon.\n\rYour earthquake grazes the septon.\n\rYour earthquake does UNSPEAKABLE things to the beastly fido!\n\rThe beastly fido is DEAD!!\n\rYou receive 0 experience points.\n\rThe beastly fido hits the ground ... DEAD.\n\rThe pet dragon is in excellent condition. \n\r\n\r<10hp 29828m 100mv> \xff\xf9"
+rng 52885 291b23db
 step 88 "@pulse 24"
-rng 52947 01a0f42b
+rng 52885 291b23db
 step 89 "peace"
 out god "Ok.\n\r\n\r<10hp 29828m 100mv> \xff\xf9"
-rng 52947 01a0f42b
+rng 52885 291b23db
 step 90 "@as cher"
-rng 52947 01a0f42b
+rng 52885 291b23db
 step 91 "cast 'call lightning'"
-out cher "You must be out of doors.\n\r\n\r<36hp 29825m 100mv> \xff\xf9"
+out cher "You must be out of doors.\n\r\n\r<62hp 29825m 100mv> \xff\xf9"
 out god "\n\rCherub utters the words, 'call lightning'.\n\r\n\r<10hp 29828m 100mv> \xff\xf9"
-rng 52948 96c80eee
+rng 52886 fc85f5c9
 step 92 "@pulse 24"
-rng 52948 96c80eee
+rng 52886 fc85f5c9
 step 93 "@as god"
-rng 52948 96c80eee
+rng 52886 fc85f5c9
 step 94 "transfer cherub 3005"
-out cher "\n\rSmokegod has transferred you.\n\rThe Temple Square\n\r  You are standing on the temple square.  Huge marble steps lead up to the\n\rtemple gate.  The entrance to the Clerics Guild is to the west, and the old\n\rGrunting Boar Inn, is to the east.  Just south of here you see the market\n\rsquare, the center of Midgaard.\n\r     A small white fountain gushes forth here.\n\r\n\r<36hp 29825m 100mv> \xff\xf9"
+out cher "\n\rSmokegod has transferred you.\n\rThe Temple Square\n\r  You are standing on the temple square.  Huge marble steps lead up to the\n\rtemple gate.  The entrance to the Clerics Guild is to the west, and the old\n\rGrunting Boar Inn, is to the east.  Just south of here you see the market\n\rsquare, the center of Midgaard.\n\r     A small white fountain gushes forth here.\n\r\n\r<62hp 29825m 100mv> \xff\xf9"
 out god "Cherub disappears in a mushroom cloud.\n\rOk.\n\r\n\r<10hp 29828m 100mv> \xff\xf9"
-rng 52948 96c80eee
+rng 52886 fc85f5c9
 step 95 "@as cher"
-rng 52948 96c80eee
+rng 52886 fc85f5c9
 step 96 "cast 'call lightning'"
-out cher "You need bad weather.\n\r\n\r<36hp 29810m 100mv> \xff\xf9"
-rng 52950 b6eaafd1
+out cher "You need bad weather.\n\r\n\r<62hp 29810m 100mv> \xff\xf9"
+rng 52888 2800cc49
 step 97 "@pulse 24"
-rng 52950 b6eaafd1
+rng 52888 2800cc49
 step 98 "@state"
 state room 3005 light 0 people player
 state exit 0 to 3001 info 0 key -1
@@ -289,22 +289,21 @@ state exit 1 to 3006 info 0 key -1
 state exit 2 to 3014 info 0 key -1
 state exit 3 to 3004 info 0 key -1
 state exit 4 to 3057 info 0 key -1
-state char Cherub 52 pos 8 hit 36/100 mana 29810/30000 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 65536 affected_by 0 train 0 on 0 stats 13 13 13 13 13
+state char Cherub 52 pos 8 hit 62/100 mana 29810/30000 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 65536 affected_by 0 train 0 on 0 stats 13 13 13 13 13
 state obj floor 3135 wear -1 timer 0 cost 0 values 0 0 0 0 0
 state room 3700 light 0 people mob mob player
 state exit 0 to 3757 info 0 key 0
 state exit 2 to 3744 info 3 key -1
 state exit 5 to 3001 info 0 key 0
-state char mob 350 pos 8 hit 114/114 mana 141/141 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 131203 affected_by 524936 train 0 on 0 stats 12 16 13 14 13
+state char mob 350 pos 8 hit 116/116 mana 141/141 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 131203 affected_by 524936 train 0 on 0 stats 12 16 13 14 13
 state   affect 80 level 10 duration -1 location 0 modifier 0 bitvector 128
-state char mob 9006 pos 8 hit 473/523 mana 206/206 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 196675 affected_by 520 train 0 on 0 stats 17 20 20 17 17
+state char mob 9006 pos 8 hit 463/516 mana 199/199 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 196675 affected_by 520 train 0 on 0 stats 17 20 20 17 17
 state char Smokegod 60 pos 8 hit 10/100 mana 29828/30000 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 65536 affected_by 1024 train 0 on 0 stats 13 13 13 13 13
 state   affect 29 level 45 duration 90 location 24 modifier 5 bitvector 1024
 state   affect 29 level 45 duration 90 location 18 modifier -5 bitvector 1024
-state obj floor 10 wear -1 timer 4 cost 0 values 0 0 0 1 0
-state obj floor 10 wear -1 timer 5 cost 0 values 0 0 0 1 0
-state obj floor 16 wear -1 timer 4 cost 0 values 5 5 0 1 0
-state obj floor 10 wear -1 timer 4 cost 0 values 0 0 0 1 0
+state obj floor 10 wear -1 timer 6 cost 0 values 0 0 0 1 0
+state obj floor 10 wear -1 timer 6 cost 0 values 0 0 0 1 0
+state obj floor 10 wear -1 timer 3 cost 0 values 0 0 0 1 0
 state obj floor 10 wear -1 timer 6 cost 0 values 0 0 0 1 0
 state obj floor 14 wear -1 timer 6 cost 0 values 20 20 0 0 0
 state obj floor 10 wear -1 timer 4 cost 0 values 0 0 0 1 0
@@ -316,4 +315,4 @@ state obj floor 10 wear -1 timer 6 cost 0 values 0 0 0 1 0
 state obj floor 10 wear -1 timer 5 cost 0 values 0 0 0 1 0
 state obj floor 10 wear -1 timer 3 cost 0 values 0 0 0 1 0
 state obj floor 13 wear -1 timer 5 cost 0 values 16 16 0 0 0
-rng 52950 b6eaafd1
+rng 52888 2800cc49

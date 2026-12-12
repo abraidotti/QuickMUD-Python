@@ -89,7 +89,7 @@ def spec_troll_member(ch) -> bool:
 def spec_ogre_member(ch) -> bool:
     return _gang(ch, C.GROUP_VNUM_TROLLS, (
         "$n yells 'I've been looking for you, punk!'",
-        "With a scream of rage, $n attacks $N.'",  # sic (#83): a stray quote
+        "With a scream of rage, $n attacks $N.",
         "$n says 'What's Troll filth like you doing around here?'",
         "$n cracks his knuckles and says 'Do ya feel lucky?'",
         "$n says 'There's no cops to save you this time!'",
@@ -164,7 +164,7 @@ def spec_nasty(ch) -> bool:
     roll = number_bits(2)
     if roll == 0:
         act("$n rips apart your coin purse, spilling your gold!", ch, None, victim, C.TO_VICT)
-        act("You slash apart $N's coin purse and gather his gold.", ch, None, victim, C.TO_CHAR)
+        act("You slash apart $N's coin purse and gather $S gold.", ch, None, victim, C.TO_CHAR)
         act("$N's coin purse is ripped apart!", ch, None, victim, C.TO_NOTVICT)
         gold = c_div(victim.gold, 10)  # "steal 10% of his gold"
         victim.gold -= gold
@@ -281,7 +281,7 @@ def spec_cast_adept(ch) -> bool:
     if roll == 6:
         act("$n utters the words 'judicandus eugzagz'.", ch, None, None, C.TO_ROOM)
         S.spell_cure_disease(skill_lookup("cure disease"), ch.level, ch, victim, C.TARGET_CHAR)
-        # sic (#83): no return TRUE, so this one says it did nothing
+        return True
     return False
 
 
@@ -413,7 +413,7 @@ def spec_guard(ch) -> bool:
         _multi_hit(ch, victim)
         return True
     if ech is not None:
-        act("$n screams 'PROTECT THE INNOCENT!!  BANZAI!!", ch, None, None, C.TO_ROOM)  # sic (#83): no closing quote
+        act("$n screams 'PROTECT THE INNOCENT!!  BANZAI!!'", ch, None, None, C.TO_ROOM)
         _multi_hit(ch, ech)
         return True
     return False
@@ -503,10 +503,9 @@ def spec_poison(ch) -> bool:
 
 
 def _share(level: int) -> int:
-    """UMIN (number_range (1, 20), ch->level / 2): sic (#83), the macro rolls again when the roll is the smaller."""
-    if number_range(1, 20) < c_div(level, 2):
-        return number_range(1, 20)
-    return c_div(level, 2)
+    """UMIN (share, ch->level / 2), with the share rolled once: UMIN would roll it twice."""
+    share = number_range(1, 20)
+    return min(share, c_div(level, 2))
 
 
 # C: special.c spec_thief
