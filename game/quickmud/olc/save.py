@@ -5,6 +5,10 @@ The C walks the vnum hash tables (bucket 0 to 1023, newest first in a bucket), s
 shops come out in that order, not the file's. Its strings go through fprintf's %s, which prints a NULL pointer as
 "(null)" (glibc); _s does the same for None.
 
+The loaders push an object's affects and extra descriptions, a room's extra descriptions and a mob's programs onto
+the front of their lists, so these are written back to front, and a save keeps the file's order (#92). The C wrote
+them front to back, which flipped them at every save.
+
 Part of QuickMUD-Python, derived from DikuMUD (c) 1990-91 Sebastian Hammer, Michael Seifert, Hans Henrik Staerfeldt,
 Tom Madsen and Katja Nyboe; Merc (c) 1992-93 Michael Chastain, Michael Quan and Mitchell Tse; and ROM 2.4
 (c) 1993-98 Russ Taylor. Ported from src/olc_save.c. Licence terms: README.md#licence-terms and doc/.
@@ -68,20 +72,12 @@ def _open(game, name: str):
 
 # C: olc_save.c fix_string
 def fix_string(s: str | None) -> str | None:
-    """The string without "\\r" and "~" (None for NULL, which the C returns as '\\0'). The C copies the character
-    after one it skips without looking at it, so a second "\\r" or "~" in a row stays; a skip onto the end of the
-    string ends it (the C then reads on past the terminator, into a part of its buffer nothing prints)."""
+    """The string without "\\r" and "~" (None for NULL, which the C returns as '\\0'). Every character is looked at,
+    and it stops at the end of the string. The C copied the character after one it skipped without looking at it,
+    so a second "\\r" or "~" in a row stayed, and a skip onto the end read past it (#92)."""
     if s is None:
         return None
-    chars, p, n = [], 0, len(s)
-    while p < n:
-        if s[p] in "\r~":
-            p += 1
-            if p == n:
-                break
-        chars.append(s[p])
-        p += 1
-    out = "".join(chars)
+    out = s.replace("\r", "").replace("~", "")
     if len(out) >= STRFIX:
         raise CWouldCrash(f"olc_save.c fix_string: {len(out)} characters overflow its {STRFIX}-byte buffer")
     return out
@@ -164,8 +160,7 @@ def save_mobile(fp, p) -> None:
     w("%s " % fwrite_flag(p.form))
     w("%s " % fwrite_flag(p.parts))
     w("%s " % _s(SIZE_TABLE[p.size].name))
-    # The C's test is backwards (#92): a material is written as "unknown", and an empty one as itself.
-    w("%s\n" % (_s(p.material) if not p.material else "unknown"))
+    w("%s\n" % (_s(p.material) if p.material else "unknown"))  # the C's test was backwards (#92)
     for letter, race_bits, own in (("act", race.act, p.act), ("aff", race.aff, p.affected_by),
                                    ("off", race.off, p.off_flags), ("imm", race.imm, p.imm_flags),
                                    ("res", race.res, p.res_flags), ("vul", race.vuln, p.vuln_flags),
@@ -173,7 +168,7 @@ def save_mobile(fp, p) -> None:
         temp = _dif(race_bits, own)
         if temp:
             w("F %s %s\n" % (letter, fwrite_flag(temp)))
-    for prog in p.mprogs:
+    for prog in reversed(p.mprogs):  # back to front: the loader pushes each onto the front (#92)
         w("M %s %d %s~\n" % (mprog_type_to_name(prog.trig_type), prog.vnum, _s(prog.trig_phrase)))
 
 
@@ -227,7 +222,7 @@ def save_object(fp, p) -> None:
     letter = ("P" if c > 90 else "G" if c > 75 else "A" if c > 50 else "W" if c > 25 else "D" if c > 10
               else "B" if c > 0 else "R")
     w("%s\n" % letter)
-    for af in p.affected:
+    for af in reversed(p.affected):  # back to front, as the mob's programs (#92)
         if af.where == C.TO_OBJECT or af.bitvector == 0:
             w("A\n%d %d\n" % (af.location, af.modifier))
         else:
@@ -238,7 +233,7 @@ def save_object(fp, p) -> None:
             else:
                 w(where)
             w("%d %d %s\n" % (af.location, af.modifier, fwrite_flag(af.bitvector)))
-    for ed in p.extra_descr:
+    for ed in reversed(p.extra_descr):
         w("E\n%s~\n%s~\n" % (_s(ed.keyword), _s(fix_string(ed.description))))
 
 
@@ -270,18 +265,17 @@ def save_rooms(fp, area) -> None:
         w("0 ")
         w("%d " % room.room_flags)
         w("%d\n" % room.sector_type)
-        for ed in room.extra_descr:
+        for ed in reversed(room.extra_descr):  # back to front, as an object's (#92)
             w("E\n%s~\n%s~\n" % (_s(ed.keyword), _s(fix_string(ed.description))))
         for door in range(C.MAX_DIR):
             ex = room.exit[door]
             if ex is None or ex.to_room is None:
                 continue
-            # "HACK : TO PREVENT EX_LOCKED etc without EX_ISDOOR to stop booting the mud": this changes the exit,
-            # and takes EX_ISDOOR off a door with nothing else set, one that starts open (#92)
+            # "HACK : TO PREVENT EX_LOCKED etc without EX_ISDOOR to stop booting the mud". It only adds EX_ISDOOR:
+            # the C also took it off a door with nothing else set, one that starts open, which was then saved as no
+            # door (#92).
             if ex.rs_flags & _DOOR_FLAGS:
                 ex.rs_flags |= C.EX_ISDOOR
-            else:
-                ex.rs_flags &= ~C.EX_ISDOOR
             locks = 0
             door_ = ex.rs_flags & C.EX_ISDOOR
             pick, nopass = ex.rs_flags & C.EX_PICKPROOF, ex.rs_flags & C.EX_NOPASS
@@ -366,10 +360,10 @@ def save_resets(fp, area) -> None:
                                                              _s(room.name)))
                     elif c == "P":
                         last_obj = index.get_obj_index(rs.arg1)
-                        # "put inside" names the object itself, not its container (arg3) (#92)
+                        into = index.get_obj_index(rs.arg3)  # the container; the C named the object twice (#92)
                         w("P 0 %d %d %d %d %s put inside %s\n" % (rs.arg1, rs.arg2, rs.arg3, rs.arg4,
                                                                   capitalize(_short(last_obj, "P")),
-                                                                  _short(last_obj, "P")))
+                                                                  _s(into.short_descr) if into else "!NO_OBJ!"))
                     elif c == "G":
                         w("G 0 %d 0 %s is given to %s\n" % (
                             rs.arg1, capitalize(_short(index.get_obj_index(rs.arg1), "G")),
@@ -429,7 +423,9 @@ def save_other_helps(ch) -> None:
 
     game = _game()
     for ha in game.index.had_list:
-        if ha.changed:
+        # An area's own help file is the area's file, written whole by save_area. The C wrote it here too, with
+        # nothing but the helps, when the area itself wasn't saved (#102).
+        if ha.changed and ha.area is None:
             fp = _open(game, ha.filename)
             if fp is None:  # perror (ha->filename), to stderr
                 return
@@ -446,7 +442,7 @@ def save_area(area) -> None:
     fp = _open(game, area.file_name)
     if fp is None:
         bug("Open_area: fopen", 0)
-        raise CWouldCrash(f"olc_save.c save_area: can't open {area.file_name}, and fprintf gets a NULL file")
+        return  # the C went on, and wrote to a NULL file (#92)
     with fp:
         w = fp.write
         w("#AREADATA\n")
@@ -471,6 +467,13 @@ def save_area(area) -> None:
 # C: olc.c get_area_data
 def get_area_data(vnum: int):
     return next((a for a in _game().index.areas if a.vnum == vnum), None)
+
+
+def _builds_any(ch) -> bool:
+    """A builder of at least one area, as asave needs to write area.lst (#92). The game itself (no character) is."""
+    from quickmud.entities.handler import is_builder
+
+    return ch is None or any(is_builder(ch, area) for area in _game().index.areas)
 
 
 # C: olc_save.c do_asave
@@ -506,6 +509,10 @@ def do_asave(ch, argument: str) -> None:
             return
         save_area_list(game)
         save_area(area)
+        return
+
+    if (str_cmp("world", arg1) or str_cmp("changed", arg1) or str_cmp(arg1, "list")) and not _builds_any(ch):
+        send_to_char("You are not a builder for any area.\n\r", ch)  # each of these writes area.lst (#92)
         return
 
     if str_cmp("world", arg1):  # "Save the world, only authorized areas."
@@ -565,9 +572,14 @@ def do_asave(ch, argument: str) -> None:
         elif d.editor in (ED_OBJECT, ED_MOBILE):
             area = d.pEdit.area
         elif d.editor == ED_HELP:
-            send_to_char("Grabando area : ", ch)
-            save_other_helps(ch)
-            return
+            from quickmud.olc.hedit import get_help_area
+
+            had = get_help_area(d.pEdit)
+            if had is None or had.area is None:
+                send_to_char("Saving helps: ", ch)  # "Grabando area : " (#92)
+                save_other_helps(ch)
+                return
+            area = had.area  # an area's own help file is saved with the area (#102)
         else:
             area = ch.in_room.area
         if not is_builder(ch, area):

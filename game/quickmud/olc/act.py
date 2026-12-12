@@ -155,8 +155,8 @@ def show_help(ch, argument: str) -> bool:
                     if str_prefix(spell, word):
                         show_skill_cmds(ch, tar)
                         break
-                else:
-                    send_to_char("Syntax:  ? spell [ignore/attack/defend/self/object/all]\n\r", ch)
+                else:  # "? spell" in the C (#94)
+                    send_to_char("Syntax:  ? spells [ignore/attack/defend/self/object/all]\n\r", ch)
             else:
                 show_flag_cmds(ch, structure)
             return False
@@ -251,18 +251,21 @@ def _isalnum(c: str) -> bool:
 
 # C: olc_act.c aedit_file
 def aedit_file(ch, argument: str) -> bool:
-    """The check counts the whole argument's length but looks at the first word (lower-cased), so a second word, a
-    trailing space or a quote finds the end of the word and is refused as not a letter or number."""
-    _, file = one_argument(argument)  # "Forces Lowercase"
+    """One word (lower-cased) of up to eight letters and numbers. The C measured the whole argument but checked the
+    first word, so a second word was refused as "Only letters and numbers are valid." (#94)."""
+    rest, file = one_argument(argument)  # "Forces Lowercase"
     if argument == "":
         send_to_char("Syntax:  filename [$file]\n\r", ch)
         return False
-    length = len(argument)
+    if rest != "":
+        send_to_char("The file name must be one word.\n\r", ch)
+        return False
+    length = len(file)
     if length > 8:
         send_to_char("No more than eight characters allowed.\n\r", ch)
         return False
     for i in range(length):  # "Allow only letters and numbers."
-        if not _isalnum(file[i] if i < len(file) else "\0"):
+        if not _isalnum(file[i]):
             send_to_char("Only letters and numbers are valid.\n\r", ch)
             return False
     _area(ch).file_name = file + ".are"
@@ -301,9 +304,10 @@ def aedit_security(ch, argument: str) -> bool:
 
 # C: olc_act.c aedit_builder
 def aedit_builder(ch, argument: str) -> bool:
-    """A name found anywhere in the builders (strstr, so "Del" finds "Delver") is taken out; one that isn't is
-    added, and the list's words capitalised. "Builder added." is followed by the list, with no line end."""
-    from quickmud.olc.strings import string_proper, string_replace, string_unpad
+    """A name that's one of the builders' words, ignoring case, is taken out; one that isn't is added, and the
+    list's words capitalised. "Builder added." is followed by the list, with no line end. The C found names
+    anywhere in the list (strstr, so "Del" cut "Del" out of "Delver"), and case-sensitively (#94)."""
+    from quickmud.olc.strings import string_proper
 
     area = _area(ch)
     _, name = one_argument(argument)
@@ -312,15 +316,13 @@ def aedit_builder(ch, argument: str) -> bool:
         send_to_char("Syntax:  builder All      -allows everyone\n\r", ch)
         return False
     name = upper(name[0]) + name[1:]
-    if name in area.builders:
-        area.builders = string_unpad(string_replace(area.builders, name, ""))
-        if area.builders == "":
-            area.builders = "None"
+    words = area.builders.split()
+    if any(str_cmp(word, name) for word in words):
+        area.builders = " ".join(word for word in words if not str_cmp(word, name)) or "None"
         send_to_char("Builder removed.\n\r", ch)
         return True
     buf = ""
-    if "None" in area.builders:
-        area.builders = string_unpad(string_replace(area.builders, "None", ""))
+    area.builders = " ".join(word for word in words if word != "None")
     if area.builders != "":
         buf += area.builders + " "
     buf += name
@@ -355,12 +357,12 @@ def aedit_vnum(ch, argument: str) -> bool:
     if owner is not None and owner is not area:
         send_to_char("AEdit:  Lower vnum already assigned.\n\r", ch)
         return False
-    area.min_vnum = ilower
-    send_to_char("Lower vnum set.\n\r", ch)
-    owner = get_vnum_area(iupper)
+    owner = get_vnum_area(iupper)  # both ends are checked first; the C set the lower before refusing the upper (#94)
     if owner is not None and owner is not area:
         send_to_char("AEdit:  Upper vnum already assigned.\n\r", ch)
-        return True  # "The lower value has been set."
+        return False
+    area.min_vnum = ilower
+    send_to_char("Lower vnum set.\n\r", ch)
     area.max_vnum = iupper
     send_to_char("Upper vnum set.\n\r", ch)
     return True

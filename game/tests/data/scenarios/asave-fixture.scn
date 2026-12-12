@@ -6,8 +6,10 @@
 #   value with every bit set, affects of each kind (an F with no bits is saved as an A), extra descriptions, and
 #   every condition letter
 # - rooms: doors with each kind of lock, a key, an exit to no room (not saved), mana and heal rates, a clan, an
-#   owner; a door that starts open (a door and nothing else) is saved as no door at all (#92)
-# - resets of every kind, door resets, shops and specials
+#   owner; a door that starts open (a door and nothing else) is still a door (#92: the C saved it as none)
+# - resets of every kind, door resets, shops and specials; a put reset's comment names the container (#92)
+# - #92: mob materials are written (the C wrote "unknown"), and mob programs and object affects keep the file's
+#   order (the C reversed them at each save)
 # - a mob, an object and a room 1024 vnums on (31224), in the same hash chains as the first ones: the C saves
 #   rooms, specials and shops newest first in a chain
 # Delver may save it (he's named a builder) though his security is 0; Planner saves the world.

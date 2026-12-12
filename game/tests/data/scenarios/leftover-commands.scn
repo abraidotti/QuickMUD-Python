@@ -1,11 +1,13 @@
 # The commands no earlier phase ported: scan (scan.c), flag (flags.c), areas (db.c), commands and wizhelp
 # (interp.c), with Planner (56) and Delver (a mortal), in Midgaard.
-# - scan all around and each way, three rooms deep (the "Looking ... you see:" line is never sent), and a word
-#   that isn't a direction
+# - scan all around and each way, three rooms deep, with its "Looking ... you see:" line (#102: the C never sent
+#   it), and a word that isn't a direction; in the Cityguard Head Quarters (3110), the locked door west hides the
+#   captain and his guards, all around and that way (#102: the C saw through it)
 # - commands for a mortal and an immortal; wizhelp; areas, with and without an argument
 # - flag: each refusal, then toggling, adding (+), removing (-) and setting (=) a mob's act flags, which stat mob
-#   shows; a sign stuck to the flag's name takes the name with it; a player's plr and comm flags; a first word
-#   that's neither mob nor char does nothing
+#   shows, each saying "Ok."; a sign stuck to the flag's name works as one with a space (#102, as 2.4b6-fixed's
+#   f0f86d3: the C took the name with the sign); a player's plr and comm flags; a first word that's neither mob nor
+#   char does nothing
 @connect b
 Planner
 smoke123
@@ -19,6 +21,9 @@ scan south
 scan e
 scan up
 scan sideways
+goto 3110
+scan
+scan west
 @connect d
 Delver
 psswrd

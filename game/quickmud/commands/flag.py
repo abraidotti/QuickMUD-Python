@@ -18,8 +18,8 @@ _FIELDS = (("act", "act", F.ACT_FLAGS, "npc", "Use plr for PCs.\n\r"),
            ("plr", "act", F.PLR_FLAGS, "pc", "Use act for NPCs.\n\r"),
            ("aff", "affected_by", F.AFFECT_FLAGS, None, None),
            ("immunity", "imm_flags", F.IMM_FLAGS, None, None),
-           ("resist", "res_flags", F.IMM_FLAGS, None, None),  # (named from the immunity table, as the C does)
-           ("vuln", "vuln_flags", F.IMM_FLAGS, None, None),
+           ("resist", "res_flags", F.RES_FLAGS, None, None),  # the C named these from the immunity table (#102)
+           ("vuln", "vuln_flags", F.VULN_FLAGS, None, None),
            ("form", "form", F.FORM_FLAGS, "npc", "Form can't be set on PCs.\n\r"),
            ("parts", "parts", F.PART_FLAGS, "npc", "Parts can't be set on PCs.\n\r"),
            ("comm", "comm", F.COMM_FLAGS, "pc", "Comm can't be set on NPCs.\n\r"))
@@ -27,9 +27,10 @@ _FIELDS = (("act", "act", F.ACT_FLAGS, "npc", "Use plr for PCs.\n\r"),
 
 # C: flags.c do_flag
 def do_flag(ch, argument: str) -> None:
-    """flag mob|char <name> <field> [+|-|=] <flags>. The sign is the first character of the fourth word, and that
-    whole word is taken away: "+ holylight" adds it, "+holylight" leaves nothing to add. It says nothing when it
-    works. It also clears victim->zone, so a mob it changes no longer wanders home."""
+    """flag mob|char <name> <field> [+|-|=] <flags>. The sign is just its character: "+holylight" is "+ holylight",
+    and it says "Ok." when it works, as 2.4b6-fixed's f0f86d3 does. The C took the whole word the sign started,
+    so "+holylight" left nothing to add, and said nothing (#102). It also clears victim->zone, so a mob it changes
+    no longer wanders home."""
     from quickmud.entities import game as game_module
     from quickmud.entities.handler import get_char_world
     from quickmud.world.lookup import flag_lookup
@@ -39,7 +40,7 @@ def do_flag(ch, argument: str) -> None:
     argument, arg3 = one_argument(argument)
     kind = argument[:1]
     if kind in ("=", "-", "+"):
-        argument, _ = one_argument(argument)
+        argument = argument[1:].lstrip(" ")  # just the sign, and the spaces after it
     if arg1 == "":
         for line in ("Syntax:\n\r", "  flag mob  <name> <field> <flags>\n\r", "  flag char <name> <field> <flags>\n\r",
                      "  mob  flags: act,aff,off,imm,res,vuln,form,part\n\r",
@@ -97,3 +98,4 @@ def do_flag(ch, argument: str) -> None:
             else:
                 new ^= flag.bit
     setattr(victim, field, new)
+    send_to_char("Ok.\n\r", ch)

@@ -1,17 +1,21 @@
 # The help editor (hedit.c, lookup.c's help_lookup and had_lookup), with Planner (security 9) and Delver (security
 # 0), and the fixture area olcsave.are (tools/fixtures/files), which has a help of its own. The string editor's
 # "@" is sent as "x", a backspace, "@" (see redit.scn).
-# - hedit with nothing, and a help that isn't; "hedit new" with no name opens a help named "new" rather than
-#   giving new's syntax; "edit help" isn't the help editor (edit's word for it is "hedit"), though new's syntax
-#   says so
+# - a mob can't use hedit (#102: the C crashed, the mob having no connection)
+# - hedit with nothing, and a help that isn't; "hedit new" with no name gives new's syntax (#102: the C opened a
+#   help named "new"); "edit help" is the help editor (#102: the C's word for it was "hedit"), and "edit hedit"
+#   isn't
 # - edit QMCONFIG (help.are): show, commands, ?, an unknown word, keyword, level and its refusals, text in the
 #   string editor, list (all, and this area's, which has none), new (exists; in help.are by its file name)
 # - a new help in Midgaard, which has none: a help file for it, and the area marked changed
-# - in the fixture area: changing its help marks the help file changed but not the area, so asave changed saves
-#   no zone and then writes the help file, which is the area's own file: olcsave.are is left with only its helps
+# - asave area in the help editor says "Saving helps:" (#92: "Grabando area :") and writes help.are; for the
+#   fixture area's own help it saves the area
+# - in the fixture area: changing its help marks the area changed too, so asave changed saves the area whole (#102:
+#   the C marked only the help file, then wrote the area's file with nothing but its helps); a new help with no other
+#   edit marks it too (#102), so the next asave changed saves it
 # - delete: of a help someone else is editing too (it takes them out of the editor), of a file's first help, and of
-#   its last: a help made after that is never in the file's list, nor in the list of all helps (help_last is
-#   left on the deleted one too), so hedit can't find it, and the editor puts its builder out at the next line
+#   its last: a help made after that is in the file's list and the list of all helps, and hedit finds it (#102:
+#   the C left help_last and the file's last on the deleted help, so the new one was in neither)
 # - Delver can open a help, and is put out at his next line; the prompt's %o and %O
 @place olcsave.are olcsave.are
 @place area-olcsave.lst area.lst
@@ -22,6 +26,7 @@ smoke123
 @return
 scroll 0
 goto 3001
+force hassan hedit qmconfig
 hedit
 hedit nonsuch
 hedit new
@@ -52,6 +57,7 @@ new qmconfig
 new help.are TESTHELP
 show
 level 1
+asave area
 done
 hedit new MIDHELP
 level 3
@@ -65,6 +71,7 @@ asave changed
 @file help.are
 hedit new AAA
 done
+asave changed
 hedit new BBB
 done
 @connect d
@@ -92,6 +99,7 @@ done
 hedit fresh
 delete
 hedit olcsave
+asave area
 delete
 hedit new DDD
 list area

@@ -1,11 +1,13 @@
 """hedit.c: the help editor, and lookup.c's help_lookup and had_lookup.
 
 Helps are in two lists: every help (Index.helps, the C's help_first), and each help file's own (HelpArea.helps,
-first and then next_area), which is what asave writes. A help file whose last help is deleted keeps its last
-pointer on the freed help, so a help made for it later hangs off that and never joins the file's list: it's shown
-by hedit's list area, and never saved (HelpArea.last_gone). The same goes for help_last: once the newest help
-is deleted, a help made after it isn't in help_first either, so neither hedit nor help can find it
-(Index.help_last_gone).
+first and then next_area), which is what asave writes. Deleting a list's last help moves its end back. The C left
+help_last, and a help file's last, on the deleted help, so a help made after that joined neither list: help and
+hedit couldn't find it, and asave never wrote it (#102).
+
+Editing a help marks its help file changed, and its area too when the help file is an area's own, so asave writes
+the area whole (#102). The C marked only the help file, and asave changed then wrote the area's file with nothing
+but its helps.
 
 Part of QuickMUD-Python, derived from DikuMUD (c) 1990-91 Sebastian Hammer, Michael Seifert, Hans Henrik Staerfeldt,
 Tom Madsen and Katja Nyboe; Merc (c) 1992-93 Michael Chastain, Michael Quan and Mitchell Tse; and ROM 2.4
@@ -15,7 +17,6 @@ Tom Madsen and Katja Nyboe; Merc (c) 1992-93 Michael Chastain, Michael Quan and 
 from __future__ import annotations
 
 from quickmud.commands.interp import interpret, is_number, one_argument
-from quickmud.core.errors import CWouldCrash
 from quickmud.core.log import bugf
 from quickmud.core.strings import atoi, smash_tilde, str_cmp, str_prefix
 from quickmud.data import constants as C
@@ -68,6 +69,13 @@ def get_help_area(help):
     return next((ha for ha in _game().index.had_list if any(h is help for h in ha.helps)), None)
 
 
+def _mark_changed(had) -> None:
+    """A help file changed, and its area, if it's an area's own file, so the area is saved whole (#102)."""
+    had.changed = True
+    if had.area is not None:
+        had.area.area_flags |= C.AREA_CHANGED
+
+
 # C: hedit.c hedit_show
 def hedit_show(ch, argument: str) -> bool:
     help = ch.desc.pEdit
@@ -117,7 +125,8 @@ def new_help(keyword: str):
 # C: hedit.c hedit_new
 def hedit_new(ch, argument: str) -> bool:
     """new [file] name: a new help, in the help file named first (if it's one), or this area's (a new help file
-    for it, if it has none). It's then the one being edited. Returns False, whatever happens."""
+    for it, if it has none). It's then the one being edited, and its help file is marked changed: the C didn't,
+    so the help wasn't saved until something else marked the file (#102). Returns False, whatever happens."""
     index = _game().index
     if argument == "":
         send_to_char("Syntax: new [name]\n\r", ch)
@@ -140,16 +149,9 @@ def hedit_new(ch, argument: str) -> bool:
         area.helps = had
         area.area_flags |= C.AREA_CHANGED
     help = new_help(argument)
-    if not index.helps:  # help_first = help
-        index.helps.append(help)
-        index.help_last_gone = False
-    elif not index.help_last_gone:  # help_last->next = help
-        index.helps.append(help)
-    if not had.helps:
-        had.helps.append(help)
-        had.last_gone = False
-    elif not had.last_gone:
-        had.helps.append(help)
+    index.helps.append(help)  # help_last->next = help
+    had.helps.append(help)
+    _mark_changed(had)
     ch.desc.pEdit = help
     ch.desc.editor = ED_HELP
     send_to_char("Ok.\n\r", ch)
@@ -170,7 +172,7 @@ def hedit_text(ch, argument: str) -> bool:
 # C: hedit.c hedit
 def hedit(ch, argument: str) -> None:
     """A line typed in the help editor. Security 9 is needed, whatever the help file; an edit marks the help file
-    changed (not its area). An empty line shows the help before "done" is looked at."""
+    changed, and its area if it's the area's own. An empty line shows the help before "done" is looked at."""
     from quickmud.olc.olc import edit_done
 
     argument = smash_tilde(argument)
@@ -195,37 +197,35 @@ def hedit(ch, argument: str) -> None:
     for name, fun in _table():
         if str_prefix(command, name):
             if fun(ch, argument):
-                had.changed = True
+                _mark_changed(had)
             return
     interpret(ch, arg)
 
 
 # C: hedit.c do_hedit
 def do_hedit(ch, argument: str) -> None:
-    """hedit <keywords>: the first help they all name, or hedit new <name>. (The C has no IS_NPC check; a mob that
-    names a help crashes it, having no connection.)"""
-    arg1 = argument
+    """hedit new <name>, or hedit <keywords>: the first help they all name. A mob can't: the C's check was commented
+    out, and a mob crashed it, having no connection (#102). "new" is looked at first: the C looked for a help first,
+    so "hedit new" with no name opened a help whose keyword starts "new" (#102)."""
+    from quickmud.entities.handler import is_name
+
+    if ch.is_npc:
+        return
+    rest, arg1 = one_argument(argument)
+    if str_cmp(arg1, "new"):
+        if rest == "":
+            send_to_char("Syntax: edit help new [topic]\n\r", ch)
+            return
+        if hedit_new(ch, rest):
+            ch.desc.editor = ED_HELP
+        return
     if argument != "":
         argall = _all_words(argument)  # "Taken from do_help"
-        from quickmud.entities.handler import is_name
-
         for help in _game().index.helps:
             if is_name(argall, help.keyword):
-                if ch.desc is None:
-                    raise CWouldCrash("hedit.c do_hedit: a mob names a help, and its desc is NULL")
                 ch.desc.pEdit = help
                 ch.desc.editor = ED_HELP
                 return
-    argument, arg1 = one_argument(arg1)
-    if str_cmp(arg1, "new"):
-        if argument == "":
-            send_to_char("Syntax: edit help new [topic]\n\r", ch)
-            return
-        if ch.desc is None:
-            raise CWouldCrash("hedit.c do_hedit: a mob's hedit new, and its desc is NULL")
-        if hedit_new(ch, argument):
-            ch.desc.editor = ED_HELP
-        return
     send_to_char("HEdit:  There is no default help to edit.\n\r", ch)
 
 
@@ -243,18 +243,14 @@ def hedit_delete(ch, argument: str) -> bool:
     if not any(h is help for h in index.helps):
         bugf("hedit_delete : help %s not found in help_first", help.keyword)
         return False
-    if len(index.helps) > 1 and index.helps[-1] is help:
-        index.help_last_gone = True  # help_last stays on it
-    index.helps[:] = [h for h in index.helps if h is not help]
+    index.helps[:] = [h for h in index.helps if h is not help]  # the C left help_last on it (#102)
     found = False
     for had in index.had_list:
         if had.helps and had.helps[0] is help:
             found = True
-            had.helps.pop(0)  # (had->last stays on it if it was the only one; a new help then starts the list again)
+            had.helps.pop(0)
         elif any(h is help for h in had.helps):
-            if had.helps[-1] is help:
-                had.last_gone = True
-            had.helps[:] = [h for h in had.helps if h is not help]
+            had.helps[:] = [h for h in had.helps if h is not help]  # the C left had->last on it (#102)
             found = True
             break
     if not found:

@@ -39,7 +39,7 @@ step 13 "string char grocer short the grocer"
 out god "\n\r<100hp 100m 100mv> \xff\xf9"
 rng 52584 55b5cc20
 step 14 "flag mob weaponsmith act + sentinel"
-out god "\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Ok.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 52584 55b5cc20
 step 15 "look"
 out god "The edge of the forest\n\r  You are standing at the eastern edge of a big forest.  To the east is the West\n\rGate of Midgaard and to the west is a narrow trail, leading in through the\n\rforest.  A dimly lit path leads north.\n\rHassan is here, waiting to dispense some justice.\n\rIgor stands here doing... something.\n\rA grocer stands at the counter, with a slightly impatient look on his face.\n\rThe baker stands here playing solitaire.\n\rHassan is here, waiting to dispense some justice.\n\r\n\r<100hp 100m 100mv> \xff\xf9"

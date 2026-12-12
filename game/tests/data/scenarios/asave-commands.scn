@@ -1,10 +1,13 @@
 # asave's modes (olc_save.c do_asave), with a builder (Planner, security 9) and a mortal (Delver, security 0).
 # Areas are numbered in load order: 0 is immort.are, 2 shire.are, 3 midgaard.are.
-# - Delver: asave 2 is refused; asave world saves only area.lst (every area is refused quietly), so shire.are is
-#   still the stock file; asave list rewrites area.lst for anyone
+# - Delver: asave 2 is refused; asave world, list and changed are refused, because he's a builder of no area
+#   (each writes area.lst, which the C let anyone do: #92), so shire.are and area.lst are still the stock files
 # - a mob: asave area does nothing without a connection; asave 2 is refused (a mob is never a builder)
 # - Planner: no argument and an unknown word give the syntax; 999 is no area; 0 and 2 save those areas;
 #   changed saves nothing (no area has changed) and says None.; area needs an editor
+# - the saved stock areas (#92): a door that starts open is still a door (lock 1), a mob's material is written, not
+#   "unknown" (an old-format mob's is "0"), extra descriptions keep the file's order, and a put reset's comment names
+#   the container
 @connect d
 Delver
 psswrd
@@ -12,8 +15,9 @@ psswrd
 asave 2
 asave world
 @file shire.are
-@file area.lst
 asave list
+asave changed
+@file area.lst
 @connect b
 Planner
 smoke123

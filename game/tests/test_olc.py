@@ -1,8 +1,8 @@
 """The online builder, offline: bit.c's flag helpers and the parts of olc_save.c no scenario can reach.
 
 What asave writes was compared with the C game byte for byte by port asave until cut-over (every stock area), and the
-asave-* scenarios (a fixture area in OLC's format). These pin down fix_string's quirks, flag_value, and the paths
-where the C would crash or can't open a file.
+asave-* scenarios (a fixture area in OLC's format). These pin down fix_string, flag_value, the paths where the C
+would crash or can't open a file, and the batch 7a fixes no scenario can reach (#92, #94, #102).
 
 Part of QuickMUD-Python, derived from DikuMUD (c) 1990-91 Sebastian Hammer, Michael Seifert, Hans Henrik Staerfeldt,
 Tom Madsen and Katja Nyboe; Merc (c) 1992-93 Michael Chastain, Michael Quan and Mitchell Tse; and ROM 2.4
@@ -56,11 +56,14 @@ class FixString(unittest.TestCase):
         self.assertIsNone(save.fix_string(None))
         self.assertEqual(save._s(save.fix_string(None)), "(null)")
 
-    def test_the_character_after_a_skip_stays(self):
-        self.assertEqual(save.fix_string("a\r\rb"), "a\rb")
-        self.assertEqual(save.fix_string("a~~b"), "a~b")
-        self.assertEqual(save.fix_string("a\r~b"), "a~b")
+    def test_every_return_and_tilde_goes(self):
+        # The C copied the character after one it skipped without looking at it, and a skip onto the end read past
+        # the string (#92).
+        self.assertEqual(save.fix_string("a\r\rb"), "ab")
+        self.assertEqual(save.fix_string("a~~b"), "ab")
+        self.assertEqual(save.fix_string("a\r~b"), "ab")
         self.assertEqual(save.fix_string("ab~"), "ab")
+        self.assertEqual(save.fix_string("ab\r"), "ab")
 
     def test_its_buffer_overflows(self):
         self.assertEqual(len(save.fix_string("x" * (save.STRFIX - 1))), save.STRFIX - 1)
@@ -322,12 +325,14 @@ class Saving(unittest.TestCase):
         self.assertIn("olc_save: Invalid Affect->where", "".join(lines))
 
     def test_a_file_that_wont_open(self):
+        # save_area logs and returns; the C went on, and wrote to a NULL file (#92).
         self.game.area_dir = str(Path(self.dir.name) / "missing")
         with log.capture() as lines:
             save.save_area_list(self.game)
         self.assertIn("Save_area_list: fopen", "".join(lines))
-        with log.capture(), self.assertRaises(CWouldCrash):
+        with log.capture() as lines:
             save.save_area(self.area)
+        self.assertEqual(lines, ["[*****] BUG: Open_area: fopen"])
 
     def test_changed_help_files(self):
         ha = save_help_area(self.game)
@@ -335,6 +340,19 @@ class Saving(unittest.TestCase):
         text = (Path(self.dir.name) / "h.hlp").read_text(encoding="latin-1")
         self.assertEqual(text, "#HELPS\n0 TEST~\nSome text.\n~\n\n-1 $~\n\n#$\n")
         self.assertFalse(ha.changed)
+
+    def test_an_areas_own_help_file_is_left_to_the_area(self):
+        # The help file of an area is the area's file: save_other_helps leaves it for save_area, which writes it
+        # whole. The C wrote it with nothing but the helps (#102).
+        from quickmud.world.index import Help, HelpArea
+
+        path = Path(self.dir.name) / self.area.file_name
+        path.write_text("the area's file\n", encoding="latin-1")
+        ha = HelpArea(self.area.file_name, self.area, [Help(0, "TEST", "Some text.\n\r")], changed=True)
+        self.game.index.had_list.insert(0, ha)
+        save.save_other_helps(None)
+        self.assertEqual(path.read_text(encoding="latin-1"), "the area's file\n")
+        self.assertTrue(ha.changed)  # still to be saved, with the area
 
     def test_changed_areas_from_no_character(self):
         self.area.area_flags |= C.AREA_CHANGED
@@ -348,6 +366,53 @@ class Saving(unittest.TestCase):
         with log.capture() as lines:
             save.do_asave(None, "changed")
         self.assertIn("None.", "".join(lines))
+
+
+class Builders(unittest.TestCase):
+    """IS_BUILDER (#94): security 0 is never enough, and builder names are whole words, ignoring case."""
+
+    def setUp(self):
+        from quickmud.entities.things import new_char, new_pcdata
+
+        self.game = boot_game()
+        self.area = self.game.index.areas[0]
+        self.ch = new_char(0)
+        self.ch.name, self.ch.pcdata = "Del", new_pcdata()
+
+    def builds(self, builders: str, security: int, own: int) -> bool:
+        from quickmud.entities.handler import is_builder
+
+        self.area.builders, self.area.security, self.ch.pcdata.security = builders, security, own
+        return is_builder(self.ch, self.area)
+
+    def test_security(self):
+        self.assertTrue(self.builds("None", 3, 5))
+        self.assertFalse(self.builds("None", 5, 3))
+        self.assertFalse(self.builds("None", 0, 0))  # the C let anyone edit an area at security 0
+        self.assertTrue(self.builds("None", 0, 1))
+
+    def test_names_are_whole_words(self):
+        self.assertFalse(self.builds("Delver", 9, 0))  # the C found "Del" inside "Delver"
+        self.assertTrue(self.builds("Planner Del", 9, 0))
+        self.assertTrue(self.builds("planner del", 9, 0))  # ignoring case: the C's strstr didn't
+        self.assertFalse(self.builds("Allan", 9, 0))  # the C read "All" inside "Allan" as everyone
+        self.assertTrue(self.builds("Planner All", 9, 0))
+
+
+class Scan(unittest.TestCase):
+    def test_an_exit_to_no_room(self):
+        # scan stops at an exit to no room; the C read that room's exits (#102).
+        from quickmud.commands.scan import do_scan
+        from quickmud.olc.mem import new_exit
+        from tests.test_commands import Commands
+
+        case = Commands()
+        case.setUp()
+        try:
+            case.ch.in_room.exit[C.DIR_NORTH] = new_exit()  # to_room None
+            self.assertIn("Looking north you see:\n\r", case.say("scan north"))
+        finally:
+            case.tearDown()
 
 
 def save_affect(where):

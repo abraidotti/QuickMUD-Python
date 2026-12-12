@@ -14,13 +14,13 @@ from quickmud.world.index import Area, Exit, ExtraDescr, MobIndex, ObjIndex, Res
 
 # C: mem.c new_area
 def new_area(game) -> Area:
-    """A new area, numbered top_area (the areas never shrink, so that's how many there are). area_free is never
-    filled, so the area is always fresh memory: its vnum is still 0 when the file name is made, so every new area
-    is "area0.are". Its credits are never set (NULL, printed "(null)")."""
+    """A new area, numbered top_area (the areas never shrink, so that's how many there are), with a file name from
+    that number and no credits. The C made the file name before setting the vnum, so every new area was
+    "area0.are", and never set the credits, printed "(null)" (#94)."""
     top_area = len(game.index.areas) + 1  # top_area++
     if game.top is not None:
         game.top.areas += 1
-    return Area(vnum=top_area - 1, file_name="area%d.are" % 0, name="New area", credits=None, min_vnum=0,
+    return Area(vnum=top_area - 1, file_name="area%d.are" % (top_area - 1), name="New area", credits="", min_vnum=0,
                 max_vnum=0, security=1, builders="None", age=0, nplayer=0, empty=True, area_flags=C.AREA_ADDED)
 
 
