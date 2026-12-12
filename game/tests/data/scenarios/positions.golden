@@ -210,7 +210,7 @@ out quin "\n\rDecimus goes to sleep on the Bench.\n\r\n\r<29hp 102m 106mv> \xff\
 rng 51895 7f5599b5
 step 62 "sit 2.bench"
 out dec "You wake and sit on the Bench.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out quin "\n\rDecimus wakes and sits at the Bench.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out quin "\n\rDecimus wakes and sits on the Bench.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
 step 63 "stand"
 out dec "You stand up.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
@@ -225,11 +225,12 @@ out dec "You rest in the Bench.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 out quin "\n\rDecimus rests in the Bench.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
 step 66 "sit"
-out dec "\n\r<29hp 102m 106mv> \xff\xf9"
+out dec "You sit in the Bench.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out quin "\n\rDecimus sits in the Bench.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
 step 67 "stand 3.bench"
 out dec "You stand in the Bench.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out quin "\n\rDecimus stands on the Bench.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out quin "\n\rDecimus stands in the Bench.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
 step 68 "sleep 3.bench"
 out dec "You go to sleep in the Bench.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
@@ -388,14 +389,13 @@ rng 51895 7f5599b5
 step 106 "@as dec"
 rng 51895 7f5599b5
 step 107 "wake quintus"
-out dec "You are already standing.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out quin "\n\rDecimus wakes you.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out dec "Quintus wakes and stands up.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out quin "\n\rDecimus wakes you.\n\rYou wake and stand up.\n\rThe Temple Of Mota\n\r  You are in the southern end of the temple hall in the Temple of Mota.\n\rThe temple has been constructed from giant marble blocks, eternal in\n\rappearance, and most of the walls are covered by ancient wall paintings\n\rpicturing gods, giants and peasants.\n\r   Large steps lead down through the grand temple gate, descending the huge\n\rmound upon which the temple is built and ends on the temple square below.\n\r   Equally large steps lead UP through a small door into the ENTRANCE to MUD \n\rSCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.\n\r( 4) A white-painted wooden bench is standing here.\n\r     A safe is placed in a dark corner of the room.\n\rSleeper is sleeping here.\n\rDecimus the Recruit is here.\n\rHassan is here, waiting to dispense some justice.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
 step 108 "@as quin"
 rng 51895 7f5599b5
 step 109 "wake"
-out dec "Quintus wakes and stands up.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out quin "You wake and stand up.\n\rThe Temple Of Mota\n\r  You are in the southern end of the temple hall in the Temple of Mota.\n\rThe temple has been constructed from giant marble blocks, eternal in\n\rappearance, and most of the walls are covered by ancient wall paintings\n\rpicturing gods, giants and peasants.\n\r   Large steps lead down through the grand temple gate, descending the huge\n\rmound upon which the temple is built and ends on the temple square below.\n\r   Equally large steps lead UP through a small door into the ENTRANCE to MUD \n\rSCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.\n\r( 4) A white-painted wooden bench is standing here.\n\r     A safe is placed in a dark corner of the room.\n\rSleeper is sleeping here.\n\rDecimus the Recruit is here.\n\rHassan is here, waiting to dispense some justice.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out quin "You are already standing.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
 step 110 "@state"
 state room 3001 light 3 people player player player mob

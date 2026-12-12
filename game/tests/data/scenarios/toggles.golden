@@ -199,7 +199,7 @@ step 62 "wimpy 0"
 out weary "Wimpy set to 0 hit points.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
 step 63 "wimpy foo"
-out weary "Wimpy set to 0 hit points.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out weary "You must provide a number.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
 step 64 "score"
 out weary "You are Weary the Recruit, level 2, 17 years old (0 hours).\n\rRace: human  Sex: male  Class: warrior\n\rYou have 29/29 hit, 102/102 mana, 106/106 movement.\n\rYou have 1 practices and 1 training sessions.\n\rYou are carrying 5/47 items with weight 14/230 pounds.\n\rStr: 19(19)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)\n\rYou have scored 2088 exp, and have 0 gold and 0 silver coins.\n\rYou need 912 exp to level.\n\rWimpy set to 0 hit points.\n\rYou are standing.\n\rYou are defenseless against piercing.\n\rYou are defenseless against bashing.\n\rYou are defenseless against slashing.\n\rYou are defenseless against magic.\n\rYou are saintly.\n\r\n\r<29hp 102m 106mv> \xff\xf9"

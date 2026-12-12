@@ -568,7 +568,7 @@ rng 51961 d424e269
 step 148 "@obj 3026 3001"
 rng 51961 d424e269
 step 149 "sacrifice axe"
-out pick "The beastly fido now follows you.\n\rMota gives you 15 silver coins for your sacrifice.\n\rJust keep it all.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out pick "The beastly fido now follows you.\n\rMota gives you 15 silver coins for your sacrifice.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 out dec "\n\rPickpocket sacrifices a battle axe to Mota.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 out clan "\n\rPickpocket sacrifices a battle axe to Mota.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51961 d424e269

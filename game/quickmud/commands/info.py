@@ -1273,8 +1273,6 @@ def do_description(ch, argument: str) -> None:
 
     if argument != "":
         buf = ""
-        # sic: smashed before the '-' test, so a leading "~" becomes "-" and takes a line off (#46)
-        argument = smash_tilde(argument)
         if argument[0] == "-":
             if not ch.description:
                 send_to_char("No lines left to remove.\n\r", ch)
@@ -1296,6 +1294,7 @@ def do_description(ch, argument: str) -> None:
             ch.description = ""
             send_to_char("Description cleared.\n\r", ch)
             return
+        argument = smash_tilde(argument)  # after the '-' test: a leading '~' would become a '-'
         if argument[0] == "+":
             buf += ch.description
             argument = argument[1:].lstrip(SPACE)
@@ -1375,11 +1374,18 @@ def do_practice(ch, argument: str) -> None:
 
 # C: act_info.c do_wimpy
 def do_wimpy(ch, argument: str) -> None:
+    from quickmud.commands.interp import is_number
     from quickmud.core.cint import c_div
     from quickmud.core.strings import atoi
 
     _, arg = one_argument(argument)
-    wimpy = c_div(ch.max_hit, 5) if arg == "" else atoi(arg)  # sic: no is_number check, so "foo" is 0 (#47)
+    if arg == "":
+        wimpy = c_div(ch.max_hit, 5)
+    elif not is_number(arg):
+        send_to_char("You must provide a number.\n\r", ch)
+        return
+    else:
+        wimpy = atoi(arg)
     if wimpy < 0:
         send_to_char("Your courage exceeds your wisdom.\n\r", ch)
         return

@@ -142,8 +142,8 @@ step 46 "brandish"
 out pick "You can brandish only with a staff.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51904 da7aaa40
 step 47 "zap decimus"
-out pick "Your a small wand explodes into fragments.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out dec "\n\rPickpocket's a small wand explodes into fragments.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out pick "A small wand explodes into fragments.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out dec "\n\rA small wand explodes into fragments.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51904 da7aaa40
 step 48 "@pulse 24"
 rng 51904 da7aaa40
@@ -161,8 +161,8 @@ step 52 "zap decimus"
 out pick "You can zap only with a wand.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51904 da7aaa40
 step 53 "brandish"
-out pick "Your a burnt staff blazes bright and is gone.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out dec "\n\rPickpocket's a burnt staff blazes bright and is gone.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out pick "A burnt staff blazes bright and is gone.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out dec "\n\rA burnt staff blazes bright and is gone.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51904 da7aaa40
 step 54 "@pulse 24"
 rng 51904 da7aaa40
@@ -236,8 +236,8 @@ rng 51915 4fc7cf4e
 step 76 "@pulse 24"
 rng 51915 4fc7cf4e
 step 77 "brandish"
-out pick "You brandish a burnt staff.\n\rYou fail to invoke a burnt staff.\n\rYour a burnt staff blazes bright and is gone.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out dec "\n\rPickpocket brandishes a burnt staff.\n\r...and nothing happens.\n\rPickpocket's a burnt staff blazes bright and is gone.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out pick "You brandish a burnt staff.\n\rYou fail to invoke a burnt staff.\n\rA burnt staff blazes bright and is gone.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out dec "\n\rPickpocket brandishes a burnt staff.\n\r...and nothing happens.\n\rA burnt staff blazes bright and is gone.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51917 64c4bf17
 step 78 "@pulse 24"
 rng 51917 64c4bf17

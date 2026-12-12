@@ -352,7 +352,7 @@ def obj_cast_spell(sn: int, level: int, ch, victim, obj) -> None:
             victim = ch.fighting
         if victim is not None:
             if is_safe_spell(ch, victim, False) and ch is not victim:
-                send_to_char("Somehting isn't right...\n\r", ch)  # sic: the C's spelling (#75)
+                send_to_char("Something isn't right...\n\r", ch)
                 return
             vo = victim
             target = C.TARGET_CHAR
