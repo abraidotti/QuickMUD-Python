@@ -15,12 +15,14 @@ Tom Madsen and Katja Nyboe; Merc (c) 1992-93 Michael Chastain, Michael Quan and 
 
 from __future__ import annotations
 
+import dataclasses
+
 from quickmud.core.cint import c_div, int32, sh_int
 from quickmud.core.log import bug
 from quickmud.core.rng import dice, number_fuzzy, number_range
 from quickmud.data import constants as C
 from quickmud.entities.game import Game
-from quickmud.entities.handler import affect_to_char, affect_to_obj, is_affected
+from quickmud.entities.handler import affect_modify, affect_to_char, affect_to_obj, apply_ac, is_affected
 from quickmud.entities.things import Char, Obj, new_char, new_obj
 from quickmud.world.index import Affect, MobIndex, ObjIndex
 from quickmud.world.lookup import skill_lookup
@@ -272,8 +274,9 @@ def create_object(game: Game, p: ObjIndex, level: int) -> Obj:
 
 # C: db.c clone_mobile
 def clone_mobile(parent: Char | None, clone: Char | None) -> None:
-    """Copy a mob onto a fresh one made from the same prototype (do_clone). The affects go through affect_to_char,
-    which applies their modifiers again on top of the copied stats, as the C does."""
+    """Copy a mob onto a fresh one made from the same prototype (do_clone). The copied values include what the
+    parent's affects and worn objects add to them: that comes off first, so the affects added once here, and the
+    objects do_clone equips, don't count twice."""
     if parent is None or clone is None or not parent.is_npc:
         return
     # "start fixing values"
@@ -290,8 +293,27 @@ def clone_mobile(parent: Char | None, clone: Char | None) -> None:
     clone.perm_stat = list(parent.perm_stat)
     clone.mod_stat = list(parent.mod_stat)
     clone.damage = list(parent.damage)
-    for paf in parent.affected:  # "now add the affects"
-        affect_to_char(clone, paf)
+    for paf in parent.affected:
+        _clone_unmodify(clone, paf)
+    for obj in parent.carrying:
+        if obj.wear_loc == C.WEAR_NONE:
+            continue
+        for i in range(4):
+            clone.armor[i] = sh_int(clone.armor[i] + apply_ac(obj, obj.wear_loc, i))
+        if not obj.enchanted:
+            for paf in obj.index.affected:
+                _clone_unmodify(clone, paf)
+        for paf in obj.affected:
+            _clone_unmodify(clone, paf)
+    for paf in parent.affected:  # an object's spell affects are the parent's too: equipping adds them
+        if paf.location != C.APPLY_SPELL_AFFECT:
+            affect_to_char(clone, paf)
+
+
+def _clone_unmodify(ch: Char, paf: Affect) -> None:
+    """Take off what an affect adds to a character's numbers, for clone_mobile. Its flags are left: they're bits,
+    and adding the affect again sets them the same."""
+    affect_modify(ch, dataclasses.replace(paf, where=C.TO_AFFECTS, bitvector=0), False)
 
 
 # C: db.c clone_object

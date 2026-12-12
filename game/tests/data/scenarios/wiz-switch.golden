@@ -97,7 +97,7 @@ step 30 "switch decimus"
 out ser "You are already switched.\n\r\n\r<4000hp 500m 100mv> \xff\xf9"
 rng 52153 4c8e8fbc
 step 31 "stat mob decimus"
-out ser "Name: Decimus\n\rVnum: 0  Format: pc  Race: human  Group: 0  Sex: male  Room: 3001\n\rStr: 19(19)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)\n\rHp: 29/29  Mana: 102/102  Move: 106/106  Practices: 0\n\rLv: 10  Class: warrior  Align: 750  Gold: 0  Silver: 0  Exp: 2088\n\rArmor: pierce: 95  bash: 95  slash: 95  magic: 99\n\rHit: 4  Dam: 4  Saves: -1  Size: medium  Position: standing  Wimpy: 0\n\rFighting: (none)\n\rThirst: 45  Hunger: 45  Full: 42  Drunk: 0\n\rCarry number: 5  Carry weight: 14\n\rAge: 17  Played: 0  Last Level: 0  Timer: 0\n\rAct: player no_summon\n\rComm: prompt combine\n\rForm: edible sentient biped mammal\n\rParts: head arms legs heart brains guts hands feet fingers ears eyes\n\rMaster: (none)  Leader: (none)  Pet: (none)\n\rSecurity: 0.\n\rShort description: \n\rLong  description: (none)\n\r\n\r<4000hp 500m 100mv> \xff\xf9"
+out ser "Name: Decimus\n\rVnum: 0  Format: pc  Race: human  Group: 0  Sex: male  Room: 3001\n\rStr: 19(19)  Int: 13(13)  Wis: 13(13)  Dex: 13(13)  Con: 13(13)\n\rHp: 29/29  Mana: 102/102  Move: 106/106  Practices: 1\n\rLv: 10  Class: warrior  Align: 750  Gold: 0  Silver: 0  Exp: 2088\n\rArmor: pierce: 95  bash: 95  slash: 95  magic: 99\n\rHit: 4  Dam: 4  Saves: -1  Size: medium  Position: standing  Wimpy: 0\n\rFighting: (none)\n\rThirst: 45  Hunger: 45  Full: 42  Drunk: 0\n\rCarry number: 5  Carry weight: 14\n\rAge: 17  Played: 0  Last Level: 0  Timer: 0\n\rAct: player no_summon\n\rComm: prompt combine\n\rForm: edible sentient biped mammal\n\rParts: head arms legs heart brains guts hands feet fingers ears eyes\n\rMaster: (none)  Leader: (none)  Pet: (none)\n\rSecurity: 0.\n\rShort description: \n\rLong  description: (none)\n\r\n\r<4000hp 500m 100mv> \xff\xf9"
 rng 52153 4c8e8fbc
 step 32 "mwhere"
 out ser "  1) Decimus is in The Temple Of Mota [3001]\n\r  2) Cherub is in The Temple Of Mota [3001]\n\r  3) Seraph (in the body of Hassan) is in The Temple Of Mota [3001]\n\r  4) Smokegod is in The Temple Of Mota [3001]\n\r\n\r<4000hp 500m 100mv> \xff\xf9"
@@ -122,7 +122,7 @@ rng 52153 4c8e8fbc
 step 39 "@as god"
 rng 52153 4c8e8fbc
 step 40 "trust hassan 55"
-out god "\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Ok.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 52153 4c8e8fbc
 step 41 "force hassan switch fido"
 out god "Ok.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
@@ -131,7 +131,7 @@ step 42 "force hassan return"
 out god "Ok.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 52153 4c8e8fbc
 step 43 "trust hassan 0"
-out god "\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Ok.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 52153 4c8e8fbc
 step 44 "load mob 3062"
 out god "Ok.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
@@ -276,7 +276,7 @@ step 85 "force decimus say $n rocks"
 out god "Decimus says '$n rocks'\n\rOk.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 out ser "\n\rDecimus says '$n rocks'\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 out cher "\n\rDecimus says '$n rocks'\n\r\n\r<100hp 100m 100mv> \xff\xf9"
-out dec "\n\rSmokegod forces you to 'say Smokegod rocks'.\n\rYou say '$n rocks'\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out dec "\n\rSmokegod forces you to 'say $n rocks'.\n\rYou say '$n rocks'\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 52403 a19aaa6e
 step 86 "force all say hello all"
 out god "Decimus says 'hello all'\n\rCherub says 'hello all'\n\rSeraph says 'hello all'\n\rOk.\n\r\n\r<100hp 100m 100mv> \xff\xf9"

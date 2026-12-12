@@ -1,0 +1,12 @@
+# stat obj's extra description keywords, the object's own and its prototype's. Smokegod (60) gives a scimitar
+# (3005, whose prototype's extra description is "scimitar blade") one of its own, "engraving", and stats it. The
+# two lists ran together with no space ("engravingscimitar blade", #68); now "engraving scimitar blade".
+# From 2.4b6-fixed (tests/scenarios), where it came with that fix.
+@connect god
+Smokegod
+smoke123
+@return
+@return
+@obj 3005 3001
+string obj scimitar ed engraving A small engraving runs along the blade.
+stat obj scimitar

@@ -1,13 +1,15 @@
 # Bans. Before boot, ban.txt gets three bans (tools/fixtures/files/bans): badsite.example (all, permanent),
 # highpower.example (newbies, level 61, above anyone, and not permanent, which only a file can make it) and
-# *.old.example (permit, permanent). Every scenario connection's host is "scenario", and these bans are checked as
-# nanny checks them: newbies when a new name is given, permit when an old one is (the connect-time check, for all, is
-# in init_descriptor, which the scenario drivers don't run). Smokegod (60) lists, refuses, lifts and adds bans;
-# ban.txt is rewritten with the permanent ones, and removed when none are left. A ban with no * never matches (#65),
-# so "scenario" for newbies lets Freshling in; *nario for newbies keeps Greenhorn out, though the message is sent to
-# no connection (#65); *cenari* is tested the wrong way round, the host in the name (#65), so Decimus gets in; scenar*
-# for permit keeps Quintus out, and *bigscenarios*, which has the host in it, keeps Seer out. Then scenar* is banned
-# again, which replaces the old ban, and lifted.
+# *.old.example (permit, permanent). Every scenario connection's host is "scenario", and these bans are checked as nanny
+# checks them: newbies when a new name is given, permit when an old one is (the connect-time check, for all, is in
+# init_descriptor, which the scenario drivers don't run). Smokegod (60) lists, refuses, lifts and adds bans; ban.txt is
+# rewritten with the permanent ones, and removed when none are left. Then each kind of ban is tried on its own, and
+# lifted: "scenario" for newbies keeps Freshling out (a ban with no * never matched, so it let them in, #65); *nario for
+# newbies keeps Greenhorn out (neither is told why: the message goes to no connection, #65); *cenari* for permit keeps
+# Decimus out (the host was tested inside the ban's name, the wrong way round, so it let him in, #65); scenar* for
+# permit keeps Quintus out; and *bigscenarios*, which "scenario" isn't inside, lets Seer through to the password prompt
+# (it kept him out). Then scenar* is banned twice, the second replacing the first, and lifted.
+# From 2.4b6-fixed (tests/scenarios), where it came with that fix.
 @place bans ban.txt
 @connect god
 Smokegod
@@ -30,27 +32,31 @@ ban scenario newbies
 @connect new1
 Freshling
 @as god
+allow scenario
 ban *nario newbies
 @connect new2
 Greenhorn
 @as god
+allow nario
 ban *cenari* permit
 @connect dec
 Decimus
-psswrd
-@return
 @as god
+allow cenari
 permban scenar* permit
 @file ban.txt
 @connect quin
 Quintus
 @as god
+allow scenar
 ban *bigscenarios* permit
 @connect seer
 Seer
 @as god
 ban
+allow bigscenarios
 ban scenar*
+ban scenar* newbies
 ban
 allow scenar
 ban

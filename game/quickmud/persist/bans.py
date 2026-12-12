@@ -8,9 +8,10 @@ Tom Madsen and Katja Nyboe; Merc (c) 1992-93 Michael Chastain, Michael Quan and 
 
 from __future__ import annotations
 
+import sys
 from dataclasses import dataclass
 
-from quickmud.core.strings import lower, str_cmp, str_prefix, str_suffix
+from quickmud.core.strings import lower, str_cmp, str_infix, str_prefix, str_suffix
 from quickmud.data import constants as C
 from quickmud.entities import game as game_module
 
@@ -32,8 +33,12 @@ def save_bans(game) -> None:
     path = game_module.c_path(game, C.BAN_FILE)
     lines = ["%-20s %-2d %s\n" % (b.name, b.level, print_flags(b.ban_flags))
              for b in game.ban_list if b.ban_flags & C.BAN_PERMANENT]
-    with open(path, "w", encoding="latin-1", newline="") as f:  # (the C writes to a NULL file if fopen fails)
-        f.write("".join(lines))
+    try:
+        with open(path, "w", encoding="latin-1", newline="") as f:
+            f.write("".join(lines))
+    except OSError as e:
+        print(f"{C.BAN_FILE}: {e.strerror}", file=sys.stderr)  # perror (BAN_FILE)
+        return
     if not lines:
         path.unlink()
 
@@ -60,13 +65,15 @@ def check_ban(game, site: str, kind: int) -> bool:
         if not ban.ban_flags & kind:
             continue
         flags = ban.ban_flags
-        if flags & C.BAN_PREFIX and flags & C.BAN_SUFFIX and host in ban.name:  # sic: the host in the name (#65)
+        if flags & C.BAN_PREFIX and flags & C.BAN_SUFFIX and str_infix(ban.name, host):
             return True
         if flags & C.BAN_PREFIX and str_suffix(ban.name, host):
             return True
         if flags & C.BAN_SUFFIX and str_prefix(ban.name, host):
             return True
-    return False  # sic: a ban with no * never matches (#65)
+        if not flags & C.BAN_PREFIX and not flags & C.BAN_SUFFIX and str_cmp(ban.name, host):
+            return True
+    return False
 
 
 _TYPE_NAMES = ((C.BAN_NEWBIES, "newbies"), (C.BAN_PERMIT, "permit"), (C.BAN_ALL, "all"))
@@ -122,7 +129,6 @@ def ban_site(ch, argument: str, f_perm: bool) -> None:
                 send_to_char("That ban was set by a higher power.\n\r", ch)
                 return
             del game.ban_list[i]
-            # sic: the C frees it and walks on from it into the free list, a use-after-free (#65)
             break
     flags = kind | (C.BAN_PREFIX if prefix else 0) | (C.BAN_SUFFIX if suffix else 0) | (
         C.BAN_PERMANENT if f_perm else 0)

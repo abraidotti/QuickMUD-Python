@@ -67,10 +67,10 @@ step 22 "set char nobody str 18"
 out god "They aren't here.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 52153 4c8e8fbc
 step 23 "set char decimus str 2"
-out god "Strength range is 3 to 21\n\r.\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Strength range is 3 to 21.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 52153 4c8e8fbc
 step 24 "set char decimus str 99"
-out god "Strength range is 3 to 21\n\r.\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Strength range is 3 to 21.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 52153 4c8e8fbc
 step 25 "set char decimus str 18"
 out god "\n\r<100hp 100m 100mv> \xff\xf9"
@@ -205,7 +205,7 @@ step 68 "set char decimus full 30"
 out god "\n\r<100hp 100m 100mv> \xff\xf9"
 rng 52153 4c8e8fbc
 step 69 "set char decimus hunger 101"
-out god "Full range is -1 to 100.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Hunger range is -1 to 100.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 52153 4c8e8fbc
 step 70 "set char decimus hunger 40"
 out god "\n\r<100hp 100m 100mv> \xff\xf9"
@@ -362,7 +362,7 @@ step 121 "stat room 3001"
 out god "Name: 'The Temple Of Mota'\n\rArea: 'Midgaard'\n\rVnum: 3001  Sector: 4464  Light: 1  Healing: 100  Mana: 100\n\rRoom flags: 1024.\n\rDescription:\n\rYou are in the southern end of the temple hall in the Temple of Mota.\n\rThe temple has been constructed from giant marble blocks, eternal in\n\rappearance, and most of the walls are covered by ancient wall paintings\n\rpicturing gods, giants and peasants.\n\r   Large steps lead down through the grand temple gate, descending the huge\n\rmound upon which the temple is built and ends on the temple square below.\n\r   Equally large steps lead UP through a small door into the ENTRANCE to MUD \n\rSCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.\n\rExtra description keywords: 'plaque'.\n\rCharacters: decimus seraph smokegod hassan.\n\rObjects:   .\n\rDoor: 0.  To: 3054.  Key: -1.  Exit flags: 0.\n\rKeyword: ''.  Description: At the northern end of the temple hall is a statue and a huge altar.\n\rDoor: 2.  To: 3005.  Key: -1.  Exit flags: 0.\n\rKeyword: ''.  Description: You see the temple square.\n\rDoor: 4.  To: 3700.  Key: 0.  Exit flags: 0.\n\rKeyword: ''.  Description: You see the entrance to Mud School.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 52653 854802e9
 step 122 "trust seraph 58"
-out god "\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Ok.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 52653 854802e9
 step 123 "@as ser"
 rng 52653 854802e9
@@ -372,7 +372,7 @@ rng 52653 854802e9
 step 125 "@as god"
 rng 52653 854802e9
 step 126 "trust seraph 0"
-out god "\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Ok.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 52653 854802e9
 step 127 "@as ser"
 rng 52653 854802e9
@@ -449,7 +449,7 @@ step 151 "string xyz sack name x"
 out ser "Syntax:\n\r  string char <name> <field> <string>\n\r    fields: name short long desc title spec\n\r  string obj  <name> <field> <string>\n\r    fields: name short long extended\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 52893 ea9ce66b
 step 152 "stat mob bob"
-out ser "Name: hassan bob\n\rVnum: 3011  Format: new  Race: dragon  Group: 7  Sex: male  Room: 3001\n\rCount: 1  Killed: 0\n\rStr: 27(25)  Int: 21(21)  Wis: 22(22)  Dex: 24(25)  Con: 25(25)\n\rHp: 4000/900  Mana: 500/500  Move: 100/100  Practices: 0\n\rLv: 50  Class: mobile  Align: 1000  Gold: 0  Silver: 0  Exp: 0\n\rArmor: pierce: -370  bash: -370  slash: -370  magic: -270\n\rHit: 36  Dam: 49  Saves: 0  Size: huge  Position: standing  Wimpy: 0\n\rDamage: 5d4  Message:  crush\n\rFighting: (none)\n\rCarry number: 1  Carry weight: 45\n\rAct: npc sentinel warrior no_purge\n\rComm: no_shout no_tell no_channels\n\rOffense: area attack bash berserk disarm dodge fast kick parry rescue trip crush assist_guard\n\rImmune: summon charm mental\n\rResist: magic weapon fire cold\n\rVulnerable: lightning mental\n\rForm: edible sentient biped mammal\n\rParts: head arms legs heart brains guts hands feet fingers ears eyes\n\rAffected by detect_evil detect_invis detect_hidden infrared haste dark_vision\n\rMaster: (none)  Leader: (none)  Pet: (none)\n\rShort description: Hassan the Restrung\n\rLong  description: Hassan stands here, restrung.\n\rSpell: 'haste' modifies dexterity by 4 for -1 hours with bits haste, level 45.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out ser "Name: hassan bob\n\rVnum: 3011  Format: new  Race: dragon  Group: 7  Sex: male  Room: 3001\n\rCount: 1  Killed: 0\n\rStr: 27(25)  Int: 21(21)  Wis: 22(22)  Dex: 24(25)  Con: 25(25)\n\rHp: 4000/900  Mana: 500/500  Move: 100/100  Practices: 0\n\rLv: 50  Class: mobile  Align: 1000  Gold: 0  Silver: 0  Exp: 0\n\rArmor: pierce: -370  bash: -370  slash: -370  magic: -270\n\rHit: 36  Dam: 49  Saves: 0  Size: huge  Position: standing  Wimpy: 0\n\rDamage: 5d4  Message:  crush\n\rFighting: (none)\n\rCarry number: 1  Carry weight: 45\n\rAct: npc sentinel warrior no_purge\n\rComm: no_shout no_tell no_channels\n\rOffense: area attack bash berserk disarm dodge fast kick parry rescue trip crush assist_guard\n\rImmune: summon charm mental\n\rResist: magic weapon fire cold\n\rVulnerable: lightning mental\n\rForm: edible sentient biped mammal\n\rParts: head arms legs heart brains guts hands feet fingers ears eyes\n\rAffected by detect_evil detect_invis detect_hidden infrared haste dark_vision\n\rMaster: (none)  Leader: (none)  Pet: (none)\n\rShort description: Hassan the Restrung\n\rLong  description: Hassan stands here, restrung.\n\rMobile has special procedure spec_cast_mage.\n\rSpell: 'haste' modifies dexterity by 4 for -1 hours with bits haste, level 45.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 52893 ea9ce66b
 step 153 "look bob"
 out god "\n\rSeraph looks at Hassan the Restrung.\n\r\n\r<100hp 100m 100mv> \xff\xf9"

@@ -101,10 +101,10 @@ step 31 "load obj 3032 x"
 out god "Syntax: oload <vnum> <level>.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 51901 51250113
 step 32 "load obj 3032 61"
-out god "Level must be be between 0 and your level.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Level must be between 0 and your level.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 51901 51250113
 step 33 "load obj 3032 -1"
-out god "Level must be be between 0 and your level.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Level must be between 0 and your level.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 51901 51250113
 step 34 "load obj 99999"
 out god "No object has that vnum.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
@@ -227,7 +227,7 @@ out dec "\n\rSmokegod has created a dagger.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 out pick "\n\rSmokegod has created a dagger.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51906 1b2d656f
 step 61 "stat obj dagger"
-out god "Name(s): dagger\n\rVnum: 3020  Format: new  Type: weapon  Resets: 0\n\rShort description: a dagger\n\rLong description: A dagger with a long thin blade is here.\n\rWear bits: take wield\n\rExtra bits: none\n\rNumber: 1/1  Weight: 10/10/10 (10th pounds)\n\rLevel: 0  Cost: 157  Condition: 0  Timer: 0\n\rIn room: 0  In object: (none)  Carried by: Smokegod  Wear_loc: -1\n\rValues: 2 1 4 2 128\n\rWeapon type is dagger\n\rDamage is 1d4 (average 2)\n\rDamage noun is stab.\n\rWeapons flags: poison\n\rExtra description keywords: 'note'\n\rAffects none by 0, level 5, 2 hours.\n\rAdds poison weapon flags.\n\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Name(s): dagger\n\rVnum: 3020  Format: new  Type: weapon  Resets: 0\n\rShort description: a dagger\n\rLong description: A dagger with a long thin blade is here.\n\rWear bits: take wield\n\rExtra bits: none\n\rNumber: 1/1  Weight: 10/10/10 (10th pounds)\n\rLevel: 0  Cost: 157  Condition: 0  Timer: 0\n\rIn room: 0  In object: (none)  Carried by: Smokegod  Wear_loc: -1\n\rValues: 2 1 4 2 128\n\rWeapon type is dagger\n\rDamage is 1d4 (average 2)\n\rDamage noun is stab.\n\rWeapons flags: poison\n\rExtra description keywords: 'note'\n\rAffects none by 0, level 5, 2 hours.\n\rAdds poison weapon flags.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 51906 1b2d656f
 step 62 "look note"
 out god "A tiny note is tied to it.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
@@ -257,7 +257,7 @@ out dec "\n\rSmokegod gives Hassan's scimitar to Seraph.\n\r\n\r<29hp 102m 106mv
 out pick "\n\rSmokegod gives Hassan's scimitar to Seraph.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51906 1b2d656f
 step 67 "trust seraph 55"
-out god "\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Ok.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 51906 1b2d656f
 step 68 "@as ser"
 rng 51906 1b2d656f
@@ -282,7 +282,7 @@ rng 51909 3b8e3587
 step 73 "@as god"
 rng 51909 3b8e3587
 step 74 "trust seraph 0"
-out god "\n\r<100hp 100m 100mv> \xff\xf9"
+out god "Ok.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 51909 3b8e3587
 step 75 "set char decimus hp 100"
 out god "\n\r<100hp 100m 100mv> \xff\xf9"
