@@ -550,16 +550,11 @@ def redit_show(ch, argument: str) -> bool:
     return False
 
 
-def _no_room_beyond(what: str):
-    from quickmud.core.errors import CWouldCrash
-
-    return CWouldCrash(f"olc_act.c change_exit: {what} an exit that leads nowhere (pToRoom is NULL)")
-
-
 # C: olc_act.c change_exit
 def change_exit(ch, argument: str, door: int) -> bool:
-    """[direction] with flags, or delete, link, dig, room, key, name or desc; nothing moves that way. Exit flags
-    are looked for in the whole line first, so a word like "door" anywhere in it toggles that flag instead."""
+    """[direction] delete, link, dig, room, key, name or desc, or exit flags; nothing moves that way. The commands
+    are looked up first, and the whole line as exit flags after them: the C looked for flags first, so "north name
+    door" toggled the door flag (#96). An exit to nowhere has no far side to change: the C read through it (#96)."""
     from quickmud.commands.info import do_help
     from quickmud.commands.move import REV_DIR, move_char
     from quickmud.entities.handler import is_builder
@@ -569,23 +564,7 @@ def change_exit(ch, argument: str, door: int) -> bool:
 
     index = _game().index
     room = _room(ch)
-    value = flag_value(F.EXIT_FLAGS, argument)  # "Set the exit flags, needs full argument."
-    if value != C.NO_FLAG:
-        ex = room.exit[door]
-        if ex is None:
-            send_to_char("Exit doesn't exist.\n\r", ch)
-            return False
-        ex.rs_flags ^= value
-        ex.exit_info = ex.rs_flags  # "Don't toggle exit_info because it can be changed by players."
-        to_room = ex.to_room
-        if to_room is None:
-            raise _no_room_beyond("toggling a flag on")
-        back = to_room.exit[REV_DIR[door]]
-        if back is not None:
-            back.rs_flags, back.exit_info = ex.rs_flags, ex.exit_info
-        send_to_char("Exit flag toggled.\n\r", ch)
-        return True
-
+    line = argument
     argument, command = one_argument(argument)
     _, arg = one_argument(argument)
     if command == "" and argument == "":  # "Move command."
@@ -600,9 +579,7 @@ def change_exit(ch, argument: str, door: int) -> bool:
             send_to_char("REdit:  Cannot delete a null exit.\n\r", ch)
             return False
         rev, to_room = REV_DIR[door], ex.to_room
-        if to_room is None:
-            raise _no_room_beyond("deleting")
-        if to_room.exit[rev] is not None:  # "Remove ToRoom Exit."
+        if to_room is not None and to_room.exit[rev] is not None:  # "Remove ToRoom Exit."
             free_exit(to_room.exit[rev])
             to_room.exit[rev] = None
         free_exit(room.exit[door])
@@ -689,6 +666,19 @@ def change_exit(ch, argument: str, door: int) -> bool:
             return True
         send_to_char("Syntax:  [direction] desc\n\r", ch)
         return False
+    value = flag_value(F.EXIT_FLAGS, line)  # "Set the exit flags, needs full argument."
+    if value != C.NO_FLAG:
+        ex = room.exit[door]
+        if ex is None:
+            send_to_char("Exit doesn't exist.\n\r", ch)
+            return False
+        ex.rs_flags ^= value
+        ex.exit_info = ex.rs_flags  # "Don't toggle exit_info because it can be changed by players."
+        back = ex.to_room.exit[REV_DIR[door]] if ex.to_room is not None else None
+        if back is not None:
+            back.rs_flags, back.exit_info = ex.rs_flags, ex.exit_info
+        send_to_char("Exit flag toggled.\n\r", ch)
+        return True
     return False
 
 
@@ -926,10 +916,10 @@ _SHOP_LEVELS = {C.ITEM_PILL: (0, 10), C.ITEM_POTION: (0, 10), C.ITEM_SCROLL: (5,
 
 # C: olc_act.c redit_oreset
 def redit_oreset(ch, argument: str) -> bool:
-    """An object reset: into the room, into an object here, or onto a mob here at a wear location. For a mob the C
-    makes the object twice; the first one is left in the object list, never placed (#96). It reads the target's
-    prototype, so a player as the target crashes it."""
-    from quickmud.core.errors import CWouldCrash
+    """An object reset: into the room, into an object here, or onto a mob here at a wear location, with no limit.
+    #96: the C made a mob's object twice (the first was left in the object list, never placed), crashed on a
+    player as the target, stored the wear location as the limit, and counted anything a mob carried as already
+    worn at "none"."""
     from quickmud.core.rng import number_fuzzy, number_range
     from quickmud.entities.create import create_object
     from quickmud.entities.handler import equip_char, get_char_room, get_eq_char, get_obj_list, obj_to_char, \
@@ -977,6 +967,9 @@ def redit_oreset(ch, argument: str) -> bool:
                      % (capitalize(newobj.short_descr), newobj.index.vnum, to_obj.short_descr, to_obj.index.vnum),
                      ch)
     elif (to_mob := get_char_room(ch, arg2)) is not None:  # "Load into mobile's inventory."
+        if not to_mob.is_npc:
+            send_to_char("REdit:  That's not a mobile.\n\r", ch)
+            return False
         wear_loc = flag_value(F.WEAR_LOC_FLAGS, argument)
         if wear_loc == C.NO_FLAG:
             send_to_char("REdit: Invalid wear_loc.  '? wear-loc'\n\r", ch)
@@ -985,19 +978,16 @@ def redit_oreset(ch, argument: str) -> bool:
             send_to_char("%s (%d) has wear flags: [%s]\n\r" % (capitalize(p.short_descr), p.vnum,
                                                                flag_string(F.WEAR_FLAGS, p.wear_flags)), ch)
             return False
-        if get_eq_char(to_mob, wear_loc) is not None:  # "Can't load into same position."
+        if wear_loc != C.WEAR_NONE and get_eq_char(to_mob, wear_loc) is not None:  # "Can't load into same position."
             send_to_char("REdit:  Object already equipped.\n\r", ch)
             return False
         rs = new_reset_data()
         rs.arg1 = p.vnum
-        rs.arg2 = wear_loc  # (the limit, which it should be, is the wear location)
-        rs.command = "G" if rs.arg2 == C.WEAR_NONE else "E"
+        rs.arg2 = -1  # no limit, as most stock resets; the C stored the wear location (#134 decision 4)
+        rs.command = "G" if wear_loc == C.WEAR_NONE else "E"
         rs.arg3 = wear_loc
         add_reset(room, rs, 0)
         olevel = max(0, min(to_mob.level - 2, C.LEVEL_HERO))
-        create_object(game, p, number_fuzzy(olevel))  # made, and left in the object list
-        if to_mob.index is None:
-            raise CWouldCrash("olc_act.c redit_oreset: a player's pIndexData is NULL")
         if to_mob.index.shop is not None:  # "Shop-keeper?"
             if p.item_type in _SHOP_LEVELS:
                 olevel = number_range(*_SHOP_LEVELS[p.item_type])
@@ -1006,7 +996,7 @@ def redit_oreset(ch, argument: str) -> bool:
             else:
                 olevel = 0
             newobj = create_object(game, p, olevel)
-            if rs.arg2 == C.WEAR_NONE:
+            if wear_loc == C.WEAR_NONE:
                 newobj.extra_flags |= C.ITEM_INVENTORY
         else:
             newobj = create_object(game, p, number_fuzzy(olevel))
@@ -1040,7 +1030,7 @@ def redit_room(ch, argument: str) -> bool:
 
     value = flag_value(F.ROOM_FLAGS, argument)
     if value == C.NO_FLAG:
-        send_to_char("Sintaxis: room [flags]\n\r", ch)
+        send_to_char("Syntax:  room [flags]\n\r", ch)  # "Sintaxis:" (#96)
         return False
     _room(ch).room_flags ^= value
     send_to_char("Room flags toggled.\n\r", ch)
@@ -1053,7 +1043,7 @@ def redit_sector(ch, argument: str) -> bool:
 
     value = flag_value(F.SECTOR_FLAGS, argument)
     if value == C.NO_FLAG:
-        send_to_char("Sintaxis: sector [tipo]\n\r", ch)
+        send_to_char("Syntax:  sector [type]\n\r", ch)  # "Sintaxis: sector [tipo]" (#96)
         return False
     _room(ch).sector_type = value
     send_to_char("Sector type set.\n\r", ch)
@@ -1070,7 +1060,8 @@ def _obj(ch):
 def _skill(sn: int) -> str:
     from quickmud.olc.save import _s
 
-    return _s(SKILL_TABLE[sn].name) if sn != -1 else "none"
+    # skill 0 is "reserved", a new wand's or scroll's: "none" too; the C showed "reserved" (#98)
+    return _s(SKILL_TABLE[sn].name) if sn > 0 else "none"
 
 
 # C: olc_act.c show_obj_values
@@ -1143,7 +1134,7 @@ _SETTERS = {
     C.ITEM_WAND: ("ITEM_STAFF_WAND", {0: ("SPELL LEVEL SET.\n\r\n\r", _ATOI),
                                       1: ("TOTAL NUMBER OF CHARGES SET.\n\r\n\r", _ATOI),
                                       2: ("CURRENT NUMBER OF CHARGES SET.\n\r\n\r", _ATOI),
-                                      3: ("SPELL TYPE SET.\n\r", _SKILL)}),
+                                      3: ("SPELL TYPE SET.\n\r\n\r", _SKILL)}),  # one line end in the C (#98)
     C.ITEM_SCROLL: ("ITEM_SCROLL_POTION_PILL", {0: ("SPELL LEVEL SET.\n\r\n\r", _ATOI),
                                                 1: ("SPELL TYPE 1 SET.\n\r\n\r", _SKILL),
                                                 2: ("SPELL TYPE 2 SET.\n\r\n\r", _SKILL),
@@ -1182,7 +1173,8 @@ _SETTERS[C.ITEM_POTION] = _SETTERS[C.ITEM_PILL] = _SETTERS[C.ITEM_SCROLL]
 # C: olc_act.c set_obj_values
 def set_obj_values(ch, obj, value_num: int, argument: str) -> bool:
     """Set value number value_num of obj as its item type reads it, then show the values. A value the type has no
-    setting for shows the type's help instead; a type with no values at all just shows them (and is True)."""
+    setting for shows the type's help instead. #98: a type with no values at all, or a liquid that isn't one,
+    changes nothing (the C marked the area changed, and set an unknown liquid to water without a word)."""
     from quickmud.commands.info import do_help
     from quickmud.olc.bits import flag_value
     from quickmud.world.lookup import attack_lookup, liq_lookup, skill_lookup
@@ -1212,7 +1204,7 @@ def set_obj_values(ch, obj, value_num: int, argument: str) -> bool:
             send_to_char("CONTAINER KEY SET.\n\r\n\r", ch)
             v[2] = atoi(argument)
         elif value_num == 3:
-            send_to_char("CONTAINER MAX WEIGHT SET.\n\r", ch)
+            send_to_char("CONTAINER MAX WEIGHT SET.\n\r\n\r", ch)  # one line end in the C (#98)
             v[3] = atoi(argument)
         elif value_num == 4:
             send_to_char("WEIGHT MULTIPLIER SET.\n\r\n\r", ch)
@@ -1226,6 +1218,9 @@ def set_obj_values(ch, obj, value_num: int, argument: str) -> bool:
             do_help(ch, topic)
             return False
         message, how = setters[value_num]
+        if how == "liquid" and liq_lookup(argument) == -1:
+            send_to_char("NO SUCH LIQUID.\n\r", ch)
+            return False
         send_to_char(message, ch)
         if how == _ATOI:
             v[value_num] = atoi(argument)
@@ -1234,13 +1229,15 @@ def set_obj_values(ch, obj, value_num: int, argument: str) -> bool:
         elif how == "attack":
             v[value_num] = attack_lookup(argument)
         elif how == "liquid":
-            v[value_num] = liq_lookup(argument) if liq_lookup(argument) != -1 else 0
+            v[value_num] = liq_lookup(argument)
         elif how == "poison":
             v[value_num] = 1 if v[value_num] == 0 else 0
         elif how[0] == "toggle":  # ALT_FLAGVALUE_TOGGLE (a flag table is a tuple too, of FlagType)
             v[value_num] ^= _flag_or_zero(how[1], argument)
         else:  # ALT_FLAGVALUE_SET
             v[value_num] = _flag_or_zero(how, argument)
+    else:
+        return False  # no values to set
     show_obj_values(ch, obj)
     return True
 
@@ -1305,15 +1302,17 @@ def oedit_addaffect(ch, argument: str) -> bool:
     return True
 
 
-# bitvector_type, by the apply type's value: the table its bits are named from, and the ? topic that lists them
-BITVECTOR_TYPE = ((F.AFFECT_FLAGS, "affect"), (F.APPLY_FLAGS, "apply"), (F.IMM_FLAGS, "imm"), (F.RES_FLAGS, "res"),
-                  (F.VULN_FLAGS, "vuln"), (F.WEAPON_TYPE2, "weapon"))
+# bitvector_type, by the apply type: the table its bits are named from, and the ? topic that lists them. The C
+# indexed it by the type's value, so "object" named its bits from the apply locations (#98).
+BITVECTOR_TYPE = {C.TO_AFFECTS: (F.AFFECT_FLAGS, "affect"), C.TO_IMMUNE: (F.IMM_FLAGS, "imm"),
+                  C.TO_RESIST: (F.RES_FLAGS, "res"), C.TO_VULN: (F.VULN_FLAGS, "vuln")}
 
 
 # C: olc_act.c oedit_addapply
 def oedit_addapply(ch, argument: str) -> bool:
-    """An affect with bits. The type's value picks the table the bits are named from (bitvector_type[typ]), so
-    "object" names them from the apply locations."""
+    """An affect with bits: affects, immune, resist or vuln, the kinds asave writes and the loader reads. #98 and
+    #134 decision 6: the C took "weapon" too, which asave wrote as a line the next boot stopped on, and "object" with
+    bits, which asave wrote without them. Their bits did nothing on a prototype anyway."""
     from quickmud.olc.bits import flag_value
 
     p = _obj(ch)
@@ -1325,6 +1324,12 @@ def oedit_addapply(ch, argument: str) -> bool:
     if typ == C.NO_FLAG:
         send_to_char("Invalid apply type. Valid apply types are:\n\r", ch)
         show_help(ch, "apptype")
+        return False
+    if typ == C.TO_WEAPON:
+        send_to_char("OEdit:  Weapon flags are set with v4, not as an apply.\n\r", ch)
+        return False
+    if typ == C.TO_OBJECT:
+        send_to_char("OEdit:  An object apply has no bits: use addaffect.\n\r", ch)
         return False
     value = flag_value(F.APPLY_FLAGS, loc) if loc != "" else C.NO_FLAG
     if value == C.NO_FLAG:
@@ -1590,7 +1595,8 @@ def oedit_level(ch, argument: str) -> bool:
 
 # C: olc_act.c oedit_condition
 def oedit_condition(ch, argument: str) -> bool:
-    if argument != "" and 0 <= atoi(argument) <= 100:
+    """condition <number>, 0 to 100. A word that isn't a number is refused: the C set it to 0, "ruined" (#98)."""
+    if argument != "" and is_number(argument) and 0 <= atoi(argument) <= 100:
         _obj(ch).condition = atoi(argument)
         send_to_char("Condition set.\n\r", ch)
         return True
@@ -1649,9 +1655,11 @@ def medit_show(ch, argument: str) -> bool:
         w("Shop data for [%5d]:\n\r  Markup for purchaser: %d%%\n\r  Markdown for seller:  %d%%\n\r"
           % (shop.keeper, shop.profit_buy, shop.profit_sell))
         w("  Hours: %d to %d.\n\r" % (shop.open_hour, shop.close_hour))
+        heading = False
         for i in range(C.MAX_TRADE):
             if shop.buy_type[i] != 0:
-                if i == 0:  # (so the heading is left out when the first slot is empty)
+                if not heading:  # before the first used slot: the C printed it only when slot 0 was used (#100)
+                    heading = True
                     w("  Number Trades Type\n\r")
                     w("  ------ -----------\n\r")
                 w("  [%4d] %s\n\r" % (i, flag_string(F.TYPE_FLAGS, shop.buy_type[i])))
@@ -1794,10 +1802,10 @@ _NO_SHOP = "MEdit:  You must create the shop first (shop assign).\n\r"
 # C: olc_act.c medit_shop
 def medit_shop(ch, argument: str) -> bool:
     """shop hours, profit, type, assign and remove. (The C keeps shops in a list too, shop_first to shop_last, which
-    nothing else here reads; removing a shop from a mob that has none walks it with a NULL shop and crashes.)"""
+    nothing else here reads.) #100: the C crashed removing a shop from a mob with none, walking that list with a NULL
+    shop, and wrote before buy_type for a negative slot."""
     from dataclasses import replace
 
-    from quickmud.core.errors import CWouldCrash
     from quickmud.olc.bits import flag_value
     from quickmud.olc.mem import free_shop, new_shop
 
@@ -1832,7 +1840,7 @@ def medit_shop(ch, argument: str) -> bool:
         send_to_char("Shop profit set.\n\r", ch)
         return True
     if str_cmp(command, "type"):
-        if arg1 == "" or not is_number(arg1) or argument == "":
+        if arg1 == "" or not is_number(arg1) or argument == "" or atoi(arg1) < 0:  # a negative slot: #100
             send_to_char("Syntax:  shop type [#x0-4] [item type]\n\r", ch)
             return False
         if atoi(arg1) >= C.MAX_TRADE:
@@ -1845,8 +1853,6 @@ def medit_shop(ch, argument: str) -> bool:
         if value == C.NO_FLAG:
             send_to_char("MEdit:  That type of item is not known.\n\r", ch)
             return False
-        if atoi(arg1) < 0:
-            raise CWouldCrash("olc_act.c medit_shop: shop type with a negative slot writes before buy_type")
         types = list(p.shop.buy_type)
         types[atoi(arg1)] = value
         p.shop = replace(p.shop, buy_type=tuple(types))
@@ -1862,7 +1868,8 @@ def medit_shop(ch, argument: str) -> bool:
         return True
     if str_prefix(command, "remove"):
         if p.shop is None:
-            raise CWouldCrash("olc_act.c medit_shop: shop remove with no shop walks shop_first with a NULL shop")
+            send_to_char("That mobile has no shop.\n\r", ch)
+            return False
         free_shop(p.shop)
         p.shop = None
         send_to_char("Mobile is no longer a shopkeeper.\n\r", ch)
@@ -2037,7 +2044,8 @@ def medit_damdice(ch, argument: str) -> bool:
 
 # C: olc_act.c medit_race
 def medit_race(ch, argument: str) -> bool:
-    """The race, and its flags added (never taken away: the old race's stay)."""
+    """The race: the old race's flags are taken away, then the new race's added. A flag set by hand that the old
+    race also has goes too (#134 decision 7); the C only added, so a dwarf turned human kept its infravision."""
     from quickmud.data.races import RACE_TABLE
     from quickmud.world.lookup import race_lookup
 
@@ -2045,16 +2053,16 @@ def medit_race(ch, argument: str) -> bool:
         race = race_lookup(argument)
         if race != 0:
             p = _mob(ch)
-            rt = RACE_TABLE[race]
+            old, rt = RACE_TABLE[p.race], RACE_TABLE[race]
             p.race = race
-            p.act |= rt.act
-            p.affected_by |= rt.aff
-            p.off_flags |= rt.off
-            p.imm_flags |= rt.imm
-            p.res_flags |= rt.res
-            p.vuln_flags |= rt.vuln
-            p.form |= rt.form
-            p.parts |= rt.parts
+            p.act = p.act & ~old.act | rt.act  # no race has ACT_IS_NPC, so it stays
+            p.affected_by = p.affected_by & ~old.aff | rt.aff
+            p.off_flags = p.off_flags & ~old.off | rt.off
+            p.imm_flags = p.imm_flags & ~old.imm | rt.imm
+            p.res_flags = p.res_flags & ~old.res | rt.res
+            p.vuln_flags = p.vuln_flags & ~old.vuln | rt.vuln
+            p.form = p.form & ~old.form | rt.form
+            p.parts = p.parts & ~old.parts | rt.parts
             send_to_char("Race set.\n\r", ch)
             return True
     if argument[:1] == "?":
@@ -2127,15 +2135,15 @@ def medit_group(ch, argument: str) -> bool:
 
 # C: olc_act.c medit_addmprog
 def medit_addmprog(ch, argument: str) -> bool:
-    """addmprog <vnum> <trigger> <phrase>: the phrase is one word, lower-cased (one_argument)."""
+    """addmprog <vnum> <trigger> <phrase>: the phrase is the rest of the line, as typed, as an area file has it. The
+    C read one word, lower-cased (one_argument) (#100)."""
     from quickmud.data.mobprogs import MPROG_FLAGS
     from quickmud.olc.bits import flag_value
     from quickmud.world.index import MobProgRef
 
     p = _mob(ch)
     argument, num = one_argument(argument)
-    argument, trigger = one_argument(argument)
-    argument, phrase = one_argument(argument)
+    phrase, trigger = one_argument(argument)
     if not is_number(num) or trigger == "" or phrase == "":
         send_to_char("Syntax:   addmprog [vnum] [trigger] [phrase]\n\r", ch)
         return False
@@ -2156,8 +2164,8 @@ def medit_addmprog(ch, argument: str) -> bool:
 
 # C: olc_act.c medit_delmprog
 def medit_delmprog(ch, argument: str) -> bool:
-    """Remove mob program number n (from 0, as show lists them), and its trigger's bit, even when another program
-    still has that trigger."""
+    """Remove mob program number n (from 0, as show lists them). The trigger bits are worked out again from the
+    programs left: the C cleared the removed one's, even when another program still had that trigger (#100)."""
     p = _mob(ch)
     _, mprog = one_argument(argument)
     if not is_number(mprog) or mprog == "":
@@ -2173,8 +2181,10 @@ def medit_delmprog(ch, argument: str) -> bool:
     if value >= len(p.mprogs):
         send_to_char("No such mprog.\n\r", ch)
         return False
-    gone = p.mprogs.pop(value)
-    p.mprog_flags &= ~gone.trig_type
+    p.mprogs.pop(value)
+    p.mprog_flags = 0
+    for prog in p.mprogs:
+        p.mprog_flags |= prog.trig_type
     send_to_char("Mprog removed.\n\r", ch)
     return True
 
