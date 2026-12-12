@@ -251,11 +251,11 @@ def weather_update(game) -> None:
     buf = ""
     t.hour += 1
     if t.hour == 5:
-        w.sunlight = C.SUN_LIGHT  # sic (#85): 5 is light and 6 sunrise, the other way from boot_db's
-        buf += "The day has begun.\n\r"
-    elif t.hour == 6:
         w.sunlight = C.SUN_RISE
         buf += "The sun rises in the east.\n\r"
+    elif t.hour == 6:
+        w.sunlight = C.SUN_LIGHT
+        buf += "The day has begun.\n\r"
     elif t.hour == 19:
         w.sunlight = C.SUN_SET
         buf += "The sun slowly disappears in the west.\n\r"
@@ -471,20 +471,11 @@ def char_update(game) -> None:
 
 
 def _obj_list_from(objs: list):
-    """The objects of object_list, by obj->next, read before each one's turn, as _char_list_from walks characters.
-    An object freed during the turn before it (a corpse's contents, extracted with it) leaves the C on
-    recycle.c's free list, where every object has no place and no affects, so obj_update does nothing more and
-    ends: the objects after it wait for the next tick (sic, #85)."""
-    snap = list(objs)
-    i = 0
-    while i < len(snap):
-        j = i + 1
-        while j < len(snap) and not snap[j].valid:
-            j += 1
-        yield snap[i]
-        if j < len(snap) and not snap[j].valid:
-            return
-        i = j
+    """The objects of object_list, in order, past any that an earlier turn freed: before each extract_obj, the C
+    moves obj_next past the object being freed and everything inside it (2.4b6-fixed's next_outside)."""
+    for obj in list(objs):
+        if obj.valid:
+            yield obj
 
 
 # C: update.c obj_update
@@ -548,11 +539,9 @@ def obj_update(game) -> None:
                     act(message, obj.carried_by, obj, None, C.TO_ROOM)
         elif obj.in_room is not None and obj.in_room.people:
             rch = obj.in_room.people[0]
-            # sic (#85): an object in the pit has no room, so this test never applies
-            if not (obj.in_obj is not None and obj.in_obj.index.vnum == C.OBJ_VNUM_PIT
-                    and not obj.in_obj.wear_flags & C.ITEM_TAKE):
-                act(message, rch, obj, None, C.TO_ROOM)
-                act(message, rch, obj, None, C.TO_CHAR)
+            # an object in a container, the pit's included, has no in_room: it decays unseen
+            act(message, rch, obj, None, C.TO_ROOM)
+            act(message, rch, obj, None, C.TO_CHAR)
 
         if (obj.item_type == C.ITEM_CORPSE_PC or obj.wear_loc == C.WEAR_FLOAT) and obj.contains:
             for t_obj in list(obj.contains):  # "save the contents"

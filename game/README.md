@@ -51,7 +51,8 @@ Scenarios (#35) check state as well as output, with no network and no real clock
 `@as`, `@return`, `@pulse N`, `@pulse until N TEXT` (pulses until a connection is sent TEXT, at most N), `@mob`,
 `@charm` (the last mob follows, charmed; `@charm pet` makes it a pet too), `@obj` (with the object's five values, if
 given), `@owner` (the last object's owner, as a player's corpse has), `@spec` (runs the last mob's special, as
-`mobile_update` would), `@state`, `@file`, and before boot `@seed`, `@clock`, `@updates` and `@place` (a file from
+`mobile_update` would), `@state`, `@file`, `@mkdir` (a directory where the game would write a file, so it can't),
+and before boot `@seed`, `@clock`, `@updates` and `@place` (a file from
 `tools/fixtures/files`, such as a board's notes or a ban list, put where boot reads it). `quickmud.testing.scenario`
 reads the format; the C driver that defined it, `tools/oracle/scenario.c`, is at `c-final`. A scenario with the
 comment `# expect: stopped NotPorted` checks that the game stops there.

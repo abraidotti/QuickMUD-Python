@@ -1,0 +1,8 @@
+[*****] FILE: eof_no_newline.are LINE: 10
+[*****] BUG: Fread_string: EOF
+[*****] FILE: eof_no_newline.are LINE: 10
+[*****] BUG: Fread_string: EOF
+[*****] FILE: eof_no_newline.are LINE: 10
+[*****] BUG: Fread_string: EOF
+[*****] FILE: eof_no_newline.are LINE: 10
+[*****] BUG: Fread_string: EOF

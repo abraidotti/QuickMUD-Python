@@ -11,7 +11,6 @@ from __future__ import annotations
 
 from quickmud.commands.interp import is_number, one_argument
 from quickmud.core.cint import c_div
-from quickmud.core.errors import CWouldCrash
 from quickmud.core.strings import atoi, str_cmp, str_prefix
 from quickmud.data import constants as C
 from quickmud.data.races import PC_RACE_TABLE
@@ -321,9 +320,8 @@ def check_improve(ch, sn: int, success: bool, multiplier: int) -> None:
 
     if ch.is_npc:
         return
-    # No caller passes -1 today (#104). Python's [-1] would read the last skill, where the C reads before the array.
-    if sn < 0:
-        raise CWouldCrash("skills.c check_improve: sn -1 reads skill_table[-1] and learned[-1]")
+    if sn < 0 or sn >= C.MAX_SKILL:  # -1, an exotic weapon's sn, is no skill
+        return
     sk, learned = SKILL_TABLE[sn], ch.pcdata.learned
     if (ch.level < sk.skill_level[ch.class_] or sk.rating[ch.class_] == 0
             or learned[sn] == 0 or learned[sn] == 100):

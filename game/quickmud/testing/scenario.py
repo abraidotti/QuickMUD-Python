@@ -359,6 +359,11 @@ class Player:
                 self.out.append(f"file {line[6:]} {esc(path.read_bytes()[:262144])}")
             else:
                 self.out.append(f"file {line[6:]} missing")
+        elif line.startswith("@mkdir "):  # a directory where the game would write a file, so it can't (2.4b6-fixed's)
+            try:
+                (self.area / line[7:]).mkdir()
+            except OSError:
+                raise SystemExit(f"scenario: @mkdir {line[7:]}: can't make it") from None
         else:
             raise SystemExit(f"scenario: step {n}: unknown line {line}")
         self.collect()
