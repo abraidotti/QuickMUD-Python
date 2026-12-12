@@ -157,11 +157,7 @@ def check_assist(ch, victim) -> None:
                         continue
                     target = None
                     number = 0
-                    # sic: vch->next is char_list's next, not the room's, so this goes on from the room's first
-                    # character through every character after it in char_list, in any room (#75)
-                    chars = _game().char_list
-                    start = next((k for k, p in enumerate(chars) if p is ch.in_room.people[0]), len(chars))
-                    for vch in chars[start:]:
+                    for vch in list(ch.in_room.people):
                         if can_see(rch, vch) and is_same_group(vch, victim) and number_range(0, number) == 0:
                             target = vch
                             number += 1
@@ -216,20 +212,20 @@ def multi_hit(ch, victim, dt: int) -> None:
 # C: fight.c mob_hit
 def mob_hit(ch, victim, dt: int) -> None:
     """A mob's attacks."""
-    from quickmud.entities.handler import get_skill, get_weapon_sn, is_affected
+    from quickmud.entities.handler import get_skill, get_weapon_sn, is_affected, next_in_room
 
     one_hit(ch, victim, dt)
     if ch.fighting is not victim:
         return
     # "Area attack -- BALLS nasty!"
     if ch.off_flags & C.OFF_AREA_ATTACK:
-        # sic: vch->next is char_list's next, as in check_assist (#75); one_hit skips those in other rooms
-        chars = _game().char_list
-        head = ch.in_room.people[0]
-        start = next((k for k, p in enumerate(chars) if p is head), len(chars))
-        for vch in _char_list_from(chars, start):
+        people = ch.in_room.people
+        vch = people[0] if people else None
+        while vch is not None:
+            vch_next = next_in_room(vch)
             if vch is not victim and vch.fighting is ch:
                 one_hit(ch, vch, dt)
+            vch = vch_next
     if is_affected(ch, C.AFF_HASTE) or (ch.off_flags & C.OFF_FAST and not is_affected(ch, C.AFF_SLOW)):
         one_hit(ch, victim, dt)
     if ch.fighting is not victim or dt == _gsn("gsn_backstab"):
@@ -422,7 +418,7 @@ def one_hit(ch, victim, dt: int) -> None:
             poison = affect_find(wield.affected, _gsn("gsn_poison"))
             level = wield.level if poison is None else poison.level
             if not saves_spell(c_div(level, 2), victim, C.DAM_POISON):
-                send_to_char("You feel poison coursing through your veins.", victim)  # sic: no line end (#75)
+                send_to_char("You feel poison coursing through your veins.\n\r", victim)
                 act("$n is poisoned by the venom on $p.", victim, wield, None, C.TO_ROOM)
                 affect_join(victim, Affect(where=C.TO_AFFECTS, type=_gsn("gsn_poison"), level=c_div(level * 3, 4),
                                            duration=c_div(level, 2), location=C.APPLY_STR, modifier=-1,
@@ -878,7 +874,7 @@ def make_corpse(ch) -> None:
         elif floating:
             if obj.extra_flags & C.ITEM_ROT_DEATH:  # "get rid of it!"
                 if obj.contains:
-                    act("$p evaporates,scattering its contents.", ch, obj, None, C.TO_ROOM)  # sic (#75)
+                    act("$p evaporates, scattering its contents.", ch, obj, None, C.TO_ROOM)
                     for inner in list(obj.contains):
                         obj_from_obj(inner)
                         obj_to_room(inner, ch.in_room)
@@ -1004,17 +1000,16 @@ def group_gain(ch, victim) -> None:
         xp = xp_compute(gch, victim, group_levels)
         send_to_char("You receive %d experience points.\n\r" % xp, gch)
         gain_exp(gch, xp)
-        # sic: the killer's equipment is checked, once for each member, not the member's own (#75)
-        for obj in list(ch.carrying):
+        for obj in list(gch.carrying):
             if obj.wear_loc == C.WEAR_NONE:
                 continue
-            if ((obj.extra_flags & C.ITEM_ANTI_EVIL and is_evil(ch))
-                    or (obj.extra_flags & C.ITEM_ANTI_GOOD and is_good(ch))
-                    or (obj.extra_flags & C.ITEM_ANTI_NEUTRAL and _is_neutral(ch))):
-                act("You are zapped by $p.", ch, obj, None, C.TO_CHAR)
-                act("$n is zapped by $p.", ch, obj, None, C.TO_ROOM)
+            if ((obj.extra_flags & C.ITEM_ANTI_EVIL and is_evil(gch))
+                    or (obj.extra_flags & C.ITEM_ANTI_GOOD and is_good(gch))
+                    or (obj.extra_flags & C.ITEM_ANTI_NEUTRAL and _is_neutral(gch))):
+                act("You are zapped by $p.", gch, obj, None, C.TO_CHAR)
+                act("$n is zapped by $p.", gch, obj, None, C.TO_ROOM)
                 obj_from_char(obj)
-                obj_to_room(obj, ch.in_room)
+                obj_to_room(obj, gch.in_room)
 
 
 _BASE_EXP = {-9: 1, -8: 2, -7: 5, -6: 9, -5: 11, -4: 22, -3: 33, -2: 50, -1: 66, 0: 83, 1: 99, 2: 121, 3: 143,
@@ -1286,7 +1281,7 @@ def do_berserk(ch, argument: str) -> None:
         send_to_char("You get a little madder.\n\r", ch)
         return
     if is_affected(ch, C.AFF_CALM):
-        send_to_char("You're feeling to mellow to berserk.\n\r", ch)  # sic (#77)
+        send_to_char("You're feeling too mellow to berserk.\n\r", ch)
         return
     if ch.mana < 50:
         send_to_char("You can't get up enough energy.\n\r", ch)
@@ -1604,6 +1599,9 @@ def do_rescue(ch, argument: str) -> None:
     if ch.fighting is victim:
         send_to_char("Too late.\n\r", ch)
         return
+    if ch.fighting is not None:
+        send_to_char("You're busy fighting!\n\r", ch)
+        return
     fch = victim.fighting
     if fch is None:
         send_to_char("That person is not fighting right now.\n\r", ch)
@@ -1624,7 +1622,7 @@ def do_rescue(ch, argument: str) -> None:
     stop_fighting(game, fch, False)
     stop_fighting(game, victim, False)
     check_killer(ch, fch)
-    set_fighting(ch, fch)  # sic: a rescuer already fighting keeps that fight (#77)
+    set_fighting(ch, fch)
     set_fighting(fch, ch)
 
 

@@ -299,22 +299,22 @@ class Songs(unittest.TestCase):
         self.assertEqual(game.channel_songs, [-1] * 11)
 
     def test_too_many_lines(self):
-        # The 101st line logs a bug and stops the song without setting its lines (abraidotti/QuickMUD-Python#83), so it can't
-        # be played, and the next song starts where the lyrics were cut off.
-        lyrics = "".join("line %d\n" % i for i in range(101))
-        game, lines = boot_area(music="Band~\nLong~\n" + lyrics + "~\nSong~\nx\n~\n#\n")
+        # The 101st line logs a bug; the song keeps its first 100 lines, and the rest of its lyrics are skipped to its
+        # ~, so the next song reads as it should. It used to stop without setting lines, and read the rest as the next
+        # song (abraidotti/QuickMUD-Python#83).
+        lyrics = "".join("line %d\n" % i for i in range(103))
+        game, lines = boot_area(music="Band~\nLong~\n" + lyrics + "~\nOther~\nSong~\nx\n~\n#\n")
         self.assertTrue(any("Too many lines in a song -- limit is  100." in line for line in lines), lines)
-        self.assertEqual(game.songs[0].lines, 0)
-        second = game.songs[1]
-        self.assertTrue(second.group.startswith("line 100"), second.group)  # the 101st line and the ~ after it
-        self.assertEqual((second.name, second.lines, second.lyrics[0]), ("Song", 1, "x"))
+        first, second = game.songs[:2]
+        self.assertEqual((first.lines, first.lyrics[99]), (100, "line 99"))
+        self.assertEqual((second.group, second.name, second.lines, second.lyrics[0]), ("Other", "Song", 1, "x"))
 
     def test_no_music_file(self):
-        # fopen fails, and the C calls fclose (NULL) (abraidotti/QuickMUD-Python#83).
-        from quickmud.core.errors import CWouldCrash
-
-        with self.assertRaises(CWouldCrash):
-            boot_area(music=None)
+        # fopen fails: a bug is logged and the boot goes on with no songs. The C called fclose (NULL), a crash
+        # (abraidotti/QuickMUD-Python#83).
+        game, lines = boot_area(music=None)
+        self.assertTrue(any("Couldn't open music file, no songs available." in line for line in lines), lines)
+        self.assertIsNone(game.songs[0].name)
 
 
 if __name__ == "__main__":

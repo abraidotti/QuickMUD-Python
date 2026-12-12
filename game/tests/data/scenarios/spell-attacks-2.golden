@@ -58,118 +58,118 @@ rng 51972 73ead2f2
 step 20 "cast harm septon"
 out god "Your harm spell hits the septon.\n\rThe septon has quite a few wounds. \n\r\n\r<100hp 29930m 100mv> \xff\xf9"
 out dec "\n\rSmokegod utters the words, 'pabraw'.\n\rSmokegod's harm spell hits the septon.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-rng 51976 8093c1b0
+rng 51975 09ccb864
 step 21 "@pulse 24"
-rng 51976 8093c1b0
+rng 51975 09ccb864
 step 22 "cast harm septon"
 out god "Your harm spell hits the septon.\n\rThe septon has quite a few wounds. \n\r\n\r<100hp 29895m 100mv> \xff\xf9"
 out dec "\n\rSmokegod utters the words, 'pabraw'.\n\rSmokegod's harm spell hits the septon.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-rng 51981 9bd555ac
+rng 51978 33017d7e
 step 23 "@pulse 24"
-rng 51981 9bd555ac
+rng 51978 33017d7e
 step 24 "cast 'lightning bolt' septon"
 out god "Your lightning bolt grazes the septon.\n\rThe septon has quite a few wounds. \n\r\n\r<100hp 29880m 100mv> \xff\xf9"
 out dec "\n\rSmokegod utters the words, 'diesilla barh'.\n\rSmokegod's lightning bolt grazes the septon.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-rng 51984 5d83a697
+rng 51982 3923dba2
 step 25 "@pulse 24"
-rng 51984 5d83a697
+rng 51982 3923dba2
 step 26 "cast 'magic missile' septon"
-out god "Your magic missile scratches the septon.\n\rThe septon has quite a few wounds. \n\r\n\r<100hp 29865m 100mv> \xff\xf9"
+out god "Your magic missile scratches the septon.\n\rThe septon has some big nasty wounds and scratches. \n\r\n\r<100hp 29865m 100mv> \xff\xf9"
 out dec "\n\rSmokegod utters the words, 'waouq wuggurz'.\n\rSmokegod's magic missile scratches the septon.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-rng 51987 e8bd03fd
+rng 51985 67922cec
 step 27 "@pulse 24"
-rng 51987 e8bd03fd
+rng 51985 67922cec
 step 28 "cast 'shocking grasp' septon"
 out god "Your shocking grasp grazes the septon.\n\rThe septon has some big nasty wounds and scratches. \n\r\n\r<100hp 29850m 100mv> \xff\xf9"
 out dec "\n\rSmokegod utters the words, 'gpaqtuio ogrugs'.\n\rSmokegod's shocking grasp grazes the septon.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-rng 51993 04c2ec02
+rng 51988 d9c02521
 step 29 "@pulse 24"
-rng 51993 04c2ec02
+rng 51988 d9c02521
 step 30 "cast 'general purpose' septon"
 out god "Your general purpose ammo grazes the septon.\n\rThe septon has some big nasty wounds and scratches. \n\r\n\r<100hp 29839m 100mv> \xff\xf9"
 out dec "\n\rSmokegod utters the words, 'ounsozgrur sjfsagz'.\n\rSmokegod's general purpose ammo grazes the septon.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-rng 51998 4a94600f
+rng 51993 04c2ec02
 step 31 "@pulse 24"
-rng 51998 4a94600f
+rng 51993 04c2ec02
 step 32 "cast 'high explosive' septon"
-out god "Your high explosive ammo hits the septon.\n\rThe septon looks pretty hurt. \n\r\n\r<100hp 29828m 100mv> \xff\xf9"
-out dec "\n\rSmokegod utters the words, 'puop znshiguzz'.\n\rSmokegod's high explosive ammo hits the septon.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-rng 52002 bfac55ae
+out god "Your high explosive ammo grazes the septon.\n\rThe septon looks pretty hurt. \n\r\n\r<100hp 29828m 100mv> \xff\xf9"
+out dec "\n\rSmokegod utters the words, 'puop znshiguzz'.\n\rSmokegod's high explosive ammo grazes the septon.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+rng 51998 4a94600f
 step 33 "@pulse 24"
-rng 52002 bfac55ae
+rng 51998 4a94600f
 step 34 "peace"
 out god "Ok.\n\r\n\r<100hp 29828m 100mv> \xff\xf9"
-rng 52002 bfac55ae
+rng 51998 4a94600f
 step 35 "slay septon"
 out god "You slay it in cold blood!\n\rYou hear the septon's death cry.\n\r\n\r<100hp 29828m 100mv> \xff\xf9"
 out dec "\n\rSmokegod slays the septon in cold blood!\n\rYou hear the septon's death cry.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-rng 52004 7f0f430e
+rng 52000 aa7f8b05
 step 36 "cast 'heat metal' decimus"
-out god "Decimus stops using a sub issue shield.\n\rDecimus yelps and throws a sub issue shield to the ground!\n\rDecimus stops using a sub issue sword.\n\rDecimus is burned by a sub issue sword, and throws it to the ground.\n\rDecimus stops using a sub issue vest.\n\rDecimus yelps and throws a sub issue vest to the ground!\n\rYour spell scratches Decimus.\n\rDecimus has a few scratches. \n\r\n\r<100hp 29803m 100mv> \xff\xf9"
-out dec "\n\rSmokegod utters the words, 'pzah wzhar'.\n\rYou stop using a sub issue shield.\n\rYou remove and drop a sub issue shield before it burns you.\n\rYou stop using a sub issue sword.\n\rYou throw your red-hot weapon to the ground!\n\rYou stop using a sub issue vest.\n\rYou remove and drop a sub issue vest before it burns you.\n\rSmokegod's spell scratches you.\n\rSmokegod is in excellent condition. \n\r\n\r<28hp 102m 106mv> \xff\xf9"
-rng 52021 2717fc32
+out god "Decimus stops using a sub issue shield.\n\rDecimus yelps and throws a sub issue shield to the ground!\n\rDecimus stops using a sub issue sword.\n\rDecimus is burned by a sub issue sword, and throws it to the ground.\n\rYour spell grazes Decimus.\n\rDecimus has a few scratches. \n\r\n\r<100hp 29803m 100mv> \xff\xf9"
+out dec "\n\rSmokegod utters the words, 'pzah wzhar'.\n\rYou stop using a sub issue shield.\n\rYou remove and drop a sub issue shield before it burns you.\n\rYou stop using a sub issue sword.\n\rYou throw your red-hot weapon to the ground!\n\rYour skin is seared by a sub issue vest!\n\rSmokegod's spell grazes you.\n\rSmokegod is in excellent condition. \n\r\n\r<27hp 102m 106mv> \xff\xf9"
+rng 52019 7f97590f
 step 37 "@pulse 24"
-rng 52021 2717fc32
+rng 52019 7f97590f
 step 38 "cast 'heat metal' decimus"
-out god "Your spell had no effect.\n\rDecimus has a few scratches. \n\r\n\r<100hp 29778m 100mv> \xff\xf9"
-out dec "\n\rSmokegod utters the words, 'pzah wzhar'.\n\rYou feel momentarily warmer.\n\rSmokegod is in excellent condition. \n\r\n\r<28hp 102m 106mv> \xff\xf9"
-rng 52027 ca56f3de
+out god "Decimus stops using a sub issue vest.\n\rDecimus yelps and throws a sub issue vest to the ground!\n\rYour spell misses Decimus.\n\rDecimus has a few scratches. \n\r\n\r<100hp 29778m 100mv> \xff\xf9"
+out dec "\n\rSmokegod utters the words, 'pzah wzhar'.\n\rYou stop using a sub issue vest.\n\rYou remove and drop a sub issue vest before it burns you.\n\rSmokegod's spell misses you.\n\rSmokegod is in excellent condition. \n\r\n\r<27hp 102m 106mv> \xff\xf9"
+rng 52029 dca6abb4
 step 39 "@pulse 24"
-rng 52027 ca56f3de
+rng 52029 dca6abb4
 step 40 "peace"
 out god "Ok.\n\r\n\r<100hp 29778m 100mv> \xff\xf9"
-rng 52027 ca56f3de
+rng 52029 dca6abb4
 step 41 "@mob 3060 3700"
-rng 52046 791284d3
+rng 52048 fcc770ed
 step 42 "load obj 3021"
 out god "Ok.\n\r\n\r<100hp 29778m 100mv> \xff\xf9"
-out dec "\n\rSmokegod has created a small sword!\n\r\n\r<28hp 102m 106mv> \xff\xf9"
-rng 52046 791284d3
+out dec "\n\rSmokegod has created a small sword!\n\r\n\r<27hp 102m 106mv> \xff\xf9"
+rng 52048 fcc770ed
 step 43 "give sword cityguard"
 out god "You give a small sword to the cityguard.\n\r\n\r<100hp 29778m 100mv> \xff\xf9"
-out dec "\n\rSmokegod gives a small sword to the cityguard.\n\r\n\r<28hp 102m 106mv> \xff\xf9"
-rng 52046 791284d3
+out dec "\n\rSmokegod gives a small sword to the cityguard.\n\r\n\r<27hp 102m 106mv> \xff\xf9"
+rng 52048 fcc770ed
 step 44 "force cityguard wield sword"
 out god "The cityguard wields a small sword.\n\rOk.\n\r\n\r<100hp 29778m 100mv> \xff\xf9"
-out dec "\n\rThe cityguard wields a small sword.\n\r\n\r<28hp 102m 106mv> \xff\xf9"
-rng 52046 791284d3
+out dec "\n\rThe cityguard wields a small sword.\n\r\n\r<27hp 102m 106mv> \xff\xf9"
+rng 52048 fcc770ed
 step 45 "cast 'heat metal' cityguard"
 out god "The cityguard stops using a small sword.\n\rThe cityguard is burned by a small sword, and throws it to the ground.\n\rYour spell scratches the cityguard.\n\rThe cityguard has a few scratches. \n\r\n\r<100hp 29753m 100mv> \xff\xf9"
-out dec "\n\rSmokegod utters the words, 'pzah wzhar'.\n\rThe cityguard stops using a small sword.\n\rThe cityguard is burned by a small sword, and throws it to the ground.\n\rSmokegod's spell scratches the cityguard.\n\r\n\r<28hp 102m 106mv> \xff\xf9"
-rng 52052 abbb09af
+out dec "\n\rSmokegod utters the words, 'pzah wzhar'.\n\rThe cityguard stops using a small sword.\n\rThe cityguard is burned by a small sword, and throws it to the ground.\n\rSmokegod's spell scratches the cityguard.\n\r\n\r<27hp 102m 106mv> \xff\xf9"
+rng 52055 00d227b9
 step 46 "@pulse 24"
-rng 52052 abbb09af
+rng 52055 00d227b9
 step 47 "peace"
 out god "Ok.\n\r\n\r<100hp 29753m 100mv> \xff\xf9"
-rng 52052 abbb09af
+rng 52055 00d227b9
 step 48 "slay cityguard"
-out god "You slay her in cold blood!\n\rYou hear the cityguard's death cry.\n\r\n\r<100hp 29753m 100mv> \xff\xf9"
-out dec "\n\rSmokegod slays the cityguard in cold blood!\n\rYou hear the cityguard's death cry.\n\r\n\r<28hp 102m 106mv> \xff\xf9"
-rng 52054 f709d8fb
+out god "You slay him in cold blood!\n\rThe cityguard's arm is sliced from his dead body.\n\r\n\r<100hp 29753m 100mv> \xff\xf9"
+out dec "\n\rSmokegod slays the cityguard in cold blood!\n\rThe cityguard's arm is sliced from his dead body.\n\r\n\r<27hp 102m 106mv> \xff\xf9"
+rng 52058 7377f8fc
 step 49 "@mob 3062 3700"
-rng 52056 cf315453
-step 50 "@mob 3501 3700"
 rng 52061 2062ef34
+step 50 "@mob 3501 3700"
+rng 52066 7eb440d5
 step 51 "@mob 3064 3700"
-rng 52064 aa99882c
+rng 52070 634acb66
 step 52 "cast 'holy word'"
 out god "You utter a word of divine power.\n\rThe drunk looks very uncomfortable.\n\rYour divine wrath does UNSPEAKABLE things to the drunk!\n\rThe drunk is DEAD!!\n\rYou receive 0 experience points.\n\rYou hear the drunk's death cry.\n\rThe goblin looks very uncomfortable.\n\rYour divine wrath does UNSPEAKABLE things to the goblin!\n\rThe goblin is DEAD!!\n\rYou receive 0 experience points.\n\rYou hear the goblin's death cry.\n\rThe beastly fido gets a wild look in her eyes!\n\rYou grant the beastly fido the favor of your god.\n\rYou feel full more powerful.\n\rYou are filled with holy wrath!\n\rYou feel righteous.\n\rYou feel drained.\n\r\n\r<50hp 29553m 0mv> \xff\xf9"
-out dec "\n\rSmokegod utters the words, 'parl xafe'.\n\rSmokegod utters a word of divine power!\n\rSmokegod's divine wrath does UNSPEAKABLE things to the drunk!\n\rThe drunk is DEAD!!\n\rYou hear the drunk's death cry.\n\rSmokegod's divine wrath does UNSPEAKABLE things to the goblin!\n\rThe goblin is DEAD!!\n\rYou hear the goblin's death cry.\n\rThe beastly fido gets a wild look in her eyes!\n\rSmokegod gets a wild look in his eyes!\n\r\n\r<28hp 102m 106mv> \xff\xf9"
-rng 52191 7657d141
+out dec "\n\rSmokegod utters the words, 'parl xafe'.\n\rSmokegod utters a word of divine power!\n\rSmokegod's divine wrath does UNSPEAKABLE things to the drunk!\n\rThe drunk is DEAD!!\n\rYou hear the drunk's death cry.\n\rSmokegod's divine wrath does UNSPEAKABLE things to the goblin!\n\rThe goblin is DEAD!!\n\rYou hear the goblin's death cry.\n\rThe beastly fido gets a wild look in her eyes!\n\rSmokegod gets a wild look in his eyes!\n\r\n\r<27hp 102m 106mv> \xff\xf9"
+rng 52199 b6f436c7
 step 53 "@pulse 24"
-rng 52191 7657d141
+rng 52199 b6f436c7
 step 54 "@state"
 state room 3700 light 1 people mob player player
 state exit 0 to 3757 info 0 key 0
 state exit 2 to 3744 info 3 key -1
 state exit 5 to 3001 info 0 key 0
-state char mob 3062 pos 8 hit 10/10 mana 100/100 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 1048801 affected_by 0 train 0 on 0 stats 10 11 11 11 11
+state char mob 3062 pos 8 hit 8/8 mana 100/100 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 1048801 affected_by 0 train 0 on 0 stats 10 11 11 11 11
 state   affect 3 level 60 duration 66 location 24 modifier -7 bitvector 0
 state   affect 3 level 60 duration 66 location 18 modifier 7 bitvector 0
 state   affect 52 level 60 duration 20 location 17 modifier 50 bitvector 0
 state   affect 52 level 60 duration 20 location 19 modifier 10 bitvector 0
 state   affect 52 level 60 duration 20 location 18 modifier 10 bitvector 0
-state char Decimus 10 pos 8 hit 28/29 mana 102/102 move 106/106 wait 0 daze 0 exp 2088 gold 0 silver 0 act 65536 affected_by 0 train 1 on 0 stats 19 13 13 13 13
+state char Decimus 10 pos 8 hit 27/29 mana 102/102 move 106/106 wait 0 daze 0 exp 2088 gold 0 silver 0 act 65536 affected_by 0 train 1 on 0 stats 19 13 13 13 13
 state   obj carried 3162 wear -1 timer 0 cost 500 values 1 0 0 0 0
 state   obj carried 3716 wear 0 timer 0 cost 0 values 0 0 197 0 0
 state char Smokegod 60 pos 8 hit 50/100 mana 29553/30000 move 0/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 65536 affected_by 0 train 0 on 0 stats 13 13 13 13 13
@@ -178,55 +178,56 @@ state   affect 3 level 60 duration 66 location 18 modifier 7 bitvector 0
 state   affect 52 level 60 duration 20 location 17 modifier 50 bitvector 0
 state   affect 52 level 60 duration 20 location 19 modifier 10 bitvector 0
 state   affect 52 level 60 duration 20 location 18 modifier 10 bitvector 0
+state obj floor 10 wear -1 timer 3 cost 0 values 0 0 0 1 0
+state obj floor 10 wear -1 timer 4 cost 0 values 0 0 0 1 0
 state obj floor 10 wear -1 timer 5 cost 0 values 0 0 0 1 0
-state obj floor 10 wear -1 timer 5 cost 0 values 0 0 0 1 0
-state obj floor 10 wear -1 timer 5 cost 0 values 0 0 0 1 0
-state   obj in 5 wear -1 timer 0 cost 155 values 55 1 0 0 0
+state   obj in 5 wear -1 timer 0 cost 218 values 118 1 0 0 0
+state obj floor 14 wear -1 timer 4 cost 0 values 20 20 0 0 0
 state obj floor 3021 wear -1 timer 0 cost 250 values 1 1 5 1 0
 state obj floor 3703 wear -1 timer 0 cost 0 values 1 1 1 0 0
 state obj floor 3702 wear -1 timer 0 cost 360 values 1 1 6 3 0
 state obj floor 3704 wear -1 timer 0 cost 0 values 1 1 1 0 0
-state obj floor 10 wear -1 timer 6 cost 0 values 0 0 0 1 0
-rng 52191 7657d141
+state obj floor 10 wear -1 timer 5 cost 0 values 0 0 0 1 0
+rng 52199 b6f436c7
 step 55 "peace"
 out god "Ok.\n\r\n\r<50hp 29553m 0mv> \xff\xf9"
-rng 52191 7657d141
+rng 52199 b6f436c7
 step 56 "restore smokegod"
 out god "Ok.\n\r\n\r<100hp 30000m 100mv> \xff\xf9"
-rng 52191 7657d141
+rng 52199 b6f436c7
 step 57 "@mob 3501 3700"
-rng 52196 d7f7177d
+rng 52204 f1f47d0d
 step 58 "@mob 3064 3700"
-rng 52203 08b4b01b
+rng 52210 5097f216
 step 59 "cast 'ray of truth' goblin"
-out god "You raise your hand and a blinding ray of light shoots forth!\n\rYour ray of truth does UNSPEAKABLE things to the goblin!\n\rThe goblin is DEAD!!\n\rYou receive 0 experience points.\n\rYou hear the goblin's death cry.\n\r\n\r<100hp 29980m 100mv> \xff\xf9"
-out dec "\n\rSmokegod utters the words, 'grul ay hfjhp'.\n\rSmokegod raises his hand, and a blinding ray of light shoots forth!\n\rSmokegod's ray of truth does UNSPEAKABLE things to the goblin!\n\rThe goblin is DEAD!!\n\rYou hear the goblin's death cry.\n\r\n\r<28hp 102m 106mv> \xff\xf9"
-rng 52303 1ce6270a
+out god "You raise your hand and a blinding ray of light shoots forth!\n\rYour ray of truth does UNSPEAKABLE things to the goblin!\n\rThe goblin is DEAD!!\n\rYou receive 0 experience points.\n\rThe goblin's head is shattered, and his brains splash all over you.\n\r\n\r<100hp 29980m 100mv> \xff\xf9"
+out dec "\n\rSmokegod utters the words, 'grul ay hfjhp'.\n\rSmokegod raises his hand, and a blinding ray of light shoots forth!\n\rSmokegod's ray of truth does UNSPEAKABLE things to the goblin!\n\rThe goblin is DEAD!!\n\rThe goblin's head is shattered, and his brains splash all over you.\n\r\n\r<27hp 102m 106mv> \xff\xf9"
+rng 52307 929f34eb
 step 60 "@pulse 24"
-rng 52303 1ce6270a
+rng 52307 929f34eb
 step 61 "cast 'ray of truth' drunk"
 out god "You raise your hand and a blinding ray of light shoots forth!\n\rThe drunk seems unharmed by the light.\n\rYou dodge the drunk's attack.\n\rThe drunk is in excellent condition. \n\r\n\r<100hp 29960m 100mv> \xff\xf9"
-out dec "\n\rSmokegod utters the words, 'grul ay hfjhp'.\n\rSmokegod raises his hand, and a blinding ray of light shoots forth!\n\rThe drunk seems unharmed by the light.\n\r\n\r<28hp 102m 106mv> \xff\xf9"
-rng 52315 b7cd70ce
+out dec "\n\rSmokegod utters the words, 'grul ay hfjhp'.\n\rSmokegod raises his hand, and a blinding ray of light shoots forth!\n\rThe drunk seems unharmed by the light.\n\r\n\r<27hp 102m 106mv> \xff\xf9"
+rng 52321 d406121a
 step 62 "@pulse 24"
-rng 52315 b7cd70ce
+rng 52321 d406121a
 step 63 "peace"
 out god "Ok.\n\r\n\r<100hp 29960m 100mv> \xff\xf9"
-rng 52315 b7cd70ce
+rng 52321 d406121a
 step 64 "set char smokegod align -1000"
 out god "\n\r<100hp 29960m 100mv> \xff\xf9"
-rng 52315 b7cd70ce
+rng 52321 d406121a
 step 65 "cast 'ray of truth' drunk"
-out god "The energy explodes inside you!\n\rYour ray of truth <<< ERADICATES >>> you!\n\rThat really did HURT!\n\rYou sure are BLEEDING!\n\rYou dodge the drunk's attack.\n\rThe drunk is in excellent condition. \n\r\n\r<5hp 29940m 100mv> \xff\xf9"
-out dec "\n\rSmokegod utters the words, 'grul ay hfjhp'.\n\rSmokegod's ray of truth <<< ERADICATES >>> him!\n\r\n\r<28hp 102m 106mv> \xff\xf9"
+out god "The energy explodes inside you!\n\rYour ray of truth <<< ERADICATES >>> you!\n\rThat really did HURT!\n\rYou sure are BLEEDING!\n\rYou dodge the drunk's attack.\n\rThe drunk is in excellent condition. \n\r\n\r<6hp 29940m 100mv> \xff\xf9"
+out dec "\n\rSmokegod utters the words, 'grul ay hfjhp'.\n\rSmokegod's ray of truth <<< ERADICATES >>> him!\n\r\n\r<27hp 102m 106mv> \xff\xf9"
 rng 52428 afc22946
 step 66 "@pulse 24"
 rng 52428 afc22946
 step 67 "peace"
-out god "Ok.\n\r\n\r<5hp 29940m 100mv> \xff\xf9"
+out god "Ok.\n\r\n\r<6hp 29940m 100mv> \xff\xf9"
 rng 52428 afc22946
 step 68 "set char smokegod align 0"
-out god "\n\r<5hp 29940m 100mv> \xff\xf9"
+out god "\n\r<6hp 29940m 100mv> \xff\xf9"
 rng 52428 afc22946
 step 69 "restore smokegod"
 out god "Ok.\n\r\n\r<100hp 30000m 100mv> \xff\xf9"
@@ -240,8 +241,8 @@ rng 52428 afc22946
 step 73 "@mob 3064 3700"
 rng 52432 cf7f8531
 step 74 "force drunk get all"
-out god "The drunk gets a bottle of milk.\n\rThe drunk gets an old scroll.\n\rThe drunk gets a pink potion.\n\rThe drunk gets the corpse of the goblin.\n\rThe drunk gets a small sword.\n\rThe drunk gets a sub issue vest.\n\rOk.\n\r\n\r<100hp 30000m 100mv> \xff\xf9"
-out dec "\n\rThe drunk gets a bottle of milk.\n\rThe drunk gets an old scroll.\n\rThe drunk gets a pink potion.\n\rThe drunk gets the corpse of the goblin.\n\rThe drunk gets a small sword.\n\rThe drunk gets a sub issue vest.\n\r\n\r<28hp 102m 106mv> \xff\xf9"
+out god "The drunk gets a bottle of milk.\n\rThe drunk gets an old scroll.\n\rThe drunk gets a pink potion.\n\rThe drunk gets the corpse of the goblin.\n\rThe drunk gets the brains of the goblin.\n\rThe drunk gets the arm of the cityguard.\n\rThe drunk gets a small sword.\n\rOk.\n\r\n\r<100hp 30000m 100mv> \xff\xf9"
+out dec "\n\rThe drunk gets a bottle of milk.\n\rThe drunk gets an old scroll.\n\rThe drunk gets a pink potion.\n\rThe drunk gets the corpse of the goblin.\n\rThe drunk gets the brains of the goblin.\n\rThe drunk gets the arm of the cityguard.\n\rThe drunk gets a small sword.\n\r\n\r<27hp 102m 106mv> \xff\xf9"
 rng 52432 cf7f8531
 step 75 "@obj 105 3700"
 rng 52432 cf7f8531
@@ -249,7 +250,7 @@ step 76 "@obj 1362 3700"
 rng 52432 cf7f8531
 step 77 "cast 'acid breath' drunk"
 out god "You spit acid at the drunk.\n\rAn old scroll is burned into waste.\n\rYour blast of acid does UNSPEAKABLE things to the drunk!\n\rThe drunk is DEAD!!\n\rYou receive 0 experience points.\n\rYou hear the drunk's death cry.\n\r\n\r<100hp 29900m 100mv> \xff\xf9"
-out dec "\n\rSmokegod utters the words, 'aque bcandusahp'.\n\rSmokegod spits acid at the drunk.\n\rAn old scroll is burned into waste.\n\rSmokegod's blast of acid does UNSPEAKABLE things to the drunk!\n\rThe drunk is DEAD!!\n\rYou hear the drunk's death cry.\n\r\n\r<28hp 102m 106mv> \xff\xf9"
+out dec "\n\rSmokegod utters the words, 'aque bcandusahp'.\n\rSmokegod spits acid at the drunk.\n\rAn old scroll is burned into waste.\n\rSmokegod's blast of acid does UNSPEAKABLE things to the drunk!\n\rThe drunk is DEAD!!\n\rYou hear the drunk's death cry.\n\r\n\r<27hp 102m 106mv> \xff\xf9"
 rng 52517 8d426c3c
 step 78 "@pulse 24"
 rng 52517 8d426c3c
@@ -259,8 +260,8 @@ rng 52517 8d426c3c
 step 80 "@mob 3064 3700"
 rng 52520 191da4ef
 step 81 "cast 'fire breath' drunk"
-out god "You breath forth a cone of fire.\n\rA pink potion bubbles and boils!\n\rThe drunk is blinded by smoke!\n\rYour blast of flame does UNSPEAKABLE things to the drunk!\n\rThe drunk is DEAD!!\n\rYou receive 0 experience points.\n\rThe drunk's severed head plops on the ground.\n\rThe drunk is blinded by smoke!\n\rYour blast of flame does UNSPEAKABLE things to the drunk!\n\rThe drunk is DEAD!!\n\rYou receive 0 experience points.\n\rYou hear the drunk's death cry.\n\rThe beastly fido is blinded by smoke!\n\rYour blast of flame does UNSPEAKABLE things to the beastly fido!\n\rThe beastly fido is DEAD!!\n\rYou receive 0 experience points.\n\rYou hear the beastly fido's death cry.\n\r\n\r<100hp 29700m 100mv> \xff\xf9"
-out dec "\n\rSmokegod utters the words, 'yucandus bcandusahp'.\n\rSmokegod breathes forth a cone of fire.\n\rA pink potion bubbles and boils!\n\rThe drunk is blinded by smoke!\n\rSmokegod's blast of flame does UNSPEAKABLE things to the drunk!\n\rThe drunk is DEAD!!\n\rThe drunk's severed head plops on the ground.\n\rThe drunk is blinded by smoke!\n\rSmokegod's blast of flame does UNSPEAKABLE things to the drunk!\n\rThe drunk is DEAD!!\n\rYou hear the drunk's death cry.\n\rThe beastly fido is blinded by smoke!\n\rSmokegod's blast of flame does UNSPEAKABLE things to the beastly fido!\n\rThe beastly fido is DEAD!!\n\rYou hear the beastly fido's death cry.\n\r\n\r<28hp 102m 106mv> \xff\xf9"
+out god "You breath forth a cone of fire.\n\rA pink potion bubbles and boils!\n\rThe drunk is blinded by smoke!\n\rYour blast of flame does UNSPEAKABLE things to the drunk!\n\rThe drunk is DEAD!!\n\rYou receive 0 experience points.\n\rYou hear the drunk's death cry.\n\rThe drunk is blinded by smoke!\n\rYour blast of flame does UNSPEAKABLE things to the drunk!\n\rThe drunk is DEAD!!\n\rYou receive 0 experience points.\n\rYou hear the drunk's death cry.\n\rThe beastly fido is blinded by smoke!\n\rYour blast of flame does UNSPEAKABLE things to the beastly fido!\n\rThe beastly fido is DEAD!!\n\rYou receive 0 experience points.\n\rYou hear the beastly fido's death cry.\n\r\n\r<100hp 29700m 100mv> \xff\xf9"
+out dec "\n\rSmokegod utters the words, 'yucandus bcandusahp'.\n\rSmokegod breathes forth a cone of fire.\n\rA pink potion bubbles and boils!\n\rThe drunk is blinded by smoke!\n\rSmokegod's blast of flame does UNSPEAKABLE things to the drunk!\n\rThe drunk is DEAD!!\n\rYou hear the drunk's death cry.\n\rThe drunk is blinded by smoke!\n\rSmokegod's blast of flame does UNSPEAKABLE things to the drunk!\n\rThe drunk is DEAD!!\n\rYou hear the drunk's death cry.\n\rThe beastly fido is blinded by smoke!\n\rSmokegod's blast of flame does UNSPEAKABLE things to the beastly fido!\n\rThe beastly fido is DEAD!!\n\rYou hear the beastly fido's death cry.\n\r\n\r<27hp 102m 106mv> \xff\xf9"
 rng 52653 854802e9
 step 82 "@pulse 24"
 rng 52653 854802e9
@@ -275,7 +276,7 @@ step 86 "@obj 611 3700 20 10 0 0 0"
 rng 52659 58e09e2b
 step 87 "cast 'frost breath' drunk"
 out god "You breath out a cone of frost.\n\rA pink potion freezes and shatters!\n\rThe drunk turns blue and shivers.\n\rYour blast of frost does UNSPEAKABLE things to the drunk!\n\rThe drunk is DEAD!!\n\rYou receive 0 experience points.\n\rThe drunk's head is shattered, and his brains splash all over you.\n\r\n\r<100hp 29575m 100mv> \xff\xf9"
-out dec "\n\rSmokegod utters the words, 'yfagh bcandusahp'.\n\rSmokegod breathes out a freezing cone of frost!\n\rA pink potion freezes and shatters!\n\rThe drunk turns blue and shivers.\n\rSmokegod's blast of frost does UNSPEAKABLE things to the drunk!\n\rThe drunk is DEAD!!\n\rThe drunk's head is shattered, and his brains splash all over you.\n\r\n\r<28hp 102m 106mv> \xff\xf9"
+out dec "\n\rSmokegod utters the words, 'yfagh bcandusahp'.\n\rSmokegod breathes out a freezing cone of frost!\n\rA pink potion freezes and shatters!\n\rThe drunk turns blue and shivers.\n\rSmokegod's blast of frost does UNSPEAKABLE things to the drunk!\n\rThe drunk is DEAD!!\n\rThe drunk's head is shattered, and his brains splash all over you.\n\r\n\r<27hp 102m 106mv> \xff\xf9"
 rng 52754 15e2a5be
 step 88 "@pulse 24"
 rng 52754 15e2a5be
@@ -286,7 +287,7 @@ step 90 "@mob 3064 3700"
 rng 52757 ac19e556
 step 91 "cast 'lightning breath' drunk"
 out god "You breathe a bolt of lightning at the drunk.\n\rYour blast of lightning does UNSPEAKABLE things to the drunk!\n\rThe drunk is DEAD!!\n\rYou receive 0 experience points.\n\rYou hear the drunk's death cry.\n\r\n\r<100hp 29425m 100mv> \xff\xf9"
-out dec "\n\rSmokegod utters the words, 'diesilla bcandusahp'.\n\rSmokegod breathes a bolt of lightning at the drunk.\n\rSmokegod's blast of lightning does UNSPEAKABLE things to the drunk!\n\rThe drunk is DEAD!!\n\rYou hear the drunk's death cry.\n\r\n\r<28hp 102m 106mv> \xff\xf9"
+out dec "\n\rSmokegod utters the words, 'diesilla bcandusahp'.\n\rSmokegod breathes a bolt of lightning at the drunk.\n\rSmokegod's blast of lightning does UNSPEAKABLE things to the drunk!\n\rThe drunk is DEAD!!\n\rYou hear the drunk's death cry.\n\r\n\r<27hp 102m 106mv> \xff\xf9"
 rng 52868 29a181fc
 step 92 "@pulse 24"
 rng 52868 29a181fc
@@ -299,7 +300,7 @@ step 95 "@obj 20 3700"
 rng 52874 2489690c
 step 96 "cast 'gas breath'"
 out god "You breath out a cloud of poisonous gas.\n\rThe drunk looks very ill.\n\rYour blast of gas does UNSPEAKABLE things to the drunk!\n\rThe drunk is DEAD!!\n\rYou receive 0 experience points.\n\rYou hear the drunk's death cry.\n\r\n\r<100hp 29250m 100mv> \xff\xf9"
-out dec "\n\rSmokegod utters the words, 'oag bcandusahp'.\n\rSmokegod breathes out a cloud of poisonous gas!\n\rThe drunk looks very ill.\n\rSmokegod's blast of gas does UNSPEAKABLE things to the drunk!\n\rThe drunk is DEAD!!\n\rYou hear the drunk's death cry.\n\r\n\r<28hp 102m 106mv> \xff\xf9"
+out dec "\n\rSmokegod utters the words, 'oag bcandusahp'.\n\rSmokegod breathes out a cloud of poisonous gas!\n\rThe drunk looks very ill.\n\rSmokegod's blast of gas does UNSPEAKABLE things to the drunk!\n\rThe drunk is DEAD!!\n\rYou hear the drunk's death cry.\n\r\n\r<27hp 102m 106mv> \xff\xf9"
 rng 52994 7328befa
 step 97 "@pulse 24"
 rng 52994 7328befa
@@ -311,7 +312,7 @@ state room 3700 light 1 people player player
 state exit 0 to 3757 info 0 key 0
 state exit 2 to 3744 info 3 key -1
 state exit 5 to 3001 info 0 key 0
-state char Decimus 10 pos 8 hit 28/29 mana 102/102 move 106/106 wait 0 daze 0 exp 2088 gold 0 silver 0 act 65536 affected_by 0 train 1 on 0 stats 19 13 13 13 13
+state char Decimus 10 pos 8 hit 27/29 mana 102/102 move 106/106 wait 0 daze 0 exp 2088 gold 0 silver 0 act 65536 affected_by 0 train 1 on 0 stats 19 13 13 13 13
 state   obj carried 3162 wear -1 timer 0 cost 500 values 1 0 0 0 0
 state   obj carried 3716 wear 0 timer 0 cost 0 values 0 0 197 0 0
 state char Smokegod 60 pos 8 hit 100/100 mana 29250/30000 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 65536 affected_by 0 train 0 on 0 stats 13 13 13 13 13
@@ -329,19 +330,20 @@ state obj floor 611 wear -1 timer 0 cost 3 values 20 10 0 0 0
 state obj floor 10 wear -1 timer 6 cost 0 values 0 0 0 1 0
 state obj floor 10 wear -1 timer 5 cost 0 values 0 0 0 1 0
 state obj floor 10 wear -1 timer 5 cost 0 values 0 0 0 1 0
-state obj floor 12 wear -1 timer 4 cost 0 values 0 0 0 0 0
 state obj floor 10 wear -1 timer 4 cost 0 values 0 0 0 1 0
 state   obj in 611 wear -1 timer 0 cost 3 values 20 10 0 0 0
 state   obj in 105 wear -1 timer 753 cost 160 values 6 2 23 -1 -1
-state   obj in 10 wear -1 timer 4 cost 0 values 0 0 0 1 0
+state   obj in 10 wear -1 timer 3 cost 0 values 0 0 0 1 0
+state   obj in 17 wear -1 timer 6 cost 0 values 10 10 0 0 0
+state   obj in 14 wear -1 timer 4 cost 0 values 20 20 0 0 0
 state   obj in 3021 wear -1 timer 0 cost 250 values 1 1 5 1 0
-state   obj in 3703 wear -1 timer 0 cost 0 values 1 1 1 0 0
 state obj floor 1362 wear -1 timer 0 cost 400 values 10 19 -1 -1 -1
+state obj floor 10 wear -1 timer 3 cost 0 values 0 0 0 1 0
+state obj floor 10 wear -1 timer 4 cost 0 values 0 0 0 1 0
 state obj floor 10 wear -1 timer 5 cost 0 values 0 0 0 1 0
-state obj floor 10 wear -1 timer 5 cost 0 values 0 0 0 1 0
-state obj floor 10 wear -1 timer 5 cost 0 values 0 0 0 1 0
-state   obj in 5 wear -1 timer 0 cost 155 values 55 1 0 0 0
+state   obj in 5 wear -1 timer 0 cost 218 values 118 1 0 0 0
+state obj floor 3703 wear -1 timer 0 cost 0 values 1 1 1 0 0
 state obj floor 3702 wear -1 timer 0 cost 360 values 1 1 6 3 0
 state obj floor 3704 wear -1 timer 0 cost 0 values 1 1 1 0 0
-state obj floor 10 wear -1 timer 6 cost 0 values 0 0 0 1 0
+state obj floor 10 wear -1 timer 5 cost 0 values 0 0 0 1 0
 rng 52994 7328befa

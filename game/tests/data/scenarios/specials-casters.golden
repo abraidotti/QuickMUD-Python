@@ -169,80 +169,80 @@ out god "The spectre fades into existence.\n\rThe spectre's trip misses Heroic.\
 out hero "\n\rThe spectre fades into existence.\n\rYou parry the spectre's attack.\n\rThe spectre's trip misses you.\n\rThe spectre is in excellent condition. \n\r\n\r<30000hp 102m 106mv> \xff\xf9"
 rng 52424 3036a892
 step 53 "@spec 10"
-spec 1 0 1 0 1 0 0 0 0 0
-rng 52445 99568f04
+spec 1 0 1 0 1 1 1 0 1 0
+rng 52454 554d735d
 step 54 "peace"
-out god "The spectre's harm spell scratches Heroic.\n\rThe spectre's harm spell scratches Heroic.\n\rOk.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
-out hero "\n\rThe spectre's harm spell scratches you.\n\rYou feel a momentary chill.\n\rThe spectre's harm spell scratches you.\n\r\n\r<29916hp 102m 106mv> \xff\xf9"
-rng 52445 99568f04
+out god "The spectre's harm spell scratches Heroic.\n\rThe spectre's harm spell scratches Heroic.\n\rThe spectre's chilling touch scratches Heroic.\n\rThe spectre's harm spell scratches Heroic.\n\rOk.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out hero "\n\rThe spectre's harm spell scratches you.\n\rYou feel a momentary chill.\n\rThe spectre's harm spell scratches you.\n\rThe spectre's chilling touch scratches you.\n\rThe spectre's harm spell scratches you.\n\r\n\r<29862hp 102m 106mv> \xff\xf9"
+rng 52454 554d735d
 step 55 "transfer heroic 3700"
 out god "Heroic disappears in a mushroom cloud.\n\rHeroic arrives from a puff of smoke.\n\rOk.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
-out hero "\n\rSmokegod has transferred you.\n\rEntrance to Mud School\n\r  This is the entrance to the Merc Mud School.  Go north to go through mud\n\rschool.  If you have been here before and want to go directly to the arena,\n\rgo south.\n\r\n\rA sign warns 'You may not pass these doors once you have passed level 5.'\n\r(White Aura) A spectre has begun to materialize in front of you!\n\rSmokegod the Smoke Test is here.\n\r\n\r<29916hp 102m 106mv> \xff\xf9"
-rng 52445 99568f04
+out hero "\n\rSmokegod has transferred you.\n\rEntrance to Mud School\n\r  This is the entrance to the Merc Mud School.  Go north to go through mud\n\rschool.  If you have been here before and want to go directly to the arena,\n\rgo south.\n\r\n\rA sign warns 'You may not pass these doors once you have passed level 5.'\n\r(White Aura) A spectre has begun to materialize in front of you!\n\rSmokegod the Smoke Test is here.\n\r\n\r<29862hp 102m 106mv> \xff\xf9"
+rng 52454 554d735d
 step 56 "restore heroic"
 out god "Ok.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 out hero "\n\rSmokegod has restored you.\n\r\n\r<30000hp 102m 106mv> \xff\xf9"
-rng 52445 99568f04
+rng 52454 554d735d
 step 57 "purge"
 out god "Ok.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 out hero "\n\rSmokegod purges the room!\n\r\n\r<30000hp 102m 106mv> \xff\xf9"
-rng 52445 99568f04
+rng 52454 554d735d
 step 58 "@pulse 12"
-rng 52445 99568f04
+rng 52454 554d735d
 step 59 "@mob 8006 3700"
-rng 52469 16a9b8b2
+rng 52478 1bd472ec
 step 60 "@spec"
 spec 0
-rng 52469 16a9b8b2
+rng 52478 1bd472ec
 step 61 "force judge kill heroic"
-out god "A rookie judge's trip misses Heroic.\n\rOk.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
-out hero "\n\rYou dodge a rookie judge's attack.\n\rA rookie judge's trip misses you.\n\rA rookie judge is in excellent condition. \n\r\n\r<30000hp 102m 106mv> \xff\xf9"
-rng 52480 0a22c2c8
+out god "Ok.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out hero "\n\rYou parry a rookie judge's attack.\n\rA rookie judge is in excellent condition. \n\r\n\r<30000hp 102m 106mv> \xff\xf9"
+rng 52487 344de744
 step 62 "@spec 20"
-spec 0 0 0 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 1 1
-rng 52512 3f0722db
+spec 1 0 0 0 0 1 0 0 0 0 0 1 1 1 0 0 0 1 1 1
+rng 52528 3d2925c5
 step 63 "peace"
-out god "A rookie judge's high explosive ammo scratches Heroic.\n\rA rookie judge's high explosive ammo scratches Heroic.\n\rA rookie judge's high explosive ammo scratches Heroic.\n\rA rookie judge's high explosive ammo scratches Heroic.\n\rOk.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
-out hero "\n\rA rookie judge's high explosive ammo scratches you.\n\rA rookie judge's high explosive ammo scratches you.\n\rA rookie judge's high explosive ammo scratches you.\n\rA rookie judge's high explosive ammo scratches you.\n\r\n\r<29881hp 102m 106mv> \xff\xf9"
-rng 52512 3f0722db
+out god "A rookie judge's high explosive ammo scratches Heroic.\n\rA rookie judge's high explosive ammo scratches Heroic.\n\rA rookie judge's high explosive ammo scratches Heroic.\n\rA rookie judge's high explosive ammo scratches Heroic.\n\rA rookie judge's high explosive ammo scratches Heroic.\n\rA rookie judge's high explosive ammo scratches Heroic.\n\rA rookie judge's high explosive ammo scratches Heroic.\n\rA rookie judge's high explosive ammo scratches Heroic.\n\rOk.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out hero "\n\rA rookie judge's high explosive ammo scratches you.\n\rA rookie judge's high explosive ammo scratches you.\n\rA rookie judge's high explosive ammo scratches you.\n\rA rookie judge's high explosive ammo scratches you.\n\rA rookie judge's high explosive ammo scratches you.\n\rA rookie judge's high explosive ammo scratches you.\n\rA rookie judge's high explosive ammo scratches you.\n\rA rookie judge's high explosive ammo scratches you.\n\r\n\r<29728hp 102m 106mv> \xff\xf9"
+rng 52528 3d2925c5
 step 64 "transfer heroic 3700"
 out god "Heroic disappears in a mushroom cloud.\n\rHeroic arrives from a puff of smoke.\n\rOk.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
-out hero "\n\rSmokegod has transferred you.\n\rEntrance to Mud School\n\r  This is the entrance to the Merc Mud School.  Go north to go through mud\n\rschool.  If you have been here before and want to go directly to the arena,\n\rgo south.\n\r\n\rA sign warns 'You may not pass these doors once you have passed level 5.'\n\rA Rookie judge is on his first beat here.\n\rSmokegod the Smoke Test is here.\n\r\n\r<29881hp 102m 106mv> \xff\xf9"
-rng 52512 3f0722db
+out hero "\n\rSmokegod has transferred you.\n\rEntrance to Mud School\n\r  This is the entrance to the Merc Mud School.  Go north to go through mud\n\rschool.  If you have been here before and want to go directly to the arena,\n\rgo south.\n\r\n\rA sign warns 'You may not pass these doors once you have passed level 5.'\n\rA Rookie judge is on his first beat here.\n\rSmokegod the Smoke Test is here.\n\r\n\r<29728hp 102m 106mv> \xff\xf9"
+rng 52528 3d2925c5
 step 65 "restore heroic"
 out god "Ok.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 out hero "\n\rSmokegod has restored you.\n\r\n\r<30000hp 102m 106mv> \xff\xf9"
-rng 52512 3f0722db
+rng 52528 3d2925c5
 step 66 "purge"
 out god "Ok.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 out hero "\n\rSmokegod purges the room!\n\r\n\r<30000hp 102m 106mv> \xff\xf9"
-rng 52512 3f0722db
+rng 52528 3d2925c5
 step 67 "@pulse 12"
-rng 52512 3f0722db
+rng 52528 3d2925c5
 step 68 "@mob 2017 3700"
-rng 52551 288ecbe5
+rng 52575 55525525
 step 69 "@spec"
 spec 0
-rng 52551 288ecbe5
+rng 52575 55525525
 step 70 "force darkenbeast kill heroic"
 out god "Ok.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
-out hero "\n\rYou parry The DarkenBeast's attack.\n\rThe DarkenBeast is in excellent condition. \n\r\n\r<30000hp 102m 106mv> \xff\xf9"
-rng 52566 ecfc4b2b
+out hero "\n\rYou dodge The DarkenBeast's attack.\n\rThe DarkenBeast is in excellent condition. \n\r\n\r<30000hp 102m 106mv> \xff\xf9"
+rng 52586 06604e94
 step 71 "@spec 6"
-spec 0 1 1 0 0 0
-rng 52575 55525525
+spec 1 1 1 1 0 1
+rng 52600 c9b6531b
 step 72 "peace"
-out god "The DarkenBeast bites Heroic!\n\rHeroic turns slightly green, but it passes.\n\rThe DarkenBeast bites Heroic!\n\rHeroic turns slightly green, but it passes.\n\rOk.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
-out hero "\n\rThe DarkenBeast bites you!\n\rYou feel momentarily ill, but it passes.\n\rThe DarkenBeast bites you!\n\rYou feel momentarily ill, but it passes.\n\r\n\r<30000hp 102m 106mv> \xff\xf9"
-rng 52575 55525525
+out god "The DarkenBeast bites Heroic!\n\rHeroic turns slightly green, but it passes.\n\rThe DarkenBeast bites Heroic!\n\rHeroic turns slightly green, but it passes.\n\rThe DarkenBeast bites Heroic!\n\rHeroic turns slightly green, but it passes.\n\rThe DarkenBeast bites Heroic!\n\rHeroic turns slightly green, but it passes.\n\rThe DarkenBeast bites Heroic!\n\rHeroic turns slightly green, but it passes.\n\rOk.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out hero "\n\rThe DarkenBeast bites you!\n\rYou feel momentarily ill, but it passes.\n\rThe DarkenBeast bites you!\n\rYou feel momentarily ill, but it passes.\n\rThe DarkenBeast bites you!\n\rYou feel momentarily ill, but it passes.\n\rThe DarkenBeast bites you!\n\rYou feel momentarily ill, but it passes.\n\rThe DarkenBeast bites you!\n\rYou feel momentarily ill, but it passes.\n\r\n\r<30000hp 102m 106mv> \xff\xf9"
+rng 52600 c9b6531b
 step 73 "restore heroic"
 out god "Ok.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 out hero "\n\rSmokegod has restored you.\n\r\n\r<30000hp 102m 106mv> \xff\xf9"
-rng 52575 55525525
+rng 52600 c9b6531b
 step 74 "purge"
 out god "Ok.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 out hero "\n\rSmokegod purges the room!\n\r\n\r<30000hp 102m 106mv> \xff\xf9"
-rng 52575 55525525
+rng 52600 c9b6531b
 step 75 "@state"
 state room 3700 light 1 people player player
 state exit 0 to 3757 info 0 key 0
@@ -255,4 +255,4 @@ state   obj carried 3702 wear 16 timer 0 cost 360 values 1 1 6 3 0
 state   obj carried 3703 wear 5 timer 0 cost 0 values 1 1 1 0 0
 state   obj carried 3716 wear 0 timer 0 cost 0 values 0 0 197 0 0
 state char Smokegod 60 pos 8 hit 100/100 mana 100/100 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 73728 affected_by 0 train 0 on 0 stats 13 13 13 13 13
-rng 52575 55525525
+rng 52600 c9b6531b

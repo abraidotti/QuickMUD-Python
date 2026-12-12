@@ -463,6 +463,9 @@ def play(text: str, area: Path) -> list[str]:
                             raise SystemExit(f"scenario: @place {m.group(1)} {m.group(2)}: can't copy it")
                         dest.write_bytes(src.read_bytes())
                         continue
+                    if m := re.fullmatch(r"@remove (\S+)", line):  # a file boot would read, taken away (2.4b6-fixed's)
+                        (area / m.group(1)[:127]).unlink(missing_ok=True)
+                        continue
                     p.boot(seed, clock, updates)
                 n += 1
                 p.step(n, line)
