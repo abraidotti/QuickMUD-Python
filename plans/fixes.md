@@ -22,8 +22,8 @@ Each PR saves again the goldens it changes (`port scenarios --save --only NAME`)
 - [x] **4. Stock: combat, spells and specials**
 - [x] **5. Add-ons, small** (about 25 items)
 - [x] **6. Mob programs**
-- [ ] **7. OLC** (about 50 items): an issue with options comes first, because it has design decisions, such as
-  builder security 0 and #102's two items that are in stock ROM but can't happen there the same way.
+- [x] **7a. OLC: saving, the area and help editors**, and #133 (decisions in #134)
+- [ ] **7b. OLC: the room, string, object and mob editors** (decisions in #134)
 
 ### 1. Stock: player commands and messages
 
@@ -87,8 +87,11 @@ areas), and the add-on items of #65, #71, #75 and #85.
 
 ### 7. OLC
 
-#92 (`asave`), #94 (area editor), #96 (room and string editors), #98 (object editor), #100 (mob editor) and #102
-(help editor).
+About 55 items, split in two PRs (#134, decision 12):
+
+- **7a:** #92 (`asave`), #94 (area editor) and #102 (help editor), with #133 (`dam_message` divides by a 0
+  `max_hit`), which isn't OLC but was the last open bug.
+- **7b:** #96 (room and string editors), #98 (object editor) and #100 (mob editor).
 
 ## Xania
 

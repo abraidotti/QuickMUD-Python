@@ -1,0 +1,13 @@
+# A victim whose max_hit is 0 (#133): fight.c dam_message divided the damage by it before anything else, on a miss
+# too, and crashed the game. Now it divides by at least 1.
+# - Smokegod, in the temple (3001), sets Hassan's hp to 0 (set char takes -10 to 30,000), makes him sleep (a
+#   sleeper can't dodge or parry, so every attack gets a damage message), and attacks him: the hit gets the
+#   heaviest wording, "does UNSPEAKABLE things to"
+@connect god
+Smokegod
+smoke123
+@return
+@return
+set char hassan hp 0
+force hassan sleep
+kill hassan

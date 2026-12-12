@@ -126,8 +126,9 @@ def edit_done(ch) -> bool:
 
 # C: olc.c aedit
 def aedit(ch, argument: str) -> None:
-    """A line typed in the area editor. A word that's a prefix of an area flag's name toggles it before any
-    command is looked at, so "c" toggles changed, "a" added and "n" none (bit 0: no change, "Flag toggled.")."""
+    """A line typed in the area editor. Its commands are looked up first; a word that's none of them and the full
+    name of a settable area flag (changed, added) toggles it. The C looked up flags first, by prefix and settable
+    or not, so "c" toggled changed, "a" added, "n" none and "l" loading (#94)."""
     from quickmud.entities.handler import is_builder
 
     area = ch.desc.pEdit
@@ -144,16 +145,16 @@ def aedit(ch, argument: str) -> None:
     if command == "":
         act.aedit_show(ch, argument)
         return
-    value = flag_value(F.AREA_FLAGS, command)
-    if value != C.NO_FLAG:
-        area.area_flags ^= value
-        send_to_char("Flag toggled.\n\r", ch)
-        return
     for name, fun in _aedit_table():  # "Search Table and Dispatch Command."
         if str_prefix(command, name):
             if fun(ch, argument):
                 area.area_flags |= C.AREA_CHANGED
             return
+    flag = next((f for f in F.AREA_FLAGS if f.settable and str_cmp(command, f.name)), None)
+    if flag is not None:
+        area.area_flags ^= flag.bit
+        send_to_char("Flag toggled.\n\r", ch)
+        return
     interpret(ch, arg)  # "Default to Standard Interpreter."
 
 
@@ -168,7 +169,7 @@ def do_olc(ch, argument: str) -> None:
         do_help(ch, "olc")
         return
     for name, fun in (("area", "do_aedit"), ("room", "do_redit"), ("object", "do_oedit"), ("mobile", "do_medit"),
-                      ("mpcode", "do_mpedit"), ("hedit", "do_hedit")):  # editor_table
+                      ("mpcode", "do_mpedit"), ("help", "do_hedit")):  # editor_table; the C's "hedit" (#102)
         if str_prefix(command, name):
             if fun == "do_aedit":
                 do_aedit(ch, argument)

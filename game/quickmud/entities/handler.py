@@ -1026,10 +1026,14 @@ def get_damroll(ch: Char) -> int:
 
 
 def is_builder(ch: Char, area) -> bool:
-    """IS_BUILDER: not switched, and security high enough or named (or "All") in the area's builders."""
+    """IS_BUILDER: not switched, and security high enough or named (or "All") in the area's builders. Security 0
+    is never high enough, so an area at 0 is open only to the builders it names; and names are whole words,
+    ignoring case (#94). The C let anyone edit an area at 0, and found "Del" inside "Delver" (strstr)."""
     switched = ch.desc is not None and ch.desc.original is not None
+    names = [lower(word) for word in area.builders.split()]
     return (not ch.is_npc and not switched
-            and (ch.pcdata.security >= area.security or ch.name in area.builders or "All" in area.builders))
+            and (ch.pcdata.security > 0 and ch.pcdata.security >= area.security
+                 or lower(ch.name) in names or "all" in names))
 
 
 # C: handler.c char_from_room

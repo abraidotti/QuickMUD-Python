@@ -1131,9 +1131,7 @@ def dam_message(ch, victim, dam: int, dt: int, immune: bool) -> None:
     from quickmud.data.skills import SKILL_TABLE
     from quickmud.net.act import act
 
-    if victim.max_hit == 0:
-        raise CWouldCrash("fight.c dam_message: divides by the victim's max_hit, which is 0")
-    dam_percent = c_div(100 * dam, victim.max_hit)
+    dam_percent = c_div(100 * dam, max(1, victim.max_hit))  # the C divided by a max_hit of 0 too (#133)
     if ch is None or victim is None:
         return
     if dam == 0:

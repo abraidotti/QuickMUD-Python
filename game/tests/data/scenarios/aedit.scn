@@ -2,17 +2,20 @@
 # Delver (security 0).
 # - edit, alist, aedit with a bad vnum; in the editor: an empty line and show, version, commands, ? and its
 #   lists (sector, spec, the paged liquid and weapon lists, spells by target), an unknown word to the interpreter
-# - a word that's a prefix of an area flag toggles it first: c (changed), a (added), n (none, no change)
-# - name, credits, filename (too long, two words, good), age, security (over his own, good), vnum, lvnum, uvnum
-#   with each refusal; reset; done; asave changed saves it under its new file name
-# - builder: added to "None"; "del" is found inside "Delver" and leaves "ver" (strstr); "ver" isn't found (the
-#   name is capitalised, and strstr is case-sensitive), so it's added: "Ver Ver"
+# - the editor's commands come first (#94): c is commands, a age and n name (the C toggled the flags changed, added
+#   and none); a flag is toggled by its full name, and only if it's settable: changed, added (twice); loading isn't
+#   one, so it goes to the interpreter
+# - name, credits, filename (too long, two words with their own refusal: #94, good), age, security (over his own,
+#   good), vnum, lvnum, uvnum with each refusal; reset; done; asave changed saves it under its new file name
+# - builder (#94: whole words, ignoring case): added to "None"; "del" isn't a word of "Delver", so it's added (the C
+#   cut it out of "Delver"); "ver" is added; "VER" takes "Ver" out
 # - Delver, named a builder, may edit Midgaard, but not set security over his own; once he's taken off the list
 #   (the area is at security 5), his next line throws him out of the editor
-# - aedit create: a new area is "area0.are" with no credits ("(null)"), saved with asave changed; the syntax
-#   messages; vnums inside Midgaard (3050) are already assigned, but 2990, in the gap below it, isn't, so
-#   "vnum 2990 3050" sets the lower one only; adding and removing the only builder gives "None" back
-# - Delver can't edit Valhalla (area 0) at all
+# - aedit create: a new area is "area48.are" (its number) with empty credits (#94: the C's was "area0.are" and
+#   "(null)"), saved with asave changed; the syntax messages; vnums inside Midgaard (3050) are already assigned, but
+#   2990, in the gap below it, isn't, so "vnum 2990 3050" sets neither (#94: the C set the lower one); adding and
+#   removing the only builder gives "None" back; security 0
+# - Delver can't edit Valhalla (area 0) at all, nor area 48 at security 0 (#94: the C let anyone edit it)
 # - the prompt's %o and %O in the editor and out of it; a mob can't use the editor
 @connect b
 Planner
@@ -48,6 +51,10 @@ xyzzy
 c
 a
 n
+changed
+added
+added
+loading
 show
 name
 name New Midgaard
@@ -65,7 +72,7 @@ builder delver
 builder del
 builder ver
 builder planner
-builder delver
+builder VER
 vnum 3400 3000
 vnum 3000 3500
 vnum 2900 3399
@@ -109,13 +116,16 @@ lvnum
 uvnum
 vnum 3050 3060
 vnum 2990 3050
+show
 uvnum 3050
 lvnum 3050
 builder planner
 builder planner
+security 0
 done
 @as d
 aedit 0
+aedit 48
 @as b
 asave changed
 @file newarea.are

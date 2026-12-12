@@ -1,6 +1,6 @@
 # berserk while calm. Smokegod (60), with every skill, is flagged calm, and tries to berserk: "You're feeling too
 # mellow to berserk." (stock said "to mellow", #77).
-# The sign is a word of its own ("+ calm"): QuickMUD's flag takes the whole word a sign starts (#102).
+# The sign is a word of its own ("+ calm"), which QuickMUD's flag needed before #102 was fixed; flag says "Ok.".
 # From 2.4b6-fixed (tests/scenarios), where it came with that fix.
 @connect god
 Smokegod
