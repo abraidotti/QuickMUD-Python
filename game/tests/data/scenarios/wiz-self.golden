@@ -89,27 +89,27 @@ step 30 "wiznet status"
 out ser "Wiznet status:\n\ron \n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 51895 7f5599b5
 step 31 "prefix"
-out ser "You have no prefix to clear.\r\n\n\r<100hp 100m 100mv> \xff\xf9"
+out ser "You have no prefix to clear.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 51895 7f5599b5
 step 32 "prefi"
-out ser "You cannot abbreviate the prefix command.\r\n\n\r<100hp 100m 100mv> \xff\xf9"
+out ser "You cannot abbreviate the prefix command.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 51895 7f5599b5
 step 33 "prefix say"
-out ser "\n\r<100hp 100m 100mv> say\xff\xf9"
+out ser "Prefix set to say.\n\r\n\r<100hp 100m 100mv> say\xff\xf9"
 rng 51895 7f5599b5
 step 34 "hello there"
 out ser "You say 'hello there'\n\r\n\r<100hp 100m 100mv> say\xff\xf9"
 out dec "\n\rSeraph says 'hello there'\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
 step 35 "prefix tell decimus"
-out ser "\n\r<100hp 100m 100mv> tell decimus\xff\xf9"
+out ser "Prefix changed to tell decimus.\n\r\n\r<100hp 100m 100mv> tell decimus\xff\xf9"
 rng 51895 7f5599b5
 step 36 "hello there"
 out ser "You tell Decimus 'hello there'\n\r\n\r<100hp 100m 100mv> tell decimus\xff\xf9"
 out dec "\n\rSeraph tells you 'hello there'\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
 step 37 "prefix"
-out ser "Prefix removed.\r\n\n\r<100hp 100m 100mv> \xff\xf9"
+out ser "Prefix removed.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 51895 7f5599b5
 step 38 "hello there"
 out ser "Huh?\n\r\n\r<100hp 100m 100mv> \xff\xf9"

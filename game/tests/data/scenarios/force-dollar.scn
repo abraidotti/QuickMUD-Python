@@ -1,0 +1,16 @@
+# force with a $ code in the command. Smokegod (60) forces Decimus (10) to say "$n rocks". force built its "forces
+# you to" message with the command in it and passed it through act, which expanded the $n: Decimus was told
+# "Smokegod forces you to 'say Smokegod rocks'.", then said "$n rocks" (#71). Now the message shows the command as
+# it was typed.
+# From 2.4b6-fixed (tests/scenarios), where it came with that fix.
+@connect dec
+Decimus
+psswrd
+@return
+@return
+@connect god
+Smokegod
+smoke123
+@return
+@return
+force decimus say $n rocks

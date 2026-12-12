@@ -461,13 +461,13 @@ def _adds(paf, with_weapon: bool) -> str:
     """ostat's line for an affect's bits."""
     where = paf.where
     if where == C.TO_AFFECTS:
-        return "Adds %s affect.\n" % affect_bit_name(paf.bitvector)  # sic: no \r (#68)
+        return "Adds %s affect.\n\r" % affect_bit_name(paf.bitvector)
     if where == C.TO_WEAPON and with_weapon:
-        return "Adds %s weapon flags.\n" % weapon_bit_name(paf.bitvector)  # sic: no \r (#68)
+        return "Adds %s weapon flags.\n\r" % weapon_bit_name(paf.bitvector)
     if where == C.TO_OBJECT:
-        return "Adds %s object flag.\n" % extra_bit_name(paf.bitvector)  # sic: no \r (#68)
+        return "Adds %s object flag.\n\r" % extra_bit_name(paf.bitvector)
     if where == C.TO_IMMUNE:
-        return "Adds immunity to %s.\n" % imm_bit_name(paf.bitvector)  # sic: no \r (#68)
+        return "Adds immunity to %s.\n\r" % imm_bit_name(paf.bitvector)
     if where == C.TO_RESIST:
         return "Adds resistance to %s.\n\r" % imm_bit_name(paf.bitvector)
     if where == C.TO_VULN:
@@ -538,9 +538,9 @@ def do_ostat(ch, argument: str) -> None:
         if v[4] != 100:
             send_to_char("Weight multiplier: %d%%\n\r" % v[4], ch)
     if obj.extra_descr or p.extra_descr:
-        # sic: no space between the object's own keywords and its prototype's (#68)
-        send_to_char("Extra description keywords: '" + _keywords(obj.extra_descr) + _keywords(p.extra_descr)
-                     + "'\n\r", ch)
+        send_to_char("Extra description keywords: '" + _keywords(obj.extra_descr)
+                     + (" " if obj.extra_descr and p.extra_descr else "")  # between the object's and the prototype's
+                     + _keywords(p.extra_descr) + "'\n\r", ch)
     for paf in obj.affected:
         send_to_char("Affects %s by %d, level %d" % (affect_loc_name(paf.location), paf.modifier, paf.level), ch)
         send_to_char(", %d hours.\n\r" % paf.duration if paf.duration > -1 else ".\n\r", ch)
@@ -585,10 +585,9 @@ def do_mstat(ch, argument: str) -> None:
     for s in (C.STAT_STR, C.STAT_INT, C.STAT_WIS, C.STAT_DEX, C.STAT_CON):
         stats += [victim.perm_stat[s], get_curr_stat(victim, s)]
     send_to_char("Str: %d(%d)  Int: %d(%d)  Wis: %d(%d)  Dex: %d(%d)  Con: %d(%d)\n\r" % tuple(stats), ch)
-    # sic: Practices is 0 when ch, the one looking, is a mob, not when the victim is (#68)
     send_to_char("Hp: %d/%d  Mana: %d/%d  Move: %d/%d  Practices: %d\n\r"
                  % (victim.hit, victim.max_hit, victim.mana, victim.max_mana, victim.move, victim.max_move,
-                    0 if ch.is_npc else victim.practice), ch)
+                    0 if victim.is_npc else victim.practice), ch)
     send_to_char("Lv: %d  Class: %s  Align: %d  Gold: %d  Silver: %d  Exp: %d\n\r"
                  % (victim.level, "mobile" if npc else CLASS_TABLE[victim.class_].name, victim.alignment,
                     victim.gold, victim.silver, victim.exp), ch)
@@ -857,7 +856,7 @@ def do_holylight(ch, argument: str) -> None:
 
 # C: act_wiz.c do_prefi
 def do_prefi(ch, argument: str) -> None:
-    send_to_char("You cannot abbreviate the prefix command.\r\n", ch)  # sic: "\r\n" (#68)
+    send_to_char("You cannot abbreviate the prefix command.\n\r", ch)
 
 
 # C: act_wiz.c do_prefix
@@ -865,15 +864,15 @@ def do_prefix(ch, argument: str) -> None:
     """"prefix command: it will put the string typed on each line typed"."""
     if argument == "":
         if ch.prefix == "":
-            send_to_char("You have no prefix to clear.\r\n", ch)  # sic: "\r\n" (#68)
+            send_to_char("You have no prefix to clear.\n\r", ch)
             return
-        send_to_char("Prefix removed.\r\n", ch)
+        send_to_char("Prefix removed.\n\r", ch)
         ch.prefix = ""
         return
-    # sic: the C writes "Prefix changed to ..." or "Prefix set to ..." into buf and never sends it (#68)
     # buf is MAX_STRING_LENGTH: the argument is one input line, so the message always fits
-    buf = ("Prefix changed to %s.\r\n" if ch.prefix else "Prefix set to %s.\r\n") % argument  # format: sprintf
+    buf = ("Prefix changed to %s.\n\r" if ch.prefix else "Prefix set to %s.\n\r") % argument  # format: sprintf
     ch.prefix = argument
+    send_to_char(buf, ch)
 
 
 # -- punishments ---------------------------------------------------------------------------------------------------
@@ -918,7 +917,7 @@ def do_guild(ch, argument: str) -> None:
         send_to_char("You are now a %s.\n\r" % CLAN_TABLE[clan].name, victim)
     else:
         send_to_char("They are now a member of clan %s.\n\r" % capitalize(CLAN_TABLE[clan].name), ch)
-        # sic: the C builds the victim's "You are now a member of clan ..." and never sends it (#71)
+        send_to_char("You are now a member of clan %s.\n\r" % capitalize(CLAN_TABLE[clan].name), victim)
     victim.clan = clan
 
 
@@ -953,7 +952,7 @@ def _silence(ch, argument: str, whom: str, not_npc: bool, bit: int, restored: tu
 # C: act_wiz.c do_nochannels
 def do_nochannels(ch, argument: str) -> None:
     """"RT nochannels command, for those spammers"."""
-    _silence(ch, argument, "Nochannel whom?", False, C.COMM_NOCHANNELS,  # sic: no "\n\r" (#71)
+    _silence(ch, argument, "Nochannel whom?\n\r", False, C.COMM_NOCHANNELS,
              ("The gods have restored your channel priviliges.\n\r", "NOCHANNELS removed.\n\r",
               "$N restores channels to %s"),
              ("The gods have revoked your channel priviliges.\n\r", "NOCHANNELS set.\n\r",
@@ -976,7 +975,7 @@ def do_noshout(ch, argument: str) -> None:
 
 # C: act_wiz.c do_notell
 def do_notell(ch, argument: str) -> None:
-    _silence(ch, argument, "Notell whom?", False, C.COMM_NOTELL,  # sic: no "\n\r" (#71)
+    _silence(ch, argument, "Notell whom?\n\r", False, C.COMM_NOTELL,
              ("You can tell again.\n\r", "NOTELL removed.\n\r", "$N restores tells to %s."),
              ("You can't tell!\n\r", "NOTELL set.\n\r", "$N revokes %s's tells."))
 
@@ -1419,7 +1418,8 @@ def do_clone(ch, argument: str) -> None:
             clone_object(obj, new_obj)
             recursive_clone(ch, obj, new_obj)
             obj_to_char(new_obj, clone)
-            new_obj.wear_loc = obj.wear_loc  # sic: worn without equip_char, so its affects never apply (#71)
+            if obj.wear_loc != C.WEAR_NONE:
+                equip_char(clone, new_obj, obj.wear_loc)
     char_to_room(clone, ch.in_room)
     act("$n has created $N.", ch, None, clone, C.TO_ROOM)
     act("You clone $N.", ch, None, clone, C.TO_CHAR)
@@ -1481,7 +1481,7 @@ def do_oload(ch, argument: str) -> None:
             return
         level = atoi(arg2)
         if level < 0 or level > get_trust(ch):
-            send_to_char("Level must be be between 0 and your level.\n\r", ch)  # sic: "be be" (#71)
+            send_to_char("Level must be between 0 and your level.\n\r", ch)
             return
     index = game.index.get_obj_index(atoi(arg1))
     if index is None:
@@ -1613,7 +1613,8 @@ def do_trust(ch, argument: str) -> None:
     if level > get_trust(ch):
         send_to_char("Limited to your trust.\n\r", ch)
         return
-    victim.trust = level  # sic: nothing is sent (#71)
+    victim.trust = level
+    send_to_char("Ok.\n\r", ch)
 
 
 def _restore(victim) -> None:
@@ -1732,7 +1733,7 @@ def do_sset(ch, argument: str) -> None:
         victim.pcdata.learned[sn] = value
 
 
-_STATS = (("str", C.STAT_STR, "Strength range is 3 to %d\n\r."),  # sic: the full stop after "\n\r" (#71)
+_STATS = (("str", C.STAT_STR, "Strength range is 3 to %d.\n\r"),
           ("int", C.STAT_INT, "Intelligence range is 3 to %d.\n\r"),
           ("wis", C.STAT_WIS, "Wisdom range is 3 to %d.\n\r"),
           ("dex", C.STAT_DEX, "Dexterity range is 3 to %d.\n\r"),
@@ -1858,7 +1859,7 @@ def do_mset(ch, argument: str) -> None:
     for name, cond, message in (("thirst", C.COND_THIRST, "Thirst range is -1 to 100.\n\r"),
                                 ("drunk", C.COND_DRUNK, "Drunk range is -1 to 100.\n\r"),
                                 ("full", C.COND_FULL, "Full range is -1 to 100.\n\r"),
-                                ("hunger", C.COND_HUNGER, "Full range is -1 to 100.\n\r")):  # sic: "Full" (#71)
+                                ("hunger", C.COND_HUNGER, "Hunger range is -1 to 100.\n\r")):
         if str_prefix(arg2, name):
             if victim.is_npc:
                 send_to_char("Not on NPC's.\n\r", ch)
@@ -1961,9 +1962,11 @@ def do_string(ch, argument: str) -> None:
             if not victim.is_npc:
                 send_to_char("Not on PC's.\n\r", ch)
                 return
-            victim.spec_fun = spec_lookup(arg3)  # sic: a name that isn't one takes the mob's away (#71)
-            if victim.spec_fun is None:
+            spec = spec_lookup(arg3)  # looked up first: a bad name leaves the mob's own alone
+            if spec is None:
                 send_to_char("No such spec fun.\n\r", ch)
+                return
+            victim.spec_fun = spec
             return
     if str_prefix(type_, "object"):  # "string an obj"
         obj = get_obj_world(ch, arg1)
@@ -2084,7 +2087,7 @@ def _force_each(ch, buf: str, argument: str, whom) -> None:
             at += 1
         vch_next = chars[at] if at < len(chars) else None
         if whom(vch):
-            act(buf, ch, None, vch, C.TO_VICT)
+            act(buf, ch, argument, vch, C.TO_VICT)
             interpret(vch, argument)
         if vch_next is not None and not vch_next.valid:
             raise CWouldCrash("act_wiz.c do_force: the command freed the next character, which the loop reads")
@@ -2104,7 +2107,7 @@ def do_force(ch, argument: str) -> None:
     if str_cmp(arg2, "delete") or str_prefix(arg2, "mob"):
         send_to_char("That will NOT be done.\n\r", ch)
         return
-    buf = "$n forces you to '%s'." % argument  # act reads any $ codes in the command too (#71)
+    buf = "$n forces you to '$t'."  # the command goes in as $t, so act doesn't expand $ codes in it
 
     if str_cmp(arg, "all"):
         # "Replaced original block with code by Edwin to keep from corrupting pfiles in certain pet-infested
@@ -2118,7 +2121,7 @@ def do_force(ch, argument: str) -> None:
             at = descs.index(desc)
             desc_next = descs[at + 1] if at + 1 < len(descs) else None
             if desc.connected == C.CON_PLAYING and get_trust(desc.character) < get_trust(ch):
-                act(buf, ch, None, desc.character, C.TO_VICT)
+                act(buf, ch, argument, desc.character, C.TO_VICT)
                 interpret(desc.character, argument)
             if desc_next is not None and desc_next.closed:
                 raise CWouldCrash("act_wiz.c do_force: the command closed the next connection, which the loop reads")
@@ -2152,7 +2155,7 @@ def do_force(ch, argument: str) -> None:
         if not victim.is_npc and get_trust(ch) < C.MAX_LEVEL - 3:
             send_to_char("Not at your level!\n\r", ch)
             return
-        act(buf, ch, None, victim, C.TO_VICT)
+        act(buf, ch, argument, victim, C.TO_VICT)
         interpret(victim, argument)
     send_to_char("Ok.\n\r", ch)
 

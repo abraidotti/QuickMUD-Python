@@ -16,9 +16,9 @@ Each PR saves again the goldens it changes (`port scenarios --save --only NAME`)
 
 ## Batches
 
-- [ ] **1. Stock: player commands and messages** (14 issues, 23 items)
-- [ ] **2. Stock: crashes and ticks**
-- [ ] **3. Stock: bans and immortal commands**
+- [x] **1. Stock: player commands and messages** (14 issues, 23 items)
+- [x] **2. Stock: crashes and ticks**
+- [x] **3. Stock: bans and immortal commands**
 - [ ] **4. Stock: combat, spells and specials**
 - [ ] **5. Add-ons, small** (about 25 items)
 - [ ] **6. Mob programs**
