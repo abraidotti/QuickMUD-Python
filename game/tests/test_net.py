@@ -208,7 +208,7 @@ class Copyover(unittest.TestCase):
 
         with log.capture() as lines, self.assertRaises(SystemExit):
             copyover_recover(self.game)
-        self.assertIn("Copyover file not found. Exitting.", "".join(lines))
+        self.assertIn("Copyover file not found. Exiting.", lines)  # the whole line: no "\n\r" (#106)
 
     def test_copyover_file_not_writeable(self):
         from quickmud.commands.copyover import do_copyover

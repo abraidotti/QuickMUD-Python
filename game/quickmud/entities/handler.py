@@ -1268,21 +1268,20 @@ def default_colour(ch: Char) -> None:
         ch.pcdata.colours[name][:] = triple
 
 
-# all_colour's choices, in the C's order: (word, colour, bright, the name it reports). sic: no "red". The C tests
-# it with an if, not an else-if, so the chain after it says "Unrecognised" for red (#51). And grey
-# reports "White".
+# all_colour's choices, in the C's order: (word, colour, bright, the name it reports).
 _ALL_COLOURS = (
-    ("hi-red", C.RED, C.BRIGHT, "Red"), ("green", C.GREEN, C.NORMAL, "Green"),
+    ("red", C.RED, C.NORMAL, "Red"), ("hi-red", C.RED, C.BRIGHT, "Red"), ("green", C.GREEN, C.NORMAL, "Green"),
     ("hi-green", C.GREEN, C.BRIGHT, "Green"), ("yellow", C.YELLOW, C.NORMAL, "Yellow"),
     ("hi-yellow", C.YELLOW, C.BRIGHT, "Yellow"), ("blue", C.BLUE, C.NORMAL, "Blue"),
     ("hi-blue", C.BLUE, C.BRIGHT, "Blue"), ("magenta", C.MAGENTA, C.NORMAL, "Magenta"),
     ("hi-magenta", C.MAGENTA, C.BRIGHT, "Magenta"), ("cyan", C.CYAN, C.NORMAL, "Cyan"),
     ("hi-cyan", C.CYAN, C.BRIGHT, "Cyan"), ("white", C.WHITE, C.NORMAL, "White"),
-    ("hi-white", C.WHITE, C.BRIGHT, "White"), ("grey", C.BLACK, C.BRIGHT, "White"),
+    ("hi-white", C.WHITE, C.BRIGHT, "White"), ("grey", C.BLACK, C.BRIGHT, "Grey"),
 )
-# The settings all_colour changes: every one but the five channels' _text ones after auction_text.
+# The settings all_colour changes: every one.
 _ALL_COLOUR_FIELDS = (
-    "text", "auction", "gossip", "music", "question", "answer", "quote", "quote_text", "immtalk_text", "immtalk_type",
+    "text", "auction", "auction_text", "gossip", "gossip_text", "music", "music_text", "question", "question_text",
+    "answer", "answer_text", "quote", "quote_text", "immtalk_text", "immtalk_type",
     "info", "say", "say_text", "tell", "tell_text", "reply", "reply_text", "gtell_text", "gtell_type", "wiznet",
     "room_title", "room_text", "room_exits", "room_things", "prompt", "fight_death", "fight_yhit", "fight_ohit",
     "fight_thit", "fight_skill")

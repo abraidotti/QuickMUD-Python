@@ -4,6 +4,8 @@
 # (level 20 and up). The Ideas board gets one good note and then a bad keyword, which boot logs. In the temple (3001):
 # Decimus (10), Quintus (25, who sees the level-20 note) and Smokegod (60, the top level, who sees all of them).
 # Decimus reads, lists, changes board, catches up, reads past the last board and tries to remove; Smokegod removes.
+# note read again shows the note read last, by number (Decimus) or as the next (Quintus): its branch was empty, so it
+# said nothing (#64).
 # The board listing at login shows each player's unread notes. Last, a charmed fido is ordered to use note and board,
 # which mobs can't.
 @place notes-general ../notes/General
@@ -63,6 +65,7 @@ scroll 0
 note list
 note read 3
 note
+note read again
 @as god
 scroll 0
 note list

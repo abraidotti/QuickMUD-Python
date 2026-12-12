@@ -62,6 +62,26 @@ def exec_game(game, port: int, control) -> bool:
     return False
 
 
+def _refused(game, ch) -> bool:
+    """Copyover would lose unsaved OLC work (the new process boots from the area files) and any note being written,
+    so it waits until there's none, and says which areas and who (#106)."""
+    from quickmud.net.descriptor import ch_of
+
+    changed = [a for a in game.index.areas if a.area_flags & C.AREA_CHANGED]
+    writers = [d for d in game.descriptor_list
+               if d.character is not None and C.CON_NOTE_TO <= d.connected <= C.CON_NOTE_FINISH]
+    if not changed and not writers:
+        return False
+    if changed:
+        send_to_char("These areas have changes not saved yet (asave changed saves them):\n\r", ch)
+        for area in changed:
+            send_to_char("%24s - '%s'\n\r" % (area.name or "", area.file_name or ""), ch)
+    if writers:
+        send_to_char("These players are writing a note: %s.\n\r" % ", ".join(ch_of(d).name for d in writers), ch)
+    send_to_char("Copyover aborted.\n\r", ch)
+    return True
+
+
 # C: act_wiz.c do_copyover
 def do_copyover(ch, argument: str) -> None:
     """Save everyone playing and re-execute the game; drop those still logging in. Only a failed exec returns."""
@@ -71,6 +91,8 @@ def do_copyover(ch, argument: str) -> None:
     from quickmud.persist.player import save_char_obj
 
     game = _game()
+    if _refused(game, ch):
+        return
     try:
         fp = open(c_path(game, COPYOVER_FILE), "w", encoding="latin-1", newline="")
     except OSError as e:
@@ -78,7 +100,6 @@ def do_copyover(ch, argument: str) -> None:
         log_f("Could not write to copyover file: %s", COPYOVER_FILE)
         print(f"do_copyover:fopen: {e.strerror}", file=sys.stderr)
         return
-    # "Consider changing all saved areas here, if you use OLC" (the C doesn't)
     buf = "\n\r *** COPYOVER by %s - please remain seated!\n\r" % ch.name
     with fp:
         for d in list(game.descriptor_list):  # "For each playing descriptor, save its state"
@@ -131,7 +152,7 @@ def copyover_recover(game) -> None:
         text = path.read_bytes().decode("latin-1")
     except OSError as e:  # "there are some descriptors open which will hang forever then ?"
         print(f"copyover_recover:fopen: {e.strerror}", file=sys.stderr)
-        log_f("Copyover file not found. Exitting.\n\r")
+        log_f("Copyover file not found. Exiting.")
         raise SystemExit(1) from None
     path.unlink()  # "In case something crashes - doesn't prevent reading"
     for desc, name, host in _fscanf_entries(text):
@@ -164,4 +185,4 @@ def copyover_recover(game) -> None:
         d.connected = C.CON_PLAYING
         if ch.pet is not None:
             char_to_room(ch.pet, ch.in_room)
-            act("$n materializes!.", ch.pet, None, None, C.TO_ROOM)
+            act("$n materializes!", ch.pet, None, None, C.TO_ROOM)

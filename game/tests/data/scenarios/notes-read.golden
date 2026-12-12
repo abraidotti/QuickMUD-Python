@@ -10,7 +10,7 @@ step 3 "psswrd"
 out dec "\n\r\xff\xfc\x01* You are responsible for knowing the rules (type 'rules').  Ignorance of \n\r  the rules is no excuse.\n\r* Important commands: help, commands, news, notes\n\r* Use the delete command to erase unwanted characters\n\r  \n\r[Hit Return to continue]\n\r"
 rng 51895 7f5599b5
 step 4 "@return"
-out dec "\n\rWelcome to QuickMUD-Python.  Please don't feed the mobiles!\n\rThe Temple Of Mota\n\r  You are in the southern end of the temple hall in the Temple of Mota.\n\rThe temple has been constructed from giant marble blocks, eternal in\n\rappearance, and most of the walls are covered by ancient wall paintings\n\rpicturing gods, giants and peasants.\n\r   Large steps lead down through the grand temple gate, descending the huge\n\rmound upon which the temple is built and ends on the temple square below.\n\r   Equally large steps lead UP through a small door into the ENTRANCE to MUD \n\rSCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.\n\rHassan is here, waiting to dispense some justice.\n\r\nNum          Name Unread Description\n\r==== ============ ====== =============================\n\r( 1)      General [   2] General discussion\n\r( 2)        Ideas [   1] Suggestion for improvement\n\r( 3)     Announce [   0] Announcements from Immortals\n\r( 4)         Bugs [   0] Typos, bugs, errors\n\r( 5)     Personal [   0] Personal messages\n\r\n\rYou current board is General.\n\rYou can both read and write on this board.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out dec "\n\rWelcome to QuickMUD-Python.  Please don't feed the mobiles!\n\rThe Temple Of Mota\n\r  You are in the southern end of the temple hall in the Temple of Mota.\n\rThe temple has been constructed from giant marble blocks, eternal in\n\rappearance, and most of the walls are covered by ancient wall paintings\n\rpicturing gods, giants and peasants.\n\r   Large steps lead down through the grand temple gate, descending the huge\n\rmound upon which the temple is built and ends on the temple square below.\n\r   Equally large steps lead UP through a small door into the ENTRANCE to MUD \n\rSCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.\n\rHassan is here, waiting to dispense some justice.\n\r\nNum          Name Unread Description\n\r==== ============ ====== =============================\n\r( 1)      General [   2] General discussion\n\r( 2)        Ideas [   1] Suggestion for improvement\n\r( 3)     Announce [   0] Announcements from Immortals\n\r( 4)         Bugs [   0] Typos, bugs, errors\n\r( 5)     Personal [   0] Personal messages\n\r\n\rYour current board is General.\n\rYou can both read and write on this board.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
 step 5 "@file ../notes/General"
 file ../notes/General "Sender  Smokegod~\nDate    Sun Nov 16 12:00:00 2025~\nStamp   1763294400\nExpire  1765000000\nTo      all~\nSubject Welcome to the board~\nText\nHello, everyone.\n\rRead me first.\n\r~\n\nSender  Quintus~\nDate    Sun Nov 16 13:00:00 2025~\nStamp   1763298000\nExpire  1765000000\nTo      Decimus all~\nSubject For Decimus too~\nText\nA second note.\n\r~\n\nSender  Quintus~\nDate    Sun Nov 16 14:00:00 2025~\nStamp   1763301600\nExpire  1765000000\nTo      imm~\nSubject Gods only~\nText\nNot for mortals.\n\r~\n\nSender  Smokegod~\nDate    Sun Nov 16 15:00:00 2025~\nStamp   1763305200\nExpire  1765000000\nTo      20~\nSubject Level 20 and up~\nText\nFor the experienced.\n\r~\n\nSender  Quintus~\nDate    Sun Nov 16 16:00:00 2025~\nStamp   1763308800\nExpire  1765000000\nTo      imp~\nSubject Implementors~\nText\nTop secret.\n\r~\n\n"
@@ -28,7 +28,7 @@ out quin "\n\r\xff\xfc\x01* You are responsible for knowing the rules (type 'rul
 rng 51895 7f5599b5
 step 10 "@return"
 out dec "\n\rQuintus has entered the game.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out quin "\n\rWelcome to QuickMUD-Python.  Please don't feed the mobiles!\n\rThe Temple Of Mota\n\r  You are in the southern end of the temple hall in the Temple of Mota.\n\rThe temple has been constructed from giant marble blocks, eternal in\n\rappearance, and most of the walls are covered by ancient wall paintings\n\rpicturing gods, giants and peasants.\n\r   Large steps lead down through the grand temple gate, descending the huge\n\rmound upon which the temple is built and ends on the temple square below.\n\r   Equally large steps lead UP through a small door into the ENTRANCE to MUD \n\rSCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.\n\rDecimus the Recruit is here.\n\rHassan is here, waiting to dispense some justice.\n\r\nNum          Name Unread Description\n\r==== ============ ====== =============================\n\r( 1)      General [   5] General discussion\n\r( 2)        Ideas [   1] Suggestion for improvement\n\r( 3)     Announce [   0] Announcements from Immortals\n\r( 4)         Bugs [   0] Typos, bugs, errors\n\r( 5)     Personal [   0] Personal messages\n\r\n\rYou current board is General.\n\rYou can both read and write on this board.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out quin "\n\rWelcome to QuickMUD-Python.  Please don't feed the mobiles!\n\rThe Temple Of Mota\n\r  You are in the southern end of the temple hall in the Temple of Mota.\n\rThe temple has been constructed from giant marble blocks, eternal in\n\rappearance, and most of the walls are covered by ancient wall paintings\n\rpicturing gods, giants and peasants.\n\r   Large steps lead down through the grand temple gate, descending the huge\n\rmound upon which the temple is built and ends on the temple square below.\n\r   Equally large steps lead UP through a small door into the ENTRANCE to MUD \n\rSCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.\n\rDecimus the Recruit is here.\n\rHassan is here, waiting to dispense some justice.\n\r\nNum          Name Unread Description\n\r==== ============ ====== =============================\n\r( 1)      General [   5] General discussion\n\r( 2)        Ideas [   1] Suggestion for improvement\n\r( 3)     Announce [   0] Announcements from Immortals\n\r( 4)         Bugs [   0] Typos, bugs, errors\n\r( 5)     Personal [   0] Personal messages\n\r\n\rYour current board is General.\n\rYou can both read and write on this board.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
 step 11 "@connect god"
 rng 51895 7f5599b5
@@ -44,7 +44,7 @@ rng 51895 7f5599b5
 step 15 "@return"
 out dec "\n\rSmokegod has entered the game.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 out quin "\n\rSmokegod has entered the game.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out god "\n\rWelcome to QuickMUD-Python.  Please don't feed the mobiles!\n\rThe Temple Of Mota\n\r  You are in the southern end of the temple hall in the Temple of Mota.\n\rThe temple has been constructed from giant marble blocks, eternal in\n\rappearance, and most of the walls are covered by ancient wall paintings\n\rpicturing gods, giants and peasants.\n\r   Large steps lead down through the grand temple gate, descending the huge\n\rmound upon which the temple is built and ends on the temple square below.\n\r   Equally large steps lead UP through a small door into the ENTRANCE to MUD \n\rSCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.\n\rQuintus the Recruit is here.\n\rDecimus the Recruit is here.\n\rHassan is here, waiting to dispense some justice.\n\r\nNum          Name Unread Description\n\r==== ============ ====== =============================\n\r( 1)      General [   5] General discussion\n\r( 2)        Ideas [   1] Suggestion for improvement\n\r( 3)     Announce [   0] Announcements from Immortals\n\r( 4)         Bugs [   0] Typos, bugs, errors\n\r( 5)     Personal [   0] Personal messages\n\r\n\rYou current board is General.\n\rYou can both read and write on this board.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "\n\rWelcome to QuickMUD-Python.  Please don't feed the mobiles!\n\rThe Temple Of Mota\n\r  You are in the southern end of the temple hall in the Temple of Mota.\n\rThe temple has been constructed from giant marble blocks, eternal in\n\rappearance, and most of the walls are covered by ancient wall paintings\n\rpicturing gods, giants and peasants.\n\r   Large steps lead down through the grand temple gate, descending the huge\n\rmound upon which the temple is built and ends on the temple square below.\n\r   Equally large steps lead UP through a small door into the ENTRANCE to MUD \n\rSCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.\n\rQuintus the Recruit is here.\n\rDecimus the Recruit is here.\n\rHassan is here, waiting to dispense some justice.\n\r\nNum          Name Unread Description\n\r==== ============ ====== =============================\n\r( 1)      General [   5] General discussion\n\r( 2)        Ideas [   1] Suggestion for improvement\n\r( 3)     Announce [   0] Announcements from Immortals\n\r( 4)         Bugs [   0] Typos, bugs, errors\n\r( 5)     Personal [   0] Personal messages\n\r\n\rYour current board is General.\n\rYou can both read and write on this board.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 51895 7f5599b5
 step 16 "@as dec"
 rng 51895 7f5599b5
@@ -52,7 +52,7 @@ step 17 "scroll 0"
 out dec "Paging disabled.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
 step 18 "board"
-out dec "Num          Name Unread Description\n\r==== ============ ====== =============================\n\r( 1)      General [   2] General discussion\n\r( 2)        Ideas [   1] Suggestion for improvement\n\r( 3)     Announce [   0] Announcements from Immortals\n\r( 4)         Bugs [   0] Typos, bugs, errors\n\r( 5)     Personal [   0] Personal messages\n\r\n\rYou current board is General.\n\rYou can both read and write on this board.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out dec "Num          Name Unread Description\n\r==== ============ ====== =============================\n\r( 1)      General [   2] General discussion\n\r( 2)        Ideas [   1] Suggestion for improvement\n\r( 3)     Announce [   0] Announcements from Immortals\n\r( 4)         Bugs [   0] Typos, bugs, errors\n\r( 5)     Personal [   0] Personal messages\n\r\n\rYour current board is General.\n\rYou can both read and write on this board.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
 step 19 "note list"
 out dec "Notes on this board:\n\rNum> Author        Subject\n\r  1>*Smokegod     Welcome to the board\n\r  2>*Quintus      For Decimus too\n\r\n\r<29hp 102m 106mv> \xff\xf9"
@@ -94,10 +94,10 @@ step 31 "note read 1"
 out dec "[   1] Smokegod: Welcome to the board\n\rDate:  Sun Nov 16 12:00:00 2025\n\rTo:    all\n\r===========================================================================\n\rHello, everyone.\n\rRead me first.\n\r\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
 step 32 "note read again"
-out dec "\n\r<29hp 102m 106mv> \xff\xf9"
+out dec "[   1] Smokegod: Welcome to the board\n\rDate:  Sun Nov 16 12:00:00 2025\n\rTo:    all\n\r===========================================================================\n\rHello, everyone.\n\rRead me first.\n\r\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
 step 33 "note catchup"
-out dec "All mesages skipped.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out dec "All messages skipped.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
 step 34 "board 4"
 out dec "Current board changed to Bugs. You can both read and write here.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
@@ -164,48 +164,51 @@ rng 51895 7f5599b5
 step 55 "note"
 out quin "[   4] Smokegod: Level 20 and up\n\rDate:  Sun Nov 16 15:00:00 2025\n\rTo:    20\n\r===========================================================================\n\rFor the experienced.\n\r\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
-step 56 "@as god"
+step 56 "note read again"
+out quin "[   4] Smokegod: Level 20 and up\n\rDate:  Sun Nov 16 15:00:00 2025\n\rTo:    20\n\r===========================================================================\n\rFor the experienced.\n\r\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
-step 57 "scroll 0"
+step 57 "@as god"
+rng 51895 7f5599b5
+step 58 "scroll 0"
 out god "Paging disabled.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 51895 7f5599b5
-step 58 "note list"
+step 59 "note list"
 out god "Notes on this board:\n\rNum> Author        Subject\n\r  1>*Smokegod     Welcome to the board\n\r  2>*Quintus      For Decimus too\n\r  3>*Quintus      Gods only\n\r  4>*Smokegod     Level 20 and up\n\r  5>*Quintus      Implementors\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 51895 7f5599b5
-step 59 "note read 3"
+step 60 "note read 3"
 out god "[   3] Quintus: Gods only\n\rDate:  Sun Nov 16 14:00:00 2025\n\rTo:    imm\n\r===========================================================================\n\rNot for mortals.\n\r\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 51895 7f5599b5
-step 60 "note read 4"
+step 61 "note read 4"
 out god "[   4] Smokegod: Level 20 and up\n\rDate:  Sun Nov 16 15:00:00 2025\n\rTo:    20\n\r===========================================================================\n\rFor the experienced.\n\r\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 51895 7f5599b5
-step 61 "note read 5"
+step 62 "note read 5"
 out god "[   5] Quintus: Implementors\n\rDate:  Sun Nov 16 16:00:00 2025\n\rTo:    imp\n\r===========================================================================\n\rTop secret.\n\r\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 51895 7f5599b5
-step 62 "note remove 3"
+step 63 "note remove 3"
 out god "Note removed!\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 51895 7f5599b5
-step 63 "note list"
+step 64 "note list"
 out god "Notes on this board:\n\rNum> Author        Subject\n\r  1> Smokegod     Welcome to the board\n\r  2> Quintus      For Decimus too\n\r  3> Smokegod     Level 20 and up\n\r  4> Quintus      Implementors\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 51895 7f5599b5
-step 64 "@file ../notes/General"
+step 65 "@file ../notes/General"
 file ../notes/General "Sender  Smokegod~\nDate    Sun Nov 16 12:00:00 2025~\nStamp   1763294400\nExpire  1765000000\nTo      all~\nSubject Welcome to the board~\nText\nHello, everyone.\n\rRead me first.\n\r~\n\nSender  Quintus~\nDate    Sun Nov 16 13:00:00 2025~\nStamp   1763298000\nExpire  1765000000\nTo      Decimus all~\nSubject For Decimus too~\nText\nA second note.\n\r~\n\nSender  Smokegod~\nDate    Sun Nov 16 15:00:00 2025~\nStamp   1763305200\nExpire  1765000000\nTo      20~\nSubject Level 20 and up~\nText\nFor the experienced.\n\r~\n\nSender  Quintus~\nDate    Sun Nov 16 16:00:00 2025~\nStamp   1763308800\nExpire  1765000000\nTo      imp~\nSubject Implementors~\nText\nTop secret.\n\r~\n\n"
 rng 51895 7f5599b5
-step 65 "@as dec"
+step 66 "@as dec"
 rng 51895 7f5599b5
-step 66 "note list"
+step 67 "note list"
 out dec "Notes on this board:\n\rNum> Author        Subject\n\r  1> Smokegod     Welcome to the board\n\r  2> Quintus      For Decimus too\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
-step 67 "@mob 3062 3001"
+step 68 "@mob 3062 3001"
 rng 51897 86bbd2a0
-step 68 "@charm"
+step 69 "@charm"
 rng 51897 86bbd2a0
-step 69 "order fido note"
+step 70 "order fido note"
 out dec "The beastly fido now follows you.\n\rOk.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51897 86bbd2a0
-step 70 "@pulse 12"
+step 71 "@pulse 12"
 rng 51897 86bbd2a0
-step 71 "order fido board"
+step 72 "order fido board"
 out dec "Ok.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51897 86bbd2a0
-step 72 "@pulse 12"
+step 73 "@pulse 12"
 rng 51897 86bbd2a0

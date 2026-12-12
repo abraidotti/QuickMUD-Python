@@ -89,11 +89,12 @@ def check_parse_name(game, name: str) -> bool:
         if is_name(name, m.player_name):
             return False
     if game.descriptor_list:  # "Check names of people playing" (half-made newbies of the same name)
+        from quickmud.commands.copyover import is_in_game
+
         count = 0
         for d in list(game.descriptor_list):
             ch = d.character
-            # sic: someone writing a note isn't CON_PLAYING either, so it's closed too (#66)
-            if d.connected != C.CON_PLAYING and ch is not None and ch.name and str_cmp(ch.name, name):
+            if not is_in_game(d) and ch is not None and ch.name and str_cmp(ch.name, name):
                 count += 1
                 close_socket(d)
         if count:
@@ -214,7 +215,7 @@ def nanny(game, d, argument: str) -> None:
             close_socket(d)
             return
         if check_ban(game, d.host, C.BAN_NEWBIES):
-            send_to_desc("New players are not allowed from your site.\n\r", None)  # sic: the C passes 0 (#65)
+            send_to_desc("New players are not allowed from your site.\n\r", d)
             close_socket(d)
             return
         send_to_desc(f"Did I get that right, {argument} (Y/N)? ", d)

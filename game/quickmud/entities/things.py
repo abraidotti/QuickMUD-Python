@@ -14,7 +14,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from quickmud.data import constants as C
-from quickmud.world.index import Affect, ExtraDescr, MobIndex, ObjIndex, Room
+from quickmud.world.index import Affect, Area, ExtraDescr, MobIndex, ObjIndex, Room
 
 
 class _OwnString:
@@ -121,6 +121,7 @@ class Char:
     was_in_room: Room | None = None
     fighting: "Char | None" = None
     reply: "Char | None" = None  # who a tell reply goes to
+    zone: Area | None = None  # a reset mob's home area, which char_update sends it back to
     desc: object | None = None  # the connection (quickmud.net.descriptor.Descriptor); None for a mob or link-dead
     pcdata: "PCData | None" = None  # a player's; None for a mob
     gen_data: "GenData | None" = None  # while customising a new character
@@ -223,6 +224,7 @@ class PCData:
     board: int = 0  # an index into quickmud.data.boards.BOARDS (the C keeps a pointer)
     last_note: list[int] = field(default_factory=lambda: [0] * C.MAX_BOARD)
     in_progress: object | None = None
+    last_read: object | None = None  # the note shown last, for note read again; not saved
     security: int = 0
     buffer: Buffer = field(default_factory=new_buf)  # tells kept for replay
     colours: dict[str, list[int]] = field(default_factory=lambda: {f: [0, 0, 0] for f in COLOUR_FIELDS})

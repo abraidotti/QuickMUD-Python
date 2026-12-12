@@ -10,7 +10,7 @@ step 3 "psswrd"
 out dec "\n\r\xff\xfc\x01* You are responsible for knowing the rules (type 'rules').  Ignorance of \n\r  the rules is no excuse.\n\r* Important commands: help, commands, news, notes\n\r* Use the delete command to erase unwanted characters\n\r  \n\r[Hit Return to continue]\n\r"
 rng 51895 7f5599b5
 step 4 "@return"
-out dec "\n\rWelcome to QuickMUD-Python.  Please don't feed the mobiles!\n\rThe Temple Of Mota\n\r  You are in the southern end of the temple hall in the Temple of Mota.\n\rThe temple has been constructed from giant marble blocks, eternal in\n\rappearance, and most of the walls are covered by ancient wall paintings\n\rpicturing gods, giants and peasants.\n\r   Large steps lead down through the grand temple gate, descending the huge\n\rmound upon which the temple is built and ends on the temple square below.\n\r   Equally large steps lead UP through a small door into the ENTRANCE to MUD \n\rSCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.\n\rHassan is here, waiting to dispense some justice.\n\r\nNum          Name Unread Description\n\r==== ============ ====== =============================\n\r( 1)      General [   0] General discussion\n\r( 2)        Ideas [   0] Suggestion for improvement\n\r( 3)     Announce [   0] Announcements from Immortals\n\r( 4)         Bugs [   0] Typos, bugs, errors\n\r( 5)     Personal [   0] Personal messages\n\r\n\rYou current board is General.\n\rYou can both read and write on this board.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out dec "\n\rWelcome to QuickMUD-Python.  Please don't feed the mobiles!\n\rThe Temple Of Mota\n\r  You are in the southern end of the temple hall in the Temple of Mota.\n\rThe temple has been constructed from giant marble blocks, eternal in\n\rappearance, and most of the walls are covered by ancient wall paintings\n\rpicturing gods, giants and peasants.\n\r   Large steps lead down through the grand temple gate, descending the huge\n\rmound upon which the temple is built and ends on the temple square below.\n\r   Equally large steps lead UP through a small door into the ENTRANCE to MUD \n\rSCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.\n\rHassan is here, waiting to dispense some justice.\n\r\nNum          Name Unread Description\n\r==== ============ ====== =============================\n\r( 1)      General [   0] General discussion\n\r( 2)        Ideas [   0] Suggestion for improvement\n\r( 3)     Announce [   0] Announcements from Immortals\n\r( 4)         Bugs [   0] Typos, bugs, errors\n\r( 5)     Personal [   0] Personal messages\n\r\n\rYour current board is General.\n\rYou can both read and write on this board.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
 step 5 "@connect quin"
 rng 51895 7f5599b5
@@ -22,7 +22,7 @@ out quin "\n\r\xff\xfc\x01* You are responsible for knowing the rules (type 'rul
 rng 51895 7f5599b5
 step 8 "@return"
 out dec "\n\rQuintus has entered the game.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out quin "\n\rWelcome to QuickMUD-Python.  Please don't feed the mobiles!\n\rThe Temple Of Mota\n\r  You are in the southern end of the temple hall in the Temple of Mota.\n\rThe temple has been constructed from giant marble blocks, eternal in\n\rappearance, and most of the walls are covered by ancient wall paintings\n\rpicturing gods, giants and peasants.\n\r   Large steps lead down through the grand temple gate, descending the huge\n\rmound upon which the temple is built and ends on the temple square below.\n\r   Equally large steps lead UP through a small door into the ENTRANCE to MUD \n\rSCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.\n\rDecimus the Recruit is here.\n\rHassan is here, waiting to dispense some justice.\n\r\nNum          Name Unread Description\n\r==== ============ ====== =============================\n\r( 1)      General [   0] General discussion\n\r( 2)        Ideas [   0] Suggestion for improvement\n\r( 3)     Announce [   0] Announcements from Immortals\n\r( 4)         Bugs [   0] Typos, bugs, errors\n\r( 5)     Personal [   0] Personal messages\n\r\n\rYou current board is General.\n\rYou can both read and write on this board.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out quin "\n\rWelcome to QuickMUD-Python.  Please don't feed the mobiles!\n\rThe Temple Of Mota\n\r  You are in the southern end of the temple hall in the Temple of Mota.\n\rThe temple has been constructed from giant marble blocks, eternal in\n\rappearance, and most of the walls are covered by ancient wall paintings\n\rpicturing gods, giants and peasants.\n\r   Large steps lead down through the grand temple gate, descending the huge\n\rmound upon which the temple is built and ends on the temple square below.\n\r   Equally large steps lead UP through a small door into the ENTRANCE to MUD \n\rSCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.\n\rDecimus the Recruit is here.\n\rHassan is here, waiting to dispense some justice.\n\r\nNum          Name Unread Description\n\r==== ============ ====== =============================\n\r( 1)      General [   0] General discussion\n\r( 2)        Ideas [   0] Suggestion for improvement\n\r( 3)     Announce [   0] Announcements from Immortals\n\r( 4)         Bugs [   0] Typos, bugs, errors\n\r( 5)     Personal [   0] Personal messages\n\r\n\rYour current board is General.\n\rYou can both read and write on this board.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
 step 9 "colour"
 out quin "ColoUr is now ON, Way Cool!\n\rFurther syntax:\n\r   colour \x1b[0;36m<\x1b[0mfield\x1b[0;36m> <\x1b[0mcolour\x1b[0;36m>\x1b[0m\n\r   colour \x1b[0;36m<\x1b[0mfield\x1b[0;36m>\x1b[0m \x1b[0;36mbeep\x1b[0m|\x1b[0;36mnobeep\x1b[0m\n\rType help \x1b[0;36mcolour\x1b[0m and \x1b[0;36mcolour2\x1b[0m for details.\n\rColoUr is brought to you by Lope, ant@solace.mh.se.\n\r\n\r\x1b[0;36m<29hp 102m 106mv> \x1b[0m\xff\xf9"
@@ -144,17 +144,17 @@ step 46 "colour all"
 out dec "\n\r\x1b[0;36m<29hp 102m 106mv> \x1b[0m\xff\xf9"
 rng 51895 7f5599b5
 step 47 "colour all red"
-out dec "Unrecognised colour, unchanged.\n\r\n\r\x1b[0;36m<29hp 102m 106mv> \x1b[0m\xff\xf9"
+out dec "All Colour settings set to Red.\n\r\n\r\x1b[0;31m<29hp 102m 106mv> \x1b[0m\xff\xf9"
 rng 51895 7f5599b5
 step 48 "colour all r"
-out dec "Unrecognised colour, unchanged.\n\r\n\r\x1b[0;36m<29hp 102m 106mv> \x1b[0m\xff\xf9"
+out dec "All Colour settings set to Red.\n\r\n\r\x1b[0;31m<29hp 102m 106mv> \x1b[0m\xff\xf9"
 rng 51895 7f5599b5
 step 49 "colour all hi-red"
 out dec "All Colour settings set to Red.\n\r\n\r\x1b[1;31m<29hp 102m 106mv> \x1b[0m\xff\xf9"
 rng 51895 7f5599b5
-step 50 "gossip all hi-red but gossip's text, one of the five all skips"
-out dec "\x1b[1;31mYou gossip '\x1b[1;35mall hi-red but gossip's text, one of the five all skips\x1b[1;31m'\x1b[0m\n\r\n\r\x1b[1;31m<29hp 102m 106mv> \x1b[0m\xff\xf9"
-out quin "\n\r\x1b[0;35mDecimus gossips '\x1b[1;35mall hi-red but gossip's text, one of the five all skips\x1b[0;35m'\x1b[0m\n\r\n\r\x1b[0;36m<29hp 102m 106mv> \x1b[0m\xff\xf9"
+step 50 "gossip all hi-red, gossip's text too (all skipped it and four others, #51)"
+out dec "\x1b[1;31mYou gossip '\x1b[1;31mall hi-red, gossip's text too (all skipped it and four others, #51)\x1b[1;31m'\x1b[0m\n\r\n\r\x1b[1;31m<29hp 102m 106mv> \x1b[0m\xff\xf9"
+out quin "\n\r\x1b[0;35mDecimus gossips '\x1b[1;35mall hi-red, gossip's text too (all skipped it and four others, #51)\x1b[0;35m'\x1b[0m\n\r\n\r\x1b[0;36m<29hp 102m 106mv> \x1b[0m\xff\xf9"
 rng 51895 7f5599b5
 step 51 "colour all green"
 out dec "All Colour settings set to Green.\n\r\n\r\x1b[0;32m<29hp 102m 106mv> \x1b[0m\xff\xf9"
@@ -163,7 +163,7 @@ step 52 "colour all purple"
 out dec "Unrecognised colour, unchanged.\n\r\n\r\x1b[0;32m<29hp 102m 106mv> \x1b[0m\xff\xf9"
 rng 51895 7f5599b5
 step 53 "colour all grey"
-out dec "All Colour settings set to White.\n\r\n\r\x1b[1;30m<29hp 102m 106mv> \x1b[0m\xff\xf9"
+out dec "All Colour settings set to Grey.\n\r\n\r\x1b[1;30m<29hp 102m 106mv> \x1b[0m\xff\xf9"
 rng 51895 7f5599b5
 step 54 "colour all hi-white"
 out dec "All Colour settings set to White.\n\r\n\r\x1b[1;37m<29hp 102m 106mv> \x1b[0m\xff\xf9"
@@ -204,5 +204,5 @@ rng 51895 7f5599b5
 step 66 "@pulse 48"
 rng 51895 7f5599b5
 step 67 "@file ../player/Decimus"
-file ../player/Decimus "#PLAYER\nName Decimus~\nId   1526675897\nLogO 1763400015\nVers 5\nProm <%hhp %mm %vmv> ~\nRace human~\nSex  1\nCla  3\nLevl 10\nSec  0\nPlyd 279\nScro 22\nRoom 3001\nHMV  29 29 102 102 106 106\nGold 0\nSilv 0\nExp  2088\nAct  QT\nComm NOP\nPos  8\nPrac 1\nTrai 1\nSave  -1\nAlig  750\nHit   1\nACs 95 95 95 99\nAttr 19 13 13 13 13\nAMod 0 0 0 0 0\nPass ShdJkE29AGHGg~\nTitl  the Recruit~\nPnts 40\nTSex 1\nLLev 0\nHMVP 29 102 106\nCnd  0 42 45 45\nColoura     015 015 015 015 015\nColourb     015 015 015 015 015\nColourc     115 015 015 015 015\nColourd     015 015 015 015 015\nColoure     015 015 015 015 015\nColourf     015 015 015 015 015\nColourg     017 015 011 017 017\nBoards       5 General 0 Ideas 0 Announce 0 Bugs 0 Personal 0 \nSk 1 'axe'\nSk 1 'dagger'\nSk 1 'flail'\nSk 1 'mace'\nSk 1 'polearm'\nSk 1 'shield block'\nSk 1 'spear'\nSk 75 'sword'\nSk 1 'whip'\nSk 1 'bash'\nSk 1 'disarm'\nSk 17 'enhanced damage'\nSk 1 'parry'\nSk 1 'rescue'\nSk 1 'second attack'\nSk 1 'third attack'\nSk 1 'scrolls'\nSk 1 'staves'\nSk 1 'wands'\nSk 50 'recall'\nGr 'rom basics'\nGr 'warrior basics'\nGr 'warrior default'\nGr 'weaponsmaster'\nEnd\n\n#O\nVnum 3716\nNest 0\nCond 0\nWear 0\nCost 0\nVal  0 0 197 0 0\nEnd\n\n#O\nVnum 3703\nNest 0\nCond 0\nWear 5\nCost 0\nEnd\n\n#O\nVnum 3702\nNest 0\nCond 0\nWear 16\nCost 360\nEnd\n\n#O\nVnum 3704\nNest 0\nCond 0\nWear 11\nCost 0\nEnd\n\n#O\nVnum 3162\nNest 0\nCond 0\nWear -1\nCost 500\nEnd\n\n#END\n"
+file ../player/Decimus "#PLAYER\nName Decimus~\nId   1526675897\nLogO 1763400015\nVers 5\nProm <%hhp %mm %vmv> ~\nRace human~\nSex  1\nCla  3\nLevl 10\nSec  0\nPlyd 279\nScro 22\nRoom 3001\nHMV  29 29 102 102 106 106\nGold 0\nSilv 0\nExp  2088\nAct  QT\nComm NOP\nPos  8\nPrac 1\nTrai 1\nSave  -1\nAlig  750\nHit   1\nACs 95 95 95 99\nAttr 19 13 13 13 13\nAMod 0 0 0 0 0\nPass ShdJkE29AGHGg~\nTitl  the Recruit~\nPnts 40\nTSex 1\nLLev 0\nHMVP 29 102 106\nCnd  0 42 45 45\nColoura     015 015 015 015 015\nColourb     015 015 015 015 015\nColourc     115 015 015 015 015\nColourd     015 015 015 015 015\nColoure     015 015 015 015 015\nColourf     015 015 015 015 015\nColourg     015 015 015 015 015\nBoards       5 General 0 Ideas 0 Announce 0 Bugs 0 Personal 0 \nSk 1 'axe'\nSk 1 'dagger'\nSk 1 'flail'\nSk 1 'mace'\nSk 1 'polearm'\nSk 1 'shield block'\nSk 1 'spear'\nSk 75 'sword'\nSk 1 'whip'\nSk 1 'bash'\nSk 1 'disarm'\nSk 17 'enhanced damage'\nSk 1 'parry'\nSk 1 'rescue'\nSk 1 'second attack'\nSk 1 'third attack'\nSk 1 'scrolls'\nSk 1 'staves'\nSk 1 'wands'\nSk 50 'recall'\nGr 'rom basics'\nGr 'warrior basics'\nGr 'warrior default'\nGr 'weaponsmaster'\nEnd\n\n#O\nVnum 3716\nNest 0\nCond 0\nWear 0\nCost 0\nVal  0 0 197 0 0\nEnd\n\n#O\nVnum 3703\nNest 0\nCond 0\nWear 5\nCost 0\nEnd\n\n#O\nVnum 3702\nNest 0\nCond 0\nWear 16\nCost 360\nEnd\n\n#O\nVnum 3704\nNest 0\nCond 0\nWear 11\nCost 0\nEnd\n\n#O\nVnum 3162\nNest 0\nCond 0\nWear -1\nCost 500\nEnd\n\n#END\n"
 rng 51895 7f5599b5
