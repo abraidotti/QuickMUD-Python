@@ -5,7 +5,8 @@ A program's lines are commands the mob runs through interpret, if-checks (if, or
 which, break or end, and comments (*). A line starting "mob" is a mob command (mob_cmds.c's mob_interpret, in
 quickmud.systems.mobcmds).
 
-The C's static call_level is Game.mprog_call_level.
+The C's static call_level is Game.mprog_call_level. The random character $r picks is kept for the whole program in a
+one-item list, rch, as the C's &rch would be (#87).
 
 Part of QuickMUD-Python, derived from DikuMUD (c) 1990-91 Sebastian Hammer, Michael Seifert, Hans Henrik Staerfeldt,
 Tom Madsen and Katja Nyboe; Merc (c) 1992-93 Michael Chastain, Michael Quan and Mitchell Tse; and ROM 2.4
@@ -15,7 +16,6 @@ Tom Madsen and Katja Nyboe; Merc (c) 1992-93 Michael Chastain, Michael Quan and 
 from __future__ import annotations
 
 from quickmud.core.cint import c_div, int32, sh_int
-from quickmud.core.errors import CWouldCrash
 from quickmud.core.log import bug
 from quickmud.core.rng import number_percent
 from quickmud.core.strings import atoi, str_cmp
@@ -52,22 +52,26 @@ def _game():
     return game_module.current
 
 
-def _char(x, code: str):
-    """(CHAR_DATA *) arg2, used: a character, or nothing. Anything else is the C reading an object or a string as a
-    character."""
+def _char(x):
+    """(CHAR_DATA *) arg2, used: a character, or nothing. The C read an object or a string as a character; it's
+    nothing now, so the code is "someone" and the if-check false (#131)."""
     from quickmud.entities.things import Char
 
-    if x is None or isinstance(x, Char):
-        return x
-    raise CWouldCrash(f"mob_prog.c: ${code} is a character, but the trigger's argument isn't one")
+    return x if isinstance(x, Char) else None
 
 
-def _obj(x, code: str):
+def _obj(x):
+    """(OBJ_DATA *) arg1 or arg2: an object, or nothing (the C read a character or a string as one, #131)."""
     from quickmud.entities.things import Obj
 
-    if x is None or isinstance(x, Obj):
-        return x
-    raise CWouldCrash(f"mob_prog.c: ${code} is an object, but the trigger's argument isn't one")
+    return x if isinstance(x, Obj) else None
+
+
+def _random_char(mob, rch: list):
+    """$r's character: picked once, the first time the program needs one, and kept (#87)."""
+    if rch[0] is None:
+        rch[0] = get_random_char(mob)
+    return rch[0]
 
 
 def has_trigger(mob, trig: int) -> bool:
@@ -176,7 +180,7 @@ def _syntax(vnum: int, n: str, original: str) -> bool:
 
 
 # C: mob_prog.c cmd_eval
-def cmd_eval(vnum: int, line: str, check: int, mob, ch, arg1, arg2, rch) -> bool:
+def cmd_eval(vnum: int, line: str, check: int, mob, ch, arg1, arg2, rch: list) -> bool:
     """One if-check: keyword and value (if rand 30), keyword, comparison and value (if people > 2), keyword and
     actor (if isnpc $n), keyword, actor and value (if carries $n sword), or keyword, actor, comparison and value
     (if level $n >= 10)."""
@@ -200,7 +204,7 @@ def cmd_eval(vnum: int, line: str, check: int, mob, ch, arg1, arg2, rch) -> bool
 
     # Case 1: keyword and value
     if check == CHK_RAND:
-        return atoi(buf) < number_percent()  # sic (#87): true when the roll is over the number, not under it
+        return number_percent() < atoi(buf)  # "if random number < 30"
     if check == CHK_MOBHERE:
         if is_number(buf):
             return get_mob_vnum_room(mob, atoi(buf))
@@ -244,13 +248,13 @@ def cmd_eval(vnum: int, line: str, check: int, mob, ch, arg1, arg2, rch) -> bool
     elif code == "n":
         lval_char = ch
     elif code == "t":
-        lval_char = _char(arg2, "t")
+        lval_char = _char(arg2)
     elif code == "r":
-        lval_char = get_random_char(mob) if rch is None else rch
+        lval_char = _random_char(mob, rch)
     elif code == "o":
-        lval_obj = _obj(arg1, "o")
+        lval_obj = _obj(arg1)
     elif code == "p":
-        lval_obj = _obj(arg2, "p")
+        lval_obj = _obj(arg2)
     elif code == "q":
         lval_char = mob.mprog_target
     else:
@@ -260,6 +264,8 @@ def cmd_eval(vnum: int, line: str, check: int, mob, ch, arg1, arg2, rch) -> bool
         return False
 
     # Case 3: keyword and actor
+    if check == CHK_EXISTS:  # no case for it in the C, so it was always false (#87)
+        return lval_obj is not None if code in "op" else lval_char is not None
     if check == CHK_ISPC:
         return lval_char is not None and not lval_char.is_npc
     if check == CHK_ISNPC:
@@ -293,14 +299,28 @@ def cmd_eval(vnum: int, line: str, check: int, mob, ch, arg1, arg2, rch) -> bool
 
     # Case 4: keyword, actor and value
     line, buf = one_argument(line)
+
+    def flag(table) -> int:  # NO_FLAG (-99) tested nearly any value as set (#87)
+        bit = flag_lookup(buf, table)
+        if bit == C.NO_FLAG:
+            bug("Cmd_eval: prog %d: no such flag '%s'" % (vnum, buf), 0)
+            return 0
+        return bit
+
+    def item_type() -> int:  # -1 is any type to has_item (#87)
+        t = item_lookup(buf)
+        if t < 0:
+            bug("Cmd_eval: prog %d: no such item type '%s'" % (vnum, buf), 0)
+        return t
+
     if check == CHK_AFFECTED:
-        return lval_char is not None and bool(lval_char.affected_by & flag_lookup(buf, AFFECT_FLAGS))
+        return lval_char is not None and bool(lval_char.affected_by & flag(AFFECT_FLAGS))
     if check == CHK_ACT:
-        return lval_char is not None and bool(lval_char.act & flag_lookup(buf, ACT_FLAGS))
+        return lval_char is not None and bool(lval_char.act & flag(ACT_FLAGS))
     if check == CHK_IMM:
-        return lval_char is not None and bool(lval_char.imm_flags & flag_lookup(buf, IMM_FLAGS))
+        return lval_char is not None and bool(lval_char.imm_flags & flag(IMM_FLAGS))
     if check == CHK_OFF:
-        return lval_char is not None and bool(lval_char.off_flags & flag_lookup(buf, OFF_FLAGS))
+        return lval_char is not None and bool(lval_char.off_flags & flag(OFF_FLAGS))
     if check == CHK_CARRIES:
         if is_number(buf):
             return lval_char is not None and has_item(lval_char, atoi(buf), -1, False)
@@ -309,10 +329,9 @@ def cmd_eval(vnum: int, line: str, check: int, mob, ch, arg1, arg2, rch) -> bool
         if is_number(buf):
             return lval_char is not None and has_item(lval_char, atoi(buf), -1, True)
         return lval_char is not None and get_obj_wear(lval_char, buf) is not None
-    if check == CHK_HAS:
-        return lval_char is not None and has_item(lval_char, -1, item_lookup(buf), False)
-    if check == CHK_USES:
-        return lval_char is not None and has_item(lval_char, -1, item_lookup(buf), True)
+    if check in (CHK_HAS, CHK_USES):
+        t = item_type()
+        return lval_char is not None and t >= 0 and has_item(lval_char, -1, t, check == CHK_USES)
     if check == CHK_NAME:
         if code in "op":
             return lval_obj is not None and is_name(buf, lval_obj.name)
@@ -326,7 +345,7 @@ def cmd_eval(vnum: int, line: str, check: int, mob, ch, arg1, arg2, rch) -> bool
     if check == CHK_CLASS:
         return lval_char is not None and lval_char.class_ == class_lookup(buf)
     if check == CHK_OBJTYPE:
-        return lval_obj is not None and lval_obj.item_type == item_lookup(buf)
+        return lval_obj is not None and lval_obj.item_type == item_type()
 
     # Case 5: keyword, actor, comparison and value
     oper = keyword_lookup(FN_EVALS, buf)
@@ -357,7 +376,7 @@ def cmd_eval(vnum: int, line: str, check: int, mob, ch, arg1, arg2, rch) -> bool
             lval = lval_char.alignment
     elif check == CHK_MONEY:  # "Money is converted to silver..."
         if lval_char is not None:
-            lval = int32(lval_char.gold + lval_char.silver * 100)  # sic (#87): the gold, plus the silver times 100
+            lval = int32(lval_char.gold * 100 + lval_char.silver)
     elif CHK_OBJVAL0 <= check <= CHK_OBJVAL4:
         if lval_obj is not None:
             lval = lval_obj.value[check - CHK_OBJVAL0]
@@ -377,7 +396,7 @@ def _sex(word: tuple, ch) -> str:
 
 
 # C: mob_prog.c expand_arg
-def expand_arg(fmt: str, mob, ch, arg1, arg2, rch) -> str:
+def expand_arg(fmt: str, mob, ch, arg1, arg2, rch: list) -> str:
     """"This is a hack of act() in comm.c": a program line with its $-codes filled in, as the mob sees them."""
     from quickmud.commands.interp import one_argument
     from quickmud.entities.handler import can_see, can_see_obj
@@ -406,9 +425,9 @@ def expand_arg(fmt: str, mob, ch, arg1, arg2, rch) -> str:
             continue
         k += 1
         if k >= len(fmt):
-            raise CWouldCrash("mob_prog.c expand_arg: a $ at the end of a line reads past it")
+            break  # a $ at the end of the line: the C read past it (#131)
         code = fmt[k]
-        vch = _char(arg2, code) if code in "tTEMS" else None
+        vch = _char(arg2) if code in "tTEMS" else None
         if code == "i":
             i = first(mob.name)
         elif code == "I":
@@ -422,18 +441,9 @@ def expand_arg(fmt: str, mob, ch, arg1, arg2, rch) -> str:
         elif code == "T":
             i = short(vch)
         elif code == "r":
-            if rch is None:
-                rch = get_random_char(mob)
-            i = named(rch)
+            i = named(_random_char(mob, rch))
         elif code == "R":
-            if rch is None:
-                rch = get_random_char(mob)
-            if seen(rch):
-                if ch is None:
-                    raise CWouldCrash("mob_prog.c expand_arg: $R reads ch, and there's no ch (#87)")
-                i = ch.short_descr if ch.is_npc else ch.name  # sic (#87): ch's name, not the random character's
-            else:
-                i = "someone"
+            i = short(_random_char(mob, rch))  # the random character's name; the C printed ch's (#87)
         elif code == "q":
             i = named(mob.mprog_target)
         elif code == "Q":
@@ -445,7 +455,8 @@ def expand_arg(fmt: str, mob, ch, arg1, arg2, rch) -> str:
         elif code == "E":
             i = _sex(_HE_SHE, vch) if seen(vch) else "someone"
         elif code == "J":
-            i = _sex(_HE_SHE, rch) if seen(rch) else "someone"  # sic (#87): no random pick, unlike $r, $K and $L
+            who = _random_char(mob, rch)  # it picks now, as $r, $K and $L do (#87)
+            i = _sex(_HE_SHE, who) if seen(who) else "someone"
         elif code == "X":
             i = _sex(_HE_SHE, mob.mprog_target) if seen(mob.mprog_target) else "someone"
         elif code == "k":
@@ -455,9 +466,8 @@ def expand_arg(fmt: str, mob, ch, arg1, arg2, rch) -> str:
         elif code == "M":
             i = _sex(_HIM_HER, vch) if seen(vch) else "someone"
         elif code == "K":
-            if rch is None:
-                rch = get_random_char(mob)
-            i = _sex(_HIM_HER, rch) if seen(rch) else "someone"
+            who = _random_char(mob, rch)
+            i = _sex(_HIM_HER, who) if seen(who) else "someone"
         elif code == "Y":
             i = _sex(_HIM_HER, mob.mprog_target) if seen(mob.mprog_target) else "someone"
         elif code == "l":
@@ -467,17 +477,16 @@ def expand_arg(fmt: str, mob, ch, arg1, arg2, rch) -> str:
         elif code == "S":
             i = _sex(_HIS_HER, vch) if seen(vch) else "someone's"
         elif code == "L":
-            if rch is None:
-                rch = get_random_char(mob)
-            i = _sex(_HIS_HER, rch) if seen(rch) else "someone's"
+            who = _random_char(mob, rch)
+            i = _sex(_HIS_HER, who) if seen(who) else "someone's"
         elif code == "Z":
             i = _sex(_HIS_HER, mob.mprog_target) if seen(mob.mprog_target) else "someone's"
         elif code in "oO":
-            obj1 = _obj(arg1, code)
+            obj1 = _obj(arg1)
             visible = obj1 is not None and can_see_obj(mob, obj1)
             i = (first(obj1.name) if code == "o" else obj1.short_descr) if visible else "something"
         elif code in "pP":
-            obj2 = _obj(arg2, code)
+            obj2 = _obj(arg2)
             visible = obj2 is not None and can_see_obj(mob, obj2)
             i = (first(obj2.name) if code == "p" else obj2.short_descr) if visible else "something"
         else:
@@ -485,26 +494,31 @@ def expand_arg(fmt: str, mob, ch, arg1, arg2, rch) -> str:
             i = " <@@@> "
         k += 1
         out.append(i)
-    text = "".join(out)
-    if len(text) >= C.MAX_STRING_LENGTH:
-        raise CWouldCrash("mob_prog.c expand_arg: the line is past MAX_STRING_LENGTH")
-    return text
+    return "".join(out)[:C.MAX_STRING_LENGTH - 1]  # cut at buf's size; the C overflowed it (#131)
 
 
 # C: mob_prog.c program_flow
 def program_flow(pvnum: int, source: str, mob, ch, arg1, arg2) -> None:
     """"This is the program driver. It parses the mob program code lines and passes "executable" commands to
-    interpret()". A syntax error logs a bug and ends the program, without counting the call off (sic, #87)."""
+    interpret()". A syntax error logs a bug and ends the program. Every way out counts the call off; the C's errors
+    didn't, so five of them stopped every program in the game (#87)."""
+    game = _game()
+    game.mprog_call_level += 1
+    try:
+        if game.mprog_call_level > MAX_CALL_LEVEL:
+            bug("MOBprogs: MAX_CALL_LEVEL exceeded, vnum %d", mob.index.vnum)
+            return
+        _flow(game, pvnum, source, mob, ch, arg1, arg2)
+    finally:
+        game.mprog_call_level -= 1
+
+
+def _flow(game, pvnum: int, source: str, mob, ch, arg1, arg2) -> None:
+    """program_flow's body, from "Reset "stack"" on."""
     from quickmud.commands.interp import interpret, one_argument
 
-    game = _game()
-    rch = None  # sic (#87): never set, so each $r picks again
+    rch = [None]  # $r's pick, kept for the program (#87)
     mvnum = sh_int(mob.index.vnum)
-    game.mprog_call_level += 1
-    if game.mprog_call_level > MAX_CALL_LEVEL:
-        bug("MOBprogs: MAX_CALL_LEVEL exceeded, vnum %d", mob.index.vnum)
-        return  # sic (#87): the level isn't counted back down, so no program runs again
-
     state = [IN_BLOCK] * MAX_NESTED_LEVEL  # "Reset "stack""
     cond = [True] * MAX_NESTED_LEVEL
     level = 0
@@ -531,9 +545,9 @@ def program_flow(pvnum: int, source: str, mob, ch, arg1, arg2) -> None:
             else:
                 data.append(c)
             k += 1
-        buf, control, data = source[start:k], "".join(control), "".join(data)
-        if len(control) >= C.MAX_INPUT_LENGTH or len(buf) >= C.MAX_STRING_LENGTH:
-            raise CWouldCrash("mob_prog.c program_flow: a line or its first word overflows its buffer")
+        # cut at the buffers' sizes; the C overflowed them (#131)
+        buf = source[start:k][:C.MAX_STRING_LENGTH - 1]
+        control, data = "".join(control)[:C.MAX_INPUT_LENGTH - 1], "".join(data)[:C.MAX_STRING_LENGTH - 1]
 
         if buf == "":
             break
@@ -591,7 +605,6 @@ def program_flow(pvnum: int, source: str, mob, ch, arg1, arg2) -> None:
             state[level] = IN_BLOCK
             cond[level] = not cond[level]
         elif cond[level] and (str_cmp(control, "break") or str_cmp(control, "end")):
-            game.mprog_call_level -= 1
             return
         elif (not level or cond[level]) and buf != "":
             state[level] = IN_BLOCK
@@ -603,7 +616,6 @@ def program_flow(pvnum: int, source: str, mob, ch, arg1, arg2) -> None:
                 mob_interpret(mob, one_argument(data)[0])
                 continue
             interpret(mob, data)  # "Found a normal mud command, pass it to interpreter"
-    game.mprog_call_level -= 1
 
 
 # C: mob_prog.c mp_act_trigger
@@ -696,10 +708,7 @@ def mp_hprct_trigger(mob, ch) -> None:
 
     for prg in mob.index.mprogs:
         if prg.trig_type == C.TRIG_HPCNT:
-            if mob.max_hit == 0:
-                from quickmud.core.errors import CWouldCrash
-
-                raise CWouldCrash("mob_prog.c mp_hprct_trigger: divides by the mob's max_hit, which is 0")
-            if c_div(100 * mob.hit, mob.max_hit) < atoi(prg.trig_phrase):
+            # UMAX (1, max_hit), as the hpcnt if-check has it: the C divided by a max_hit of 0 (#131)
+            if c_div(100 * mob.hit, max(1, mob.max_hit)) < atoi(prg.trig_phrase):
                 program_flow(prg.vnum, prg.code, mob, ch, None, None)
                 break

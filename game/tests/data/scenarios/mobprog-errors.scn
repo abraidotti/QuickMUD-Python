@@ -4,9 +4,10 @@
 # - dollar: if-checks with the wrong words (a missing comparison, a missing actor, a bad $-code, a word that isn't
 #   a comparison) log a bug each, count as false, and the program goes on
 # - elsewhere, endless, orphan, nested: an else, endif or or without an if, and ifs nested past 12, each log a bug
-#   and end the program without counting the call off (sic, #87); ping still answers after four of them
-# - bogus: an if-check that doesn't exist, the fifth; now every mob program in the game is past MAX_CALL_LEVEL:
-#   ping, also and the herald's greeting do nothing
+#   and end the program; ping still answers after four of them
+# - bogus: an if-check that doesn't exist, the fifth. Each error now counts its call off, so ping still answers,
+#   also (an and without an if) logs its bug, and the herald greets Decimus coming back. In the C each error left
+#   its call counted, so after five every mob program in the game was past MAX_CALL_LEVEL (#87)
 @place mobprog.are mobprog.are
 @place area-mobprog.lst area.lst
 @connect god
@@ -35,3 +36,4 @@ say also
 south
 north
 @state
+look

@@ -33,6 +33,7 @@ M speech 30040 flee~
 M speech 30041 fight~
 M speech 30042 strip~
 M speech 30043 deep~
+M speech 30046 brawl~
 M delay 30044 100~
 #30006
 understudy~
@@ -48,6 +49,38 @@ B 0 0 0
 0 0 0 0
 stand stand female 100
 0 0 medium flesh
+#30007
+coward~
+the coward~
+A coward edges towards the door.
+~
+A coward who runs from every fight.
+~
+human~
+B 0 0 0
+5 0 10d10+100 1d1+99 1d4+0 punch
+5 5 5 5
+0 0 0 0
+stand stand male 100
+0 0 medium flesh
+M fight 30047 100~
+#30008
+stagehand~
+the stagehand~
+A stagehand leans on a broom here.
+~
+A stagehand whose programs read what they shouldn't.
+~
+human~
+B 0 0 0
+5 0 10d10+100 1d1+99 1d4+0 punch
+5 5 5 5
+0 0 0 0
+stand stand male 100
+0 0 medium flesh
+M act 30048 xyzzy~
+M speech 30049 echo~
+M speech 30050 verbose~
 #0
 
 #MOBPROGS
@@ -229,6 +262,40 @@ say The delay ran out.
 #30045
 * called by mob call
 say Called for $n with $o, and $p.
+~
+#30046
+* speech "brawl": kill a mobile, not fighting
+mob kill understudy
+say brawl done
+~
+#30047
+* fight: the coward runs
+mob flee
+~
+#30048
+* act "xyzzy": an act trigger's second argument is what was said, not a character or an object
+say t=$t T=$T E=$E M=$M S=$S p=$p P=$P
+if exists $t
+  say exists t: yes
+else
+  say exists t: no
+endif
+if isvisible $p
+  say isvisible p: yes
+else
+  say isvisible p: no
+endif
+say A dollar at the end costs 5$
+~
+#30049
+* speech "echo": a line that expands past MAX_STRING_LENGTH
+nod $I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I$I
+say echo done
+~
+#30050
+* speech "verbose": a first word past MAX_INPUT_LENGTH
+yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+say verbose done
 ~
 #0
 

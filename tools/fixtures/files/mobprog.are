@@ -250,6 +250,11 @@ endif
 if act $i sentinel
   say act sentinel: yes
 endif
+if act $i nosuchflag
+  say act nosuchflag: yes
+else
+  say act nosuchflag: no
+endif
 if off $i bash
   say off bash: yes
 else
@@ -402,6 +407,12 @@ if name $o banner
 endif
 if isvisible $o
   say I can see it.
+endif
+if exists $o
+  say It exists.
+endif
+if exists $p
+  say No second object.
 endif
 ~
 #30005

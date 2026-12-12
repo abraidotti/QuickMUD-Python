@@ -9,7 +9,6 @@ Tom Madsen and Katja Nyboe; Merc (c) 1992-93 Michael Chastain, Michael Quan and 
 from __future__ import annotations
 
 from quickmud.commands.interp import interpret, is_number, one_argument
-from quickmud.core.errors import CWouldCrash
 from quickmud.core.log import bug
 from quickmud.core.rng import number_door, number_range
 from quickmud.core.strings import atoi, str_cmp, str_prefix
@@ -162,7 +161,7 @@ def do_mpkill(ch, argument: str) -> None:
     victim = get_char_room(ch, arg)
     if victim is None:
         return
-    if victim is ch or victim.is_npc or ch.position == C.POS_FIGHTING:  # sic (#89): any player, but no mobile
+    if victim is ch or ch.position == C.POS_FIGHTING:  # a mobile too, as the comment says; the C refused one (#89)
         return
     if ch.affected_by & C.AFF_CHARM and ch.master is victim:
         bug("MpKill - Charmed mob attacking master from vnum %d.", _vnum(ch))
@@ -437,15 +436,14 @@ def do_mpgtransfer(ch, argument: str) -> None:
 def do_mpforce(ch, argument: str) -> None:
     """"Lets the mobile force someone to do something"; all is everyone in the room of lower trust it can see."""
     from quickmud.entities.handler import can_see, get_trust
-    from quickmud.systems.fight import _char_list_from
 
     argument, arg = one_argument(argument)
     if arg == "" or argument == "":
         bug("Mpforce - Bad syntax from vnum %d.", _vnum(ch))
         return
     if str_cmp(arg, "all"):
-        for vch in _char_list_from(_game().char_list, 0):
-            if vch.in_room is ch.in_room and get_trust(vch) < get_trust(ch) and can_see(ch, vch):
+        for vch in list(_game().char_list):  # a copy: one freed by a forced command is skipped (#131)
+            if vch.valid and vch.in_room is ch.in_room and get_trust(vch) < get_trust(ch) and can_see(ch, vch):
                 interpret(vch, argument)
         return
     victim = get_char_room(ch, arg)
@@ -475,8 +473,6 @@ def do_mpgforce(ch, argument: str) -> None:
 # C: mob_cmds.c do_mpvforce
 def do_mpvforce(ch, argument: str) -> None:
     """"Forces all mobiles of certain vnum to do something (except ch)", those not fighting."""
-    from quickmud.systems.fight import _char_list_from
-
     argument, arg = one_argument(argument)
     if arg == "" or argument == "":
         bug("MpVforce - Bad syntax from vnum %d.", _vnum(ch))
@@ -485,8 +481,9 @@ def do_mpvforce(ch, argument: str) -> None:
         bug("MpVforce - Non-number argument vnum %d.", _vnum(ch))
         return
     vnum = atoi(arg)
-    for victim in _char_list_from(_game().char_list, 0):
-        if victim.is_npc and victim.index.vnum == vnum and ch is not victim and victim.fighting is None:
+    for victim in list(_game().char_list):  # a copy: one freed by a forced command is skipped (#131)
+        if (victim.valid and victim.is_npc and victim.index.vnum == vnum and ch is not victim
+                and victim.fighting is None):
             interpret(victim, argument)
 
 
@@ -509,36 +506,40 @@ def do_mpcast(ch, argument: str) -> None:
     vch = get_char_room(ch, target)
     obj = get_obj_here(ch, target)
     kind = SKILL_TABLE[sn].target
+    # The spell is told TARGET_CHAR, TARGET_OBJ or TARGET_NONE, as do_cast tells it; the C passed skill_table's
+    # TAR_* (#89)
     if kind == C.TAR_IGNORE:
-        victim = None
+        victim, target = None, C.TARGET_NONE
     elif kind == C.TAR_CHAR_OFFENSIVE:
         if vch is None or vch is ch:
             return
-        victim = vch
+        victim, target = vch, C.TARGET_CHAR
     elif kind == C.TAR_CHAR_DEFENSIVE:
-        victim = ch if vch is None else vch
+        victim, target = (ch if vch is None else vch), C.TARGET_CHAR
     elif kind == C.TAR_CHAR_SELF:
-        victim = ch
-    elif kind in (C.TAR_OBJ_CHAR_DEF, C.TAR_OBJ_CHAR_OFF, C.TAR_OBJ_INV):
+        victim, target = ch, C.TARGET_CHAR
+    elif kind == C.TAR_OBJ_INV:
         if obj is None:
             return
-        victim = obj
-        if kind != C.TAR_OBJ_INV:
-            # sic (#89): the spell is told its target is TAR_OBJ_CHAR_*, not TARGET_OBJ, so it takes the object for
-            # a character
-            raise CWouldCrash("mob_cmds.c do_mpcast: an object passed to %s as a character" % SKILL_TABLE[sn].name)
+        victim, target = obj, C.TARGET_OBJ
+    elif kind in (C.TAR_OBJ_CHAR_DEF, C.TAR_OBJ_CHAR_OFF):
+        # a character here first, else an object, as do_cast takes them; the C took only an object (#89)
+        if vch is not None and not (kind == C.TAR_OBJ_CHAR_OFF and vch is ch):
+            victim, target = vch, C.TARGET_CHAR
+        elif obj is not None:
+            victim, target = obj, C.TARGET_OBJ
+        elif kind == C.TAR_OBJ_CHAR_DEF:
+            victim, target = ch, C.TARGET_CHAR
+        else:
+            return
     else:
         return
-    cast_spell(sn, ch.level, ch, victim, kind)  # the target type as skill_table has it, not TARGET_*
+    cast_spell(sn, ch.level, ch, victim, target)
 
 
 def _damage_roll(victim, low: int, high: int, f_kill: bool) -> int:
-    if f_kill:
-        return number_range(low, high)
-    # UMIN (victim->hit, number_range (low, high)): sic (#89), rolled again when the roll is the smaller
-    if victim.hit < number_range(low, high):
-        return victim.hit
-    return number_range(low, high)
+    dam = number_range(low, high)  # once: UMIN rolled it again when it was the smaller (#89)
+    return dam if f_kill else min(victim.hit, dam)
 
 
 # C: mob_cmds.c do_mpdamage
@@ -639,10 +640,12 @@ def do_mpcall(ch, argument: str) -> None:
 
 # C: mob_cmds.c do_mpflee
 def do_mpflee(ch, argument: str) -> None:
-    """"Forces the mobile to flee": six tries at a random way out. Only when it isn't fighting (sic, #89)."""
+    """"Forces the mobile to flee": six tries at a random way out, silently, when it's fighting (the C's test was the
+    wrong way round, #89). Getting out stops the fight, as do_flee does."""
     from quickmud.commands.move import move_char
+    from quickmud.systems.fight import stop_fighting
 
-    if ch.fighting is not None:
+    if ch.fighting is None:
         return
     was_in = ch.in_room
     if was_in is None:
@@ -655,6 +658,7 @@ def do_mpflee(ch, argument: str) -> None:
             continue
         move_char(ch, door, False)
         if ch.in_room is not was_in:
+            stop_fighting(_game(), ch, True)
             return
 
 
@@ -705,7 +709,8 @@ def do_mpremove(ch, argument: str) -> None:
         vnum = sh_int(atoi(arg))
     for obj in list(victim.carrying):
         if f_all or obj.index.vnum == vnum:
-            unequip_char(ch, obj)  # sic (#89): the mob, not the victim, and whether it's worn or not
+            if obj.wear_loc != C.WEAR_NONE:  # the victim's, and only if worn; the C unequipped the mob (#89)
+                unequip_char(victim, obj)
             obj_from_char(obj)
             extract_obj(_game(), obj)
 

@@ -2,14 +2,18 @@
 # area_update running. The herald (30000) and the doorman (30001) stand in the temple (3001).
 # - greet: Decimus (10) walks in and is welcomed and announced; Heroic (51) is a hero; Smokegod (60) is bowed to
 # - grall: the doorman nods to everyone who comes in
-# - speech "check": every if-check, on Decimus and the herald, with or and and, nested ifs, and a break
-# - speech "codes": every $-code; $R gives Decimus's name, not the random player's (#87), and a bad code gives
-#   <@@@>
+# - speech "check": every if-check, on Decimus and the herald, with or and and, nested ifs, and a break. Fixed in
+#   #87: rand 50 is true under 50 (it was inverted); exists works (it was always false); a type or flag name that
+#   isn't one is false (has nosuchtype was true for anyone carrying anything, act nosuchflag true for any mob); money
+#   is gold * 100 + silver (100 silver was 10,000)
+# - speech "codes": every $-code; $r, $R, $J, $K and $L name one random player, picked once for the program ($R gave
+#   Decimus's name, and $J never picked: #87), and a bad code gives <@@@>
 # - act "smiles": Decimus smiles, and the herald smiles back
-# - give "all": Decimus's banner, a light, with its values, vnum and name checked; bribe "10": ten silver or more
+# - give "all": Decimus's banner, a light, with its values, vnum and name checked, and exists $o; bribe "10": ten
+#   silver or more
 # - give 3001: a bottle of beer, by vnum, to the doorman
 # - exit north: the doorman stops Decimus; exall east: and east too, though there's no way east
-# - codes again with Heroic and Smokegod there: $r picks one at random each time, and $R still says Decimus
+# - codes again with Heroic and Smokegod there: $r picks one at random each time, and $R names the same one
 @place mobprog.are mobprog.are
 @place area-mobprog.lst area.lst
 @connect god
