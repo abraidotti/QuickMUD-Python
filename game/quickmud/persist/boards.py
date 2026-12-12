@@ -14,7 +14,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from quickmud.core import log
-from quickmud.core.errors import CWouldCrash
 from quickmud.core.log import bug
 from quickmud.core.strings import atoi, lower, smash_tilde, str_cmp
 from quickmud.data import constants as C
@@ -136,11 +135,8 @@ def find_note(game, ch, board: int, num: int) -> Note | None:
             break
     else:
         p = None
-    if count == num:
-        if p is None:  # an empty board and num 0: the C calls is_note_to with NULL
-            raise CWouldCrash("board.c find_note: note 0 of an empty board (is_note_to reads a NULL note)")
-        if is_note_to(ch, p):
-            return p
+    if p is not None and count == num and is_note_to(ch, p):  # an empty board and num 0: no note
+        return p
     return None
 
 
@@ -157,8 +153,9 @@ def show_note_to_char(ch, note: Note, num: int) -> None:
     """"Show one not to a character"."""
     # "Ugly colors ?"
     printf_to_char(ch, "[{W%4d{x] {Y%s{x: {g%s{x\n\r{YDate{x:  %s\n\r{YTo{x:    %s\n\r"
-                       "{g==========================================================================={x\n\r%s\n\r",
-                   num, _s(note.sender), _s(note.subject), _s(note.date), _s(note.to_list), _s(note.text))
+                       "{g==========================================================================={x\n\r",
+                   num, _s(note.sender), _s(note.subject), _s(note.date), _s(note.to_list))
+    send_to_char(_s(note.text) + "\n\r", ch)  # not through printf_to_char's buffer: a note can be longer
 
 
 # C: board.c save_notes
@@ -305,7 +302,7 @@ def do_nwrite(ch, argument: str) -> None:
         ch.desc.connected = C.CON_NOTE_TO  # "nanny takes over from here"
     else:  # "we are continuing, print out all the fields and the note so far"
         printf_to_char(ch, "{YTo{x:      %s\n\r{YExpires{x: %s\n\r{YSubject{x: %s\n\r", _s(pc.in_progress.to_list),
-                       log.ctime(pc.in_progress.expire), _s(pc.in_progress.subject))
+                       log.ctime(pc.in_progress.expire)[:-1], _s(pc.in_progress.subject))
         send_to_char("{GYour note so far:{x\n\r", ch)
         send_to_char(pc.in_progress.text, ch)
         send_to_char("\n\rEnter text. Type {W~{x or {WEND{x on an empty line to end note.\n\r"
@@ -322,7 +319,12 @@ def do_nread(ch, argument: str) -> None:
     pc = ch.pcdata
     bn = board_number(pc.board)
     if str_cmp(argument, "again"):  # "read last note again"
-        pass  # sic: the C's branch is empty, so this says nothing (#64)
+        notes = game.notes[pc.board]
+        count = next((k for k, p in enumerate(notes, start=1) if p is pc.last_read), 0)
+        if count == 0 or not is_note_to(ch, pc.last_read):
+            send_to_char("No such note.\n\r", ch)
+        else:
+            show_note_to_char(ch, pc.last_read, count)
     elif is_number(argument):
         number = atoi(argument)
         count = 0
@@ -337,11 +339,13 @@ def do_nread(ch, argument: str) -> None:
             send_to_char("No such note.\n\r", ch)
         else:
             show_note_to_char(ch, p, count)
+            pc.last_read = p
             pc.last_note[bn] = max(pc.last_note[bn], p.date_stamp)
     else:  # "just next one"
         for count, p in enumerate(game.notes[pc.board], start=1):
             if p.date_stamp > pc.last_note[bn] and is_note_to(ch, p):
                 show_note_to_char(ch, p, count)
+                pc.last_read = p
                 # "Advance if new note is newer than the currently newest for that char"
                 pc.last_note[bn] = max(pc.last_note[bn], p.date_stamp)
                 return
@@ -405,7 +409,7 @@ def do_ncatchup(ch, argument: str) -> None:
         send_to_char("Alas, there are no notes in that board.\n\r", ch)
     else:
         ch.pcdata.last_note[board_number(ch.pcdata.board)] = notes[-1].date_stamp
-        send_to_char("All mesages skipped.\n\r", ch)  # sic: "mesages" (#64)
+        send_to_char("All messages skipped.\n\r", ch)
 
 
 # C: board.c do_note
@@ -458,7 +462,7 @@ def do_board(ch, argument: str) -> None:
                                "{G" if unread else "{g", unread, b.long_name)
                 count += 1
         board = BOARDS[ch.pcdata.board]
-        printf_to_char(ch, "\n\rYou current board is {W%s{x.\n\r", board.short_name)
+        printf_to_char(ch, "\n\rYour current board is {W%s{x.\n\r", board.short_name)
         if board.read_level > get_trust(ch):  # "Inform of rights"
             send_to_char("You cannot read nor write notes on this board.\n\r", ch)
         elif board.write_level > get_trust(ch):
@@ -528,9 +532,7 @@ def handle_con_note_to(d, argument: str) -> None:
             note.to_list = buf
     elif board.force_type == C.DEF_INCLUDE:  # "forced default"
         if not is_full_name(board.names, buf):
-            buf = buf + " " + board.names
-            if len(buf) >= C.MAX_INPUT_LENGTH:
-                raise CWouldCrash("board.c handle_con_note_to: the recipients overflow buf[MAX_INPUT_LENGTH]")
+            buf = buf + " " + board.names  # in a buffer big enough for both
             note.to_list = buf
             printf_to_desc(d, "\n\rYou did not specify %s as recipient, so it was automatically added.\n\r"
                               "{YNew To{x :  %s\n\r", board.names, note.to_list)
@@ -560,8 +562,8 @@ def handle_con_note_subject(d, argument: str) -> None:
         write_to_buffer(d, "Please find a meaningful subject!\n\r")
         printf_to_desc(d, "{YSubject{x: ")
     elif len(buf) > 60:
-        # sic: "You're note", and no prompt again (#64)
-        write_to_buffer(d, "No, no. This is just the Subject. You're note writing the note yet. Twit.\n\r")
+        write_to_buffer(d, "No, no. This is just the Subject. You're not writing the note yet. Twit.\n\r")
+        printf_to_desc(d, "{YSubject{x: ")
     else:  # "advance to next stage"
         ch.pcdata.in_progress.subject = buf
         if is_immortal(ch):  # "immortals get to choose number of expire days"

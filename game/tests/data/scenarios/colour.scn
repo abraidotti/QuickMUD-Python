@@ -1,5 +1,5 @@
 # colour: turning it off and on, setting one field to each colour word (cut short too, and empty), beep and nobeep,
-# the bad words, default, and all with each colour, red among them. Decimus (10) and Quintus (25) are in the
+# the bad words, default, and all with each colour, red and hi-red among them (all had neither, #51). Decimus (10) and Quintus (25) are in the
 # temple (3001), both with colour turned on (the fixtures have it off). Decimus says something after a change, so
 # Quintus shows the default say colours and Decimus his own. The saved file has the settings.
 @connect dec
@@ -51,7 +51,7 @@ colour all
 colour all red
 colour all r
 colour all hi-red
-gossip all hi-red but gossip's text, one of the five all skips
+gossip all hi-red, gossip's text too (all skipped it and four others, #51)
 colour all green
 colour all purple
 colour all grey

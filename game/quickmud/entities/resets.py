@@ -145,6 +145,7 @@ def reset_room(game: Game, room: Room | None) -> None:
             prev = index.get_room_index(room.vnum - 1)  # pet shop mobiles get ACT_PET
             if prev is not None and prev.room_flags & C.ROOM_PET_SHOP:
                 mob.act |= C.ACT_PET
+            mob.zone = room.area  # "set area", as stock's reset_room does
             char_to_room(mob, room)
             last_mob = mob
             level = _urange(0, mob.level - 2, C.LEVEL_HERO - 1)

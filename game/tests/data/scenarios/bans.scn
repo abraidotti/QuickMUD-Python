@@ -5,7 +5,7 @@
 # init_descriptor, which the scenario drivers don't run). Smokegod (60) lists, refuses, lifts and adds bans; ban.txt is
 # rewritten with the permanent ones, and removed when none are left. Then each kind of ban is tried on its own, and
 # lifted: "scenario" for newbies keeps Freshling out (a ban with no * never matched, so it let them in, #65); *nario for
-# newbies keeps Greenhorn out (neither is told why: the message goes to no connection, #65); *cenari* for permit keeps
+# newbies keeps Greenhorn out (both are told why: the message went to no connection, #65); *cenari* for permit keeps
 # Decimus out (the host was tested inside the ban's name, the wrong way round, so it let him in, #65); scenar* for
 # permit keeps Quintus out; and *bigscenarios*, which "scenario" isn't inside, lets Seer through to the password prompt
 # (it kept him out). Then scenar* is banned twice, the second replacing the first, and lifted.

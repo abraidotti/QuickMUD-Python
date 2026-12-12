@@ -1769,7 +1769,7 @@ def do_mset(ch, argument: str) -> None:
     if victim is None:
         send_to_char("They aren't here.\n\r", ch)
         return
-    # "clear zones for mobs": victim->zone = NULL. Nothing in the C ever sets a zone, so there's nothing to clear.
+    victim.zone = None  # "clear zones for mobs"
     value = atoi(arg3) if is_number(arg3) else -1  # "Snarf the value (which need not be numeric)."
 
     # "Set something."
@@ -1897,7 +1897,7 @@ def do_mset(ch, argument: str) -> None:
             send_to_char("Value must be between 0 and 999.\n\r", ch)
             return
         victim.played = value * 3600
-        printf_to_char(ch, "%s's hours set to %d.", victim.name, value)  # sic: no "\n\r" (#71)
+        printf_to_char(ch, "%s's hours set to %d.\n\r", victim.name, value)
         return
     do_mset(ch, "")  # "Generate usage message."
 
@@ -1935,7 +1935,7 @@ def do_string(ch, argument: str) -> None:
         if victim is None:
             send_to_char("They aren't here.\n\r", ch)
             return
-        # "clear zone for mobs": nothing sets one (see do_mset)
+        victim.zone = None  # "clear zone for mobs"
         # "string something"
         if str_prefix(arg2, "name"):
             if not victim.is_npc:

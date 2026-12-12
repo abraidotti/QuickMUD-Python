@@ -19,7 +19,6 @@ from __future__ import annotations
 
 from quickmud.commands.interp import one_argument
 from quickmud.core.cint import c_div, int32, sh_int
-from quickmud.core.errors import CWouldCrash
 from quickmud.core.log import bug
 from quickmud.core.rng import number_range
 from quickmud.data import constants as C
@@ -87,26 +86,19 @@ def old_obj_index(o: OldObj, area: Area) -> ObjIndex:
         extra_descr=[ExtraDescr(_s(e.keywords), _s(e.description)) for e in o.extra_descr], new_format=False)
 
 
-def _divide(a: int, b: int, where: str) -> int:
-    """a / b, where b can come out 0 for a negative level: the C divides by zero (SIGFPE)."""
-    if b == 0:
-        raise CWouldCrash(f"db2.c {where}: divides by zero (a level below 0 makes the dice count 0)")
-    return c_div(a, b)
-
-
 # C: db2.c convert_mobile
 def convert_mobile(p: MobIndex | None) -> None:
     """Hit, mana and damage dice, armour, wealth and the rest made up from the level (load_old_mob calls it). The
     damage type is a random draw, so the boot draws once for each old-format mob, in load order."""
     if p is None or p.new_format:
         return
-    level = p.level
+    level = max(0, p.level)  # below 0, the damage dice's count comes out 0 and the C divides by it (#110)
     p.act |= C.ACT_WARRIOR
 
     # "Calculate hit dice. Gives close to the hitpoints of old format mobs created with create_mobile() (db.c)"
     type_ = c_div(int32(level * level * 27), 40)
     number = min(c_div(type_, 40) + 1, 10)  # "how do they get 11 ???"
-    type_ = max(2, _divide(type_, number, "convert_mobile"))
+    type_ = max(2, c_div(type_, number))
     bonus = int32(level * (8 + level)) * .9 - int32(number * type_)  # UMAX (0, ...) on a double, then an int
     bonus = int(bonus) if bonus > 0 else 0
     p.hit = (sh_int(number), sh_int(type_), sh_int(bonus))
@@ -115,7 +107,7 @@ def convert_mobile(p: MobIndex | None) -> None:
     # "Calculate dam dice. Gives close to the damage of old format mobs in damage() (fight.c)"
     type_ = c_div(level * 7, 4)
     number = min(c_div(type_, 8) + 1, 5)
-    type_ = max(2, _divide(type_, number, "convert_mobile"))
+    type_ = max(2, c_div(type_, number))
     bonus = max(0, c_div(level * 9, 4) - number * type_)
     p.damage = (sh_int(number), sh_int(type_), sh_int(bonus))
 
@@ -135,19 +127,20 @@ _SHOP_FLOOR = {C.ITEM_PILL: 5, C.ITEM_POTION: 5, C.ITEM_SCROLL: 10, C.ITEM_ARMOR
 def convert_objects(index: Index, top) -> None:
     """Each old-format object's level, from the mob or container its resets put it with, then convert_object on
     each. ``top`` is the game's counts (newobjs is top.objects_new). "This function is not pretty.. Sorry about
-    that :)" (Hugin): the last mob seen carries over from room to room and area to area, as in the C.
+    that :)" (Hugin). Each room starts with no mob, as stock's reset_room does (#110): an 'O' reset with no 'M' before
+    it in its room sets no level.
 
     Most of its bug() lines can't happen: fix_exits has already stopped the boot on a reset whose arg1 isn't there,
     and a 'G' or 'E' reset always follows an 'M' (load_resets puts it in that mob's room). A 'P' reset's container
-    (arg3) isn't checked, and an 'O' before any 'M' has no mob."""
+    (arg3) isn't checked."""
     if top.objects_new == top.objects:
         return  # "all objects in new format"
-    mob = None
     for area in index.areas:
         for vnum in range(area.min_vnum, area.max_vnum + 1):
             room = index.get_room_index(vnum)
             if room is None:
                 continue
+            mob = None
             for rs in room.resets:
                 cmd = rs.command
                 if cmd == "M":
@@ -161,7 +154,7 @@ def convert_objects(index: Index, top) -> None:
                     elif obj.new_format:
                         pass
                     elif mob is None:
-                        bug("Convert_objects: 'O': No mob reset yet.", 0)
+                        pass  # no mob before it in its room: 0, as old objects load, unless another reset set one
                     else:
                         obj.level = sh_int(mob.level - 2 if obj.level < 1 else min(obj.level, mob.level - 2))
                 elif cmd == "P":
@@ -207,8 +200,8 @@ def convert_object(p: ObjIndex | None, top) -> None:
     """An old-format object's cost and values made up from its level (convert_objects calls it)."""
     if p is None or p.new_format:
         return
-    level = p.level
     p.level = sh_int(max(0, p.level))  # "just to be sure"
+    level = p.level  # after the clamp, so a weapon's dice count isn't 0 (#110)
     p.cost = int32(10 * level)
     t = p.item_type
     v = p.value
@@ -220,7 +213,7 @@ def convert_object(p: ObjIndex | None, top) -> None:
         # the dice one_hit (fight.c) would roll, a little wider: 1d8 at level 1 up to 5d11 at 50
         number = min(c_div(level, 4) + 1, 5)
         v[1] = number
-        v[2] = _divide(level + 7, number, "convert_object")
+        v[2] = c_div(level + 7, number)
     elif t == C.ITEM_ARMOR:
         v[0] = c_div(level, 5) + 3
         v[1] = v[0]
@@ -228,6 +221,6 @@ def convert_object(p: ObjIndex | None, top) -> None:
     elif t == C.ITEM_MONEY:
         v[0] = p.cost
     else:
-        bug("Obj_convert: vnum %d bad type.", p.item_type)  # the C prints the type, not the vnum
+        bug("Obj_convert: vnum %d bad type.", p.vnum)
     p.new_format = True
     top.objects_new += 1

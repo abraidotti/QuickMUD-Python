@@ -2,9 +2,9 @@
 # Smokegod (60, an immortal, so it chooses when a note expires). The boards start empty. General must include "all"
 # (it's added), Ideas defaults to "all" on an empty line, Personal must not include "all", and only immortals post on
 # Announce. Then the notes in progress. A tell to someone writing one. A second login as a character who's writing a
-# note closes the writer's connection, as a "double newbie", and says "Illegal name" (#66); the character is left
-# link-dead with its note, so logging in again reconnects it. So Quintus continues its note; Decimus, with no text
-# yet, has its note cancelled; and Smokegod quits with a note in progress. Before that, Decimus, Quintus and Smokegod
+# note finds it playing and asks whether to connect anyway, as for anyone playing (stock closed the writer's
+# connection as a "double newbie" and said "Illegal name": #66); yes takes the character over, note and all. So
+# Quintus continues its note; Decimus, with no text yet, has its note cancelled; and Smokegod quits with a note in progress. Before that, Decimus, Quintus and Smokegod
 # post notes one pulse apart, so two fall in the same second, and the second one's stamp is the first's plus one.
 @connect dec
 Decimus
@@ -92,8 +92,8 @@ first line
 tell quintus are you busy?
 @connect quin2
 Quintus
-Quintus
 psswrd
+y
 @return
 board 2
 note write
@@ -105,8 +105,8 @@ note list
 note write
 @connect dec2
 Decimus
-Decimus
 psswrd
+y
 @return
 note write
 Quintus
@@ -140,7 +140,7 @@ note list
 note write
 @connect god2
 Smokegod
-Smokegod
 smoke123
+y
 @return
 quit

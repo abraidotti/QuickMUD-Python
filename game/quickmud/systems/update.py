@@ -334,7 +334,8 @@ def char_update(game) -> None:
     from quickmud.commands.comm import do_quit
     from quickmud.core.log import bug
     from quickmud.entities.handler import (affect_find, affect_join, affect_remove, char_from_room, char_to_room,
-                                        extract_obj, get_eq_char, is_affected, is_affected_by, is_immortal)
+                                        extract_char, extract_obj, get_eq_char, is_affected, is_affected_by,
+                                        is_immortal)
     from quickmud.persist.player import save_char_obj
     from quickmud.systems.fight import _char_list_from, damage, stop_fighting, update_pos
     from quickmud.systems.magic import saves_spell
@@ -351,7 +352,12 @@ def char_update(game) -> None:
             ch_quit = ch
 
         if ch.position >= C.POS_STUNNED:
-            # "check to see if we need to go home": only a mob with a zone, and nothing in the C sets one (#85)
+            # "check to see if we need to go home"
+            if (ch.is_npc and ch.zone is not None and ch.zone is not ch.in_room.area and ch.desc is None
+                    and ch.fighting is None and not is_affected(ch, C.AFF_CHARM) and number_percent() < 5):
+                act("$n wanders on home.", ch, None, None, C.TO_ROOM)
+                extract_char(game, ch, True)
+                continue
             if ch.hit < ch.max_hit:
                 ch.hit = sh_int(ch.hit + hit_gain(ch))
             else:

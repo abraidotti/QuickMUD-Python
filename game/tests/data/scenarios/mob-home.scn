@@ -1,0 +1,25 @@
+# A mob that strays out of its home area wanders on home (update.c char_update): each tick, a mob with a home zone,
+# out of it, with no connection, not fighting and not charmed, goes back with a 5% chance ("$n wanders on home.").
+# Nothing set the zone, as QuickMUD's resets dropped stock's pMob->zone = pRoom->area, so no mob ever went (#85).
+# Only char_update runs. Smokegod (60) transfers Hassan (3011, reset in the temple) and the baker, the grocer and
+# the weaponsmith (all reset in Midgaard) to Haon Dor (6000), and makes a second Hassan there, which has no home.
+# set char, string and flag clear a mob's zone, so the baker, grocer and weaponsmith, each changed by one, stay;
+# the Hassan made by hand stays too. The reset Hassan goes home.
+@updates char
+@connect god
+Smokegod
+smoke123
+@return
+@return
+goto 6000
+transfer hassan
+transfer baker
+transfer grocer
+transfer weaponsmith
+@mob 3011 6000
+set char baker align 0
+string char grocer short the grocer
+flag mob weaponsmith act + sentinel
+look
+@pulse until 30000 wanders on home
+look

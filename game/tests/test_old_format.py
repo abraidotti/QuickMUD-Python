@@ -12,6 +12,7 @@ Tom Madsen and Katja Nyboe; Merc (c) 1992-93 Michael Chastain, Michael Quan and 
 Licence terms: README.md#licence-terms and doc/.
 """
 
+import shutil
 import tempfile
 import unittest
 from dataclasses import replace
@@ -77,26 +78,39 @@ class Boot(unittest.TestCase):
         self.assertEqual((t.mobs, t.mobs_new, t.objects, t.objects_new), (5, 5, 15, 15))
 
     def test_the_boot_logs_what_the_c_logs(self):
-        # loaded alone, the first 'O' reset has no mob before it (old-format.scn loads it first for the same line)
+        # the old gem (31011) logs its vnum, not its type (#110)
         bugs = [x for x in self.lines if x.startswith("[*****]")]
-        self.assertEqual(bugs, ["[*****] BUG: Convert_objects: 'O': No mob reset yet.",
-                                "[*****] BUG: Convert_objects: 'P': bad vnum 31098.",
-                                "[*****] BUG: Obj_convert: vnum 32 bad type.",
+        self.assertEqual(bugs, ["[*****] BUG: Convert_objects: 'P': bad vnum 31098.",
+                                "[*****] BUG: Obj_convert: vnum 31011 bad type.",
                                 "[*****] BUG: Reset_room: 'P': bad vnum 31098."])
 
     def test_the_index_needs_the_old_format_builders(self):
         with self.assertRaisesRegex(ValueError, "old-format"):
             build_index(self.world)
 
-    def test_a_negative_level_divides_by_zero(self):
-        # convert_object: UMIN (level / 4 + 1, 5) is 0 for levels -4 to -7, and the C divides by it (SIGFPE)
+    def test_a_negative_level_converts_as_level_0(self):
+        # the C divides by zero here (#110): convert_object's dice count is 0 for levels -4 to -7, and
+        # convert_mobile's damage dice count for levels -5 to -9
         p = replace(self.game.index.objs[31000], new_format=False, level=-5, value=[0, 0, 0, 3, 0])
-        with self.assertRaises(CWouldCrash):
-            oldformat.convert_object(p, replace(self.game.top))
-        # convert_mobile: the damage dice's number is 0 for levels -5 to -9 (level * 7 / 4 / 8 + 1)
+        oldformat.convert_object(p, replace(self.game.top))
+        self.assertEqual((p.level, p.cost, p.value[1], p.value[2]), (0, 0, 1, 7))
         m = replace(self.game.index.mobs[31000], new_format=False, level=-6)
-        with self.assertRaises(CWouldCrash):
-            oldformat.convert_mobile(m)
+        oldformat.convert_mobile(m)
+        self.assertEqual((m.hit, m.mana, m.damage), ((1, 2, 0), (0, 10, 100), (1, 2, 0)))
+
+    def test_an_o_reset_with_no_mob_in_its_room_gets_level_0(self):
+        # the bone (31014) is the first reset of its room: level 0 with no bug line, even loaded after the stock
+        # areas, whose last mob the C gave it (#110)
+        with tempfile.TemporaryDirectory() as d:
+            area = Path(d, "area")
+            shutil.copytree(REPO / "area", area)
+            lst = (area / "area.lst").read_text()
+            (area / "area.lst").write_text(lst.replace("$", "oldformat.are\n$", 1))
+            (area / "oldformat.are").write_bytes(FIXTURE.read_bytes())
+            with log.capture() as lines:
+                game = boot_db(area, 1763400000, {"QUICKMUD_SEED": "1"})
+        self.assertEqual(game.index.objs[31014].level, 0)
+        self.assertNotIn("[*****] BUG: Convert_objects: 'O': No mob reset yet.", lines)
 
     def test_convert_object_skips_what_is_new_or_missing(self):
         top = replace(self.game.top)

@@ -3,5 +3,5 @@
 [*****] BUG: Fix_exits: 8705:4 -> 8706:5 -> 8708.
 [*****] BUG: Fix_exits: 8717:2 -> 8719:0 -> 8718.
 [*****] BUG: Convert_objects: 'P': bad vnum 31098.
-[*****] BUG: Obj_convert: vnum 32 bad type.
+[*****] BUG: Obj_convert: vnum 31011 bad type.
 [*****] BUG: Reset_room: 'P': bad vnum 31098.

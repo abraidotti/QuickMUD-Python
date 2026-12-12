@@ -47,7 +47,7 @@ def _char_list_from(chars: list, i: int):
     a freed character's next is recycle.c's free list. Every character on that list has no fight and no room
     (extract_char stops its fights and takes it from its room; one freed without being extracted never fought), so
     each loop that walks this way does nothing more with them, and it ends: the characters after the freed one get
-    nothing this time round (sic, #75).
+    nothing this time round (sic: violence_update did this too, #75).
     """
     snap = list(chars)
     while i < len(snap):
@@ -101,7 +101,9 @@ def violence_update(game) -> None:
     from quickmud.entities.handler import is_awake
     from quickmud.systems.mobprog import has_trigger, mp_hprct_trigger, mp_percent_trigger
 
-    for ch in _char_list_from(game.char_list, 0):
+    for ch in list(game.char_list):  # a copy: one freed in a round is skipped, and the rest still fight (#75)
+        if not ch.valid:
+            continue
         victim = ch.fighting
         if victim is None or ch.in_room is None:
             continue

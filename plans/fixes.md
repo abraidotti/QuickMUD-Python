@@ -20,7 +20,7 @@ Each PR saves again the goldens it changes (`port scenarios --save --only NAME`)
 - [x] **2. Stock: crashes and ticks**
 - [x] **3. Stock: bans and immortal commands**
 - [x] **4. Stock: combat, spells and specials**
-- [ ] **5. Add-ons, small** (about 25 items)
+- [x] **5. Add-ons, small** (about 25 items)
 - [ ] **6. Mob programs**
 - [ ] **7. OLC** (about 50 items): an issue with options comes first, because it has design decisions, such as
   builder security 0 and #102's two items that are in stock ROM but can't happen there the same way.

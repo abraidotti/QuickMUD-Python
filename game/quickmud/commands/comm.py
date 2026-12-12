@@ -9,7 +9,7 @@ Tom Madsen and Katja Nyboe; Merc (c) 1992-93 Michael Chastain, Michael Quan and 
 from __future__ import annotations
 
 from quickmud.commands.interp import one_argument
-from quickmud.core.errors import CWouldCrash, NotPorted
+from quickmud.core.errors import NotPorted
 from quickmud.core.log import bug, log_string
 from quickmud.core.strings import atoi, str_cmp, upper
 from quickmud.data import constants as C
@@ -347,10 +347,7 @@ def do_tell(ch, argument: str) -> None:
         act("$E is AFK, but your tell will go through when $E returns.", ch, None, victim, C.TO_CHAR)
         _keep_tell(ch, victim, argument)
         return
-    if victim.desc is None:
-        raise CWouldCrash("act_comm.c do_tell: a tell to a mob reads its connection's state, and a mob has no "
-                          "connection (NULL dereference) (#49)")
-    if C.CON_NOTE_TO <= victim.desc.connected <= C.CON_NOTE_FINISH:
+    if victim.desc is not None and C.CON_NOTE_TO <= victim.desc.connected <= C.CON_NOTE_FINISH:
         act("$E is writing a note, but your tell will go through when $E returns.", ch, None, victim, C.TO_CHAR)
         _keep_tell(ch, victim, argument)
         return

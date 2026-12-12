@@ -29,7 +29,7 @@ _FIELDS = (("act", "act", F.ACT_FLAGS, "npc", "Use plr for PCs.\n\r"),
 def do_flag(ch, argument: str) -> None:
     """flag mob|char <name> <field> [+|-|=] <flags>. The sign is the first character of the fourth word, and that
     whole word is taken away: "+ holylight" adds it, "+holylight" leaves nothing to add. It says nothing when it
-    works. (The C also clears victim->zone, which nothing ever sets.)"""
+    works. It also clears victim->zone, so a mob it changes no longer wanders home."""
     from quickmud.entities import game as game_module
     from quickmud.entities.handler import get_char_world
     from quickmud.world.lookup import flag_lookup
@@ -73,6 +73,7 @@ def do_flag(ch, argument: str) -> None:
         send_to_char("That's not an acceptable flag.\n\r", ch)
         return
     old = getattr(victim, field)
+    victim.zone = None
     new = 0 if kind == "=" else old
     marked = 0
     while True:  # "mark the words"

@@ -10,7 +10,7 @@ step 3 "psswrd"
 out dec "\n\r\xff\xfc\x01* You are responsible for knowing the rules (type 'rules').  Ignorance of \n\r  the rules is no excuse.\n\r* Important commands: help, commands, news, notes\n\r* Use the delete command to erase unwanted characters\n\r  \n\r[Hit Return to continue]\n\r"
 rng 51895 7f5599b5
 step 4 "@return"
-out dec "\n\rWelcome to QuickMUD-Python.  Please don't feed the mobiles!\n\rThe Temple Of Mota\n\r  You are in the southern end of the temple hall in the Temple of Mota.\n\rThe temple has been constructed from giant marble blocks, eternal in\n\rappearance, and most of the walls are covered by ancient wall paintings\n\rpicturing gods, giants and peasants.\n\r   Large steps lead down through the grand temple gate, descending the huge\n\rmound upon which the temple is built and ends on the temple square below.\n\r   Equally large steps lead UP through a small door into the ENTRANCE to MUD \n\rSCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.\n\rHassan is here, waiting to dispense some justice.\n\r\nNum          Name Unread Description\n\r==== ============ ====== =============================\n\r( 1)      General [   0] General discussion\n\r( 2)        Ideas [   0] Suggestion for improvement\n\r( 3)     Announce [   0] Announcements from Immortals\n\r( 4)         Bugs [   0] Typos, bugs, errors\n\r( 5)     Personal [   0] Personal messages\n\r\n\rYou current board is General.\n\rYou can both read and write on this board.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out dec "\n\rWelcome to QuickMUD-Python.  Please don't feed the mobiles!\n\rThe Temple Of Mota\n\r  You are in the southern end of the temple hall in the Temple of Mota.\n\rThe temple has been constructed from giant marble blocks, eternal in\n\rappearance, and most of the walls are covered by ancient wall paintings\n\rpicturing gods, giants and peasants.\n\r   Large steps lead down through the grand temple gate, descending the huge\n\rmound upon which the temple is built and ends on the temple square below.\n\r   Equally large steps lead UP through a small door into the ENTRANCE to MUD \n\rSCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.\n\rHassan is here, waiting to dispense some justice.\n\r\nNum          Name Unread Description\n\r==== ============ ====== =============================\n\r( 1)      General [   0] General discussion\n\r( 2)        Ideas [   0] Suggestion for improvement\n\r( 3)     Announce [   0] Announcements from Immortals\n\r( 4)         Bugs [   0] Typos, bugs, errors\n\r( 5)     Personal [   0] Personal messages\n\r\n\rYour current board is General.\n\rYou can both read and write on this board.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
 step 5 "@connect quin"
 rng 51895 7f5599b5
@@ -22,7 +22,7 @@ out quin "\n\r\xff\xfc\x01* You are responsible for knowing the rules (type 'rul
 rng 51895 7f5599b5
 step 8 "@return"
 out dec "\n\rQuintus has entered the game.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out quin "\n\rWelcome to QuickMUD-Python.  Please don't feed the mobiles!\n\rThe Temple Of Mota\n\r  You are in the southern end of the temple hall in the Temple of Mota.\n\rThe temple has been constructed from giant marble blocks, eternal in\n\rappearance, and most of the walls are covered by ancient wall paintings\n\rpicturing gods, giants and peasants.\n\r   Large steps lead down through the grand temple gate, descending the huge\n\rmound upon which the temple is built and ends on the temple square below.\n\r   Equally large steps lead UP through a small door into the ENTRANCE to MUD \n\rSCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.\n\rDecimus the Recruit is here.\n\rHassan is here, waiting to dispense some justice.\n\r\nNum          Name Unread Description\n\r==== ============ ====== =============================\n\r( 1)      General [   0] General discussion\n\r( 2)        Ideas [   0] Suggestion for improvement\n\r( 3)     Announce [   0] Announcements from Immortals\n\r( 4)         Bugs [   0] Typos, bugs, errors\n\r( 5)     Personal [   0] Personal messages\n\r\n\rYou current board is General.\n\rYou can both read and write on this board.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out quin "\n\rWelcome to QuickMUD-Python.  Please don't feed the mobiles!\n\rThe Temple Of Mota\n\r  You are in the southern end of the temple hall in the Temple of Mota.\n\rThe temple has been constructed from giant marble blocks, eternal in\n\rappearance, and most of the walls are covered by ancient wall paintings\n\rpicturing gods, giants and peasants.\n\r   Large steps lead down through the grand temple gate, descending the huge\n\rmound upon which the temple is built and ends on the temple square below.\n\r   Equally large steps lead UP through a small door into the ENTRANCE to MUD \n\rSCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.\n\rDecimus the Recruit is here.\n\rHassan is here, waiting to dispense some justice.\n\r\nNum          Name Unread Description\n\r==== ============ ====== =============================\n\r( 1)      General [   0] General discussion\n\r( 2)        Ideas [   0] Suggestion for improvement\n\r( 3)     Announce [   0] Announcements from Immortals\n\r( 4)         Bugs [   0] Typos, bugs, errors\n\r( 5)     Personal [   0] Personal messages\n\r\n\rYour current board is General.\n\rYou can both read and write on this board.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
 step 9 "@connect god"
 rng 51895 7f5599b5
@@ -38,7 +38,7 @@ rng 51895 7f5599b5
 step 13 "@return"
 out dec "\n\rSmokegod has entered the game.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 out quin "\n\rSmokegod has entered the game.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out god "\n\rWelcome to QuickMUD-Python.  Please don't feed the mobiles!\n\rThe Temple Of Mota\n\r  You are in the southern end of the temple hall in the Temple of Mota.\n\rThe temple has been constructed from giant marble blocks, eternal in\n\rappearance, and most of the walls are covered by ancient wall paintings\n\rpicturing gods, giants and peasants.\n\r   Large steps lead down through the grand temple gate, descending the huge\n\rmound upon which the temple is built and ends on the temple square below.\n\r   Equally large steps lead UP through a small door into the ENTRANCE to MUD \n\rSCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.\n\rQuintus the Recruit is here.\n\rDecimus the Recruit is here.\n\rHassan is here, waiting to dispense some justice.\n\r\nNum          Name Unread Description\n\r==== ============ ====== =============================\n\r( 1)      General [   0] General discussion\n\r( 2)        Ideas [   0] Suggestion for improvement\n\r( 3)     Announce [   0] Announcements from Immortals\n\r( 4)         Bugs [   0] Typos, bugs, errors\n\r( 5)     Personal [   0] Personal messages\n\r\n\rYou current board is General.\n\rYou can both read and write on this board.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out god "\n\rWelcome to QuickMUD-Python.  Please don't feed the mobiles!\n\rThe Temple Of Mota\n\r  You are in the southern end of the temple hall in the Temple of Mota.\n\rThe temple has been constructed from giant marble blocks, eternal in\n\rappearance, and most of the walls are covered by ancient wall paintings\n\rpicturing gods, giants and peasants.\n\r   Large steps lead down through the grand temple gate, descending the huge\n\rmound upon which the temple is built and ends on the temple square below.\n\r   Equally large steps lead UP through a small door into the ENTRANCE to MUD \n\rSCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.\n\rQuintus the Recruit is here.\n\rDecimus the Recruit is here.\n\rHassan is here, waiting to dispense some justice.\n\r\nNum          Name Unread Description\n\r==== ============ ====== =============================\n\r( 1)      General [   0] General discussion\n\r( 2)        Ideas [   0] Suggestion for improvement\n\r( 3)     Announce [   0] Announcements from Immortals\n\r( 4)         Bugs [   0] Typos, bugs, errors\n\r( 5)     Personal [   0] Personal messages\n\r\n\rYour current board is General.\n\rYou can both read and write on this board.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 51895 7f5599b5
 step 14 "@as dec"
 rng 51895 7f5599b5
@@ -54,7 +54,7 @@ step 17 "@return"
 out dec "Please find a meaningful subject!\n\rSubject: "
 rng 51895 7f5599b5
 step 18 "This subject line is far too long to be accepted by the board, at 61."
-out dec "No, no. This is just the Subject. You're note writing the note yet. Twit.\n\r"
+out dec "No, no. This is just the Subject. You're not writing the note yet. Twit.\n\rSubject: "
 rng 51895 7f5599b5
 step 19 "Hello there"
 out dec "This note will expire Mon Dec  8 17:20:03 2025\n\r\n\rEnter text. Type ~ or END on an empty line to end note.\n\r=======================================================\n\r"
@@ -92,7 +92,7 @@ rng 51895 7f5599b5
 step 30 "@as quin"
 rng 51895 7f5599b5
 step 31 "board"
-out quin "Num          Name Unread Description\n\r==== ============ ====== =============================\n\r( 1)      General [   1] General discussion\n\r( 2)        Ideas [   0] Suggestion for improvement\n\r( 3)     Announce [   0] Announcements from Immortals\n\r( 4)         Bugs [   0] Typos, bugs, errors\n\r( 5)     Personal [   0] Personal messages\n\r\n\rYou current board is General.\n\rYou can both read and write on this board.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out quin "Num          Name Unread Description\n\r==== ============ ====== =============================\n\r( 1)      General [   1] General discussion\n\r( 2)        Ideas [   0] Suggestion for improvement\n\r( 3)     Announce [   0] Announcements from Immortals\n\r( 4)         Bugs [   0] Typos, bugs, errors\n\r( 5)     Personal [   0] Personal messages\n\r\n\rYour current board is General.\n\rYou can both read and write on this board.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
 step 32 "note list"
 out quin "Notes on this board:\n\rNum> Author        Subject\n\r  1>*Decimus      Hello there\n\r\n\r<29hp 102m 106mv> \xff\xf9"
@@ -261,18 +261,16 @@ rng 51895 7f5599b5
 step 85 "@connect quin2"
 rng 51895 7f5599b5
 step 86 "Quintus"
-out dec "Quintus has lost his link.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out quin2 "\n\r\n\rTHIS IS A MUD BASED ON.....\n\r\n\r                                ROM Version 2.4 beta\n\r\n\r               Original DikuMUD by Hans Staerfeldt, Katja Nyboe,\n\r               Tom Madsen, Michael Seifert, and Sebastian Hammer\n\r               Based on MERC 2.1 code by Hatchet, Furey, and Kahn\n\r               ROM 2.4 copyright (c) 1993-1998 Russ Taylor\n\r\n\rBy what name do you wish to be known? Password: \xff\xfb\x01"
+rng 51895 7f5599b5
+step 87 "psswrd"
+out quin2 "\n\r\xff\xfc\x01That character is already playing.\n\rDo you wish to connect anyway (Y/N)?"
+rng 51895 7f5599b5
+step 88 "y"
+out dec "\n\rQuintus has lost his link.\n\rQuintus has reconnected.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 closed quin
-out god "\n\rQuintus has lost his link.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
-out quin2 "\n\r\n\rTHIS IS A MUD BASED ON.....\n\r\n\r                                ROM Version 2.4 beta\n\r\n\r               Original DikuMUD by Hans Staerfeldt, Katja Nyboe,\n\r               Tom Madsen, Michael Seifert, and Sebastian Hammer\n\r               Based on MERC 2.1 code by Hatchet, Furey, and Kahn\n\r               ROM 2.4 copyright (c) 1993-1998 Russ Taylor\n\r\n\rBy what name do you wish to be known? Illegal name, try another.\n\rName: "
-rng 51895 7f5599b5
-step 87 "Quintus"
-out quin2 "Password: \xff\xfb\x01"
-rng 51895 7f5599b5
-step 88 "psswrd"
-out dec "\n\rQuintus has reconnected.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out god "\n\rQuintus has reconnected.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
-out quin2 "\n\r\xff\xfc\x01Reconnecting. Type replay to see missed tells.\n\rYou have a note in progress. Type NWRITE to continue it.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out god "\n\rQuintus has lost his link.\n\rQuintus has reconnected.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out quin2 "Reconnecting. Type replay to see missed tells.\n\rYou have a note in progress. Type NWRITE to continue it.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
 step 89 "@return"
 out quin2 "\n\r<29hp 102m 106mv> \xff\xf9"
@@ -283,7 +281,7 @@ rng 51895 7f5599b5
 step 91 "note write"
 out dec "\n\rQuintus starts writing a note.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 out god "\n\rQuintus starts writing a note.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
-out quin2 "You are now continuing a new note on the General board.\n\rIf you are using tintin, type #verbose to turn off alias expansion!\n\r\n\rFrom:    Quintus\n\r\n\rTo:      Decimus all\n\rExpires: Mon Dec  8 17:20:17 2025\n\n\rSubject: Interrupted\n\rYour note so far:\n\rfirst line\r\n\n\rEnter text. Type ~ or END on an empty line to end note.\n\r=======================================================\n\r"
+out quin2 "You are now continuing a new note on the General board.\n\rIf you are using tintin, type #verbose to turn off alias expansion!\n\r\n\rFrom:    Quintus\n\r\n\rTo:      Decimus all\n\rExpires: Mon Dec  8 17:20:17 2025\n\rSubject: Interrupted\n\rYour note so far:\n\rfirst line\r\n\n\rEnter text. Type ~ or END on an empty line to end note.\n\r=======================================================\n\r"
 rng 51895 7f5599b5
 step 92 "second line"
 rng 51895 7f5599b5
@@ -308,18 +306,16 @@ rng 51895 7f5599b5
 step 98 "@connect dec2"
 rng 51895 7f5599b5
 step 99 "Decimus"
+out dec2 "\n\r\n\rTHIS IS A MUD BASED ON.....\n\r\n\r                                ROM Version 2.4 beta\n\r\n\r               Original DikuMUD by Hans Staerfeldt, Katja Nyboe,\n\r               Tom Madsen, Michael Seifert, and Sebastian Hammer\n\r               Based on MERC 2.1 code by Hatchet, Furey, and Kahn\n\r               ROM 2.4 copyright (c) 1993-1998 Russ Taylor\n\r\n\rBy what name do you wish to be known? Password: \xff\xfb\x01"
+rng 51895 7f5599b5
+step 100 "psswrd"
+out dec2 "\n\r\xff\xfc\x01That character is already playing.\n\rDo you wish to connect anyway (Y/N)?"
+rng 51895 7f5599b5
+step 101 "y"
 closed dec
-out god "\n\rDecimus has lost his link.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
-out quin2 "\n\rDecimus has lost his link.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out dec2 "\n\r\n\rTHIS IS A MUD BASED ON.....\n\r\n\r                                ROM Version 2.4 beta\n\r\n\r               Original DikuMUD by Hans Staerfeldt, Katja Nyboe,\n\r               Tom Madsen, Michael Seifert, and Sebastian Hammer\n\r               Based on MERC 2.1 code by Hatchet, Furey, and Kahn\n\r               ROM 2.4 copyright (c) 1993-1998 Russ Taylor\n\r\n\rBy what name do you wish to be known? Illegal name, try another.\n\rName: "
-rng 51895 7f5599b5
-step 100 "Decimus"
-out dec2 "Password: \xff\xfb\x01"
-rng 51895 7f5599b5
-step 101 "psswrd"
-out god "\n\rDecimus has reconnected.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
-out quin2 "\n\rDecimus has reconnected.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out dec2 "\n\r\xff\xfc\x01Reconnecting. Type replay to see missed tells.\n\rYou have a note in progress. Type NWRITE to continue it.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out god "\n\rDecimus has lost his link.\n\rDecimus has reconnected.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out quin2 "\n\rDecimus has lost his link.\n\rDecimus has reconnected.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out dec2 "Reconnecting. Type replay to see missed tells.\n\rYou have a note in progress. Type NWRITE to continue it.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
 step 102 "@return"
 out dec2 "\n\r<29hp 102m 106mv> \xff\xf9"
@@ -420,18 +416,16 @@ rng 51895 7f5599b5
 step 133 "@connect god2"
 rng 51895 7f5599b5
 step 134 "Smokegod"
+out god2 "\n\r\n\rTHIS IS A MUD BASED ON.....\n\r\n\r                                ROM Version 2.4 beta\n\r\n\r               Original DikuMUD by Hans Staerfeldt, Katja Nyboe,\n\r               Tom Madsen, Michael Seifert, and Sebastian Hammer\n\r               Based on MERC 2.1 code by Hatchet, Furey, and Kahn\n\r               ROM 2.4 copyright (c) 1993-1998 Russ Taylor\n\r\n\rBy what name do you wish to be known? Password: \xff\xfb\x01"
+rng 51895 7f5599b5
+step 135 "smoke123"
+out god2 "\n\r\xff\xfc\x01That character is already playing.\n\rDo you wish to connect anyway (Y/N)?"
+rng 51895 7f5599b5
+step 136 "y"
 closed god
-out quin2 "\n\rSmokegod has lost his link.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out dec2 "\n\rSmokegod has lost his link.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out god2 "\n\r\n\rTHIS IS A MUD BASED ON.....\n\r\n\r                                ROM Version 2.4 beta\n\r\n\r               Original DikuMUD by Hans Staerfeldt, Katja Nyboe,\n\r               Tom Madsen, Michael Seifert, and Sebastian Hammer\n\r               Based on MERC 2.1 code by Hatchet, Furey, and Kahn\n\r               ROM 2.4 copyright (c) 1993-1998 Russ Taylor\n\r\n\rBy what name do you wish to be known? Illegal name, try another.\n\rName: "
-rng 51895 7f5599b5
-step 135 "Smokegod"
-out god2 "Password: \xff\xfb\x01"
-rng 51895 7f5599b5
-step 136 "smoke123"
-out quin2 "\n\rSmokegod has reconnected.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out dec2 "\n\rSmokegod has reconnected.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out god2 "\n\r\xff\xfc\x01Reconnecting. Type replay to see missed tells.\n\rYou have a note in progress. Type NWRITE to continue it.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out quin2 "\n\rSmokegod has lost his link.\n\rSmokegod has reconnected.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out dec2 "\n\rSmokegod has lost his link.\n\rSmokegod has reconnected.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out god2 "Reconnecting. Type replay to see missed tells.\n\rYou have a note in progress. Type NWRITE to continue it.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 51895 7f5599b5
 step 137 "@return"
 out god2 "\n\r<100hp 100m 100mv> \xff\xf9"
