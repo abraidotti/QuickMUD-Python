@@ -2,12 +2,12 @@
 
 QuickMUD-Python is an unofficial Python port of **QuickMUD**, a MUD (a text-based multiplayer game) derived from
 **ROM 2.4b6**. It's at parity with QuickMUD's C game: the same game, the same files, bugs included (`v1.0`). The bugs
-filed here are fixed first in stock ROM's C and in Charm (below), and then here. The C game is at the
+filed here are being fixed now, before any other work; stock ROM's bugs were fixed first in C, in `2.4b6-fixed`. The C game is at the
 [`c-final`](https://github.com/abraidotti/QuickMUD-Python/tree/c-final) tag. The tools were first developed for
 [Xania](https://github.com/mattgodbolt/xania) (see [Roadmap](#roadmap)).
 
-This repo was called Charm until #116. That name goes to a new repo: a Python port of stock ROM 2.4b6, derived from this
-one, and checked against `2.4b6-fixed`, a C archive of stock ROM with its bugs fixed.
+This repo was called Charm until #116. That name goes to another repo, once this one and `2.4b6-fixed` are finished: a
+Python port of `2.4b6-fixed` (a C archive of stock ROM 2.4b6 with its bugs fixed), derived from this one.
 
 QuickMUD-Python stands on more than thirty years of other people's work. The [lineage](#lineage) below credits them, and the
 [licence terms](#licence-terms) they set still apply to every copy of this code.
@@ -256,4 +256,4 @@ The tools are being ported from the Xania tools in stages; see [plans/tools-port
 - [plans/refactor.md](plans/refactor.md): make the code safe and testable to work on, without breaking the
   credits and licences above.
 - [plans/python-port.md](plans/python-port.md): port the game to Python, matching the C game first. Done at
-  `v1.0`. Its last section is the plan after it: `2.4b6-fixed`, then Charm, then this repo's fixes.
+  `v1.0`. Its last section is the plan after it: this repo's fixes, then `2.4b6-fixed`, then Charm.

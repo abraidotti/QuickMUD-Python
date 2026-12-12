@@ -279,24 +279,23 @@ tables. The same issue takes up refactor decision 6 (tables in C or in data file
 
 ## After cut-over: three repos
 
-The plan agreed on 2026-11-22 (#116) has three repos. The order was changed the same day: the fixes start in C, not
-here (#116's decisions 5 to 7, and #119, are superseded).
+The plan agreed on 2026-11-22 (#116) has three repos. Its order was changed twice: the same day, so that the fixes
+started in C (#116's decisions 5 to 7, and #119, are superseded), and again on 2026-12-12, so that each repo is
+finished in turn and then left alone:
 
-1. **This repo becomes QuickMUD-Python** (#116, done). It's renamed from Charm (`v1.1`) and left in a good state: the
-   docs and issues brought into line with this plan. The bugs labelled "after cut-over" stay open, unfixed, until step 4.
-2. **`2.4b6-fixed`, a new repo in C:** what's offered to the ROM community. It holds an archive of stock ROM 2.4b6 as
-   Russ Taylor released it, and a fixed version: the same code with the bugs that are in stock ROM fixed. A visitor
-   can trace the lineage back to that release, read each fix and why it was made, and decide whether to build a
-   new ROM MUD on it. Many of the bugs filed here are in QuickMUD's add-ons (OLC, copyover, colour, boards), so each
-   is triaged against the stock code first.
-3. **Charm, a new repo:** a Python port of stock ROM, with the same fixes. It's derived from QuickMUD-Python by
-   stripping what QuickMUD added, rather than ported again, and compared live with `2.4b6-fixed`. The harness at
-   `c-final` (`tools/oracle/`), adapted to stock ROM, makes the fixed C game Charm's oracle. A visitor can briefly
-   see the fixes made between ROM's C and the Python.
-4. **Back to QuickMUD-Python:** decide which fixes this repo takes, the add-ons' included, and what comes after.
+1. **Finish QuickMUD-Python** (this repo; it was renamed from Charm, `v1.1`, in #116). Fix the bugs labelled "after
+   cut-over", the add-ons' included. Many are stock ROM's and already fixed in `2.4b6-fixed`, whose commits show the
+   change; the add-ons' bugs (OLC, mobprogs, boards, colour, copyover) have no fix to port.
+2. **Finish `2.4b6-fixed`, the C repo:** what's offered to the ROM community. It holds an archive of stock ROM 2.4b6
+   as Russ Taylor released it (`stock-2.4b6`), and a fixed version: the same code with the bugs that are in stock ROM
+   fixed (`v1.0`, 2026-11). A visitor can trace the lineage back to that release, read each fix and why it was made,
+   and decide whether to build a new ROM MUD on it.
+3. **Charm, in another repo** (an existing repo of the user's, renamed): a Python port of `2.4b6-fixed`. It's derived
+   from QuickMUD-Python by stripping what QuickMUD added, rather than ported again, and compared live with
+   `2.4b6-fixed`. The harness at `c-final` (`tools/oracle/`), adapted to stock ROM, makes the fixed C game Charm's
+   oracle. Charm is tagged once it matches; after that, it becomes its own game, with its systems redesigned.
 
-The diff between stock ROM and `c-final` is the list of what QuickMUD added, which is what step 3 strips. Issues for
-steps 2 and 3 come next, starting with step 2's.
+The diff between stock ROM and `c-final` is the list of what QuickMUD added, which is what step 3 strips.
 
 **The pristine source** (found 2026-11-22; one source is enough, the user decided). It's the ROM consortium's own
 distribution page: Gabrielle Taylor's hypercube.org/tess/rom/, archived by the Wayback Machine in December 2000 and
@@ -320,7 +319,7 @@ The tree is `Rom24/` (`src/` 43 files, `area/` 56, `doc/`, the READMEs). The SHA
 SHA-256 (`find Rom24 -type f | sort`, then `sha256sum` each) is `a60419d0fd414548509945dba1e946e6b2cb7f6e5e3e2f7960a355f20eac3234`,
 for checking another copy by content.
 
-**Open for step 2's issue:**
+**Settled in step 2** (see `2.4b6-fixed`'s README for the answers):
 
 - **The licence.** ROM's licence lets anyone release derivatives, "properly labelled as being derivatives of the
   ROM 2.4 code", but says only Russ Taylor may release ROM source itself. The fixed version is a derivative: it

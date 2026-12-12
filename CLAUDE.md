@@ -5,10 +5,10 @@ parity with QuickMUD's C, which is at the `c-final` tag (#112). It was called Ch
 `abraidotti/QuickMUD-Python`, a fork of `avinson/rom24-quickmud`. No upstream for our work: PRs go to
 `abraidotti/QuickMUD-Python` only.
 
-The plan (#116, order changed 2026-11-22): first `2.4b6-fixed`, a new C repo archiving stock ROM 2.4b6 with its bugs
-fixed, for the ROM community; then Charm, a new Python repo porting stock ROM with the same fixes, derived from this one
-and compared live with `2.4b6-fixed`; then back here, to decide which fixes this repo takes. The bugs filed here stay
-open until then: don't fix them here yet. In this repo, "charm" is the game word (the spell, `AFF_CHARM`, "Charmed"), not a name: leave it.
+The plan (#116, order changed 2026-12-12): first finish this repo, by fixing the bugs labelled "after cut-over"; then
+finish `2.4b6-fixed`, the C repo archiving stock ROM 2.4b6 with its bugs fixed (at `v1.0`); then Charm, in another repo,
+a Python port of `2.4b6-fixed` derived from this one. Each repo is left alone once it's finished. Many bugs here are
+stock ROM's and already fixed in `2.4b6-fixed` (`../2.4b6-fixed`), so its commits are the reference for those. In this repo, "charm" is the game word (the spell, `AFF_CHARM`, "Charmed"), not a name: leave it.
 
 ## Read first
 
