@@ -4,13 +4,15 @@
 # - travel: goto, at, transfer (one, all, here), gtransfer and otransfer (from the floor, and worn), with bad
 #   locations
 # - forces: force, force all, gforce, vforce
-# - spells: each kind of target; an object-or-character spell on a character does nothing
-# - hurt: damage within the hit points, all, and with kill
+# - spells: each kind of target; an object-or-character spell (bless) on a character works (it needed an object, and
+#   the spell was told the wrong target type: #89)
+# - hurt: damage within the hit points, all, and with kill, each rolled once (UMIN rolled it twice: #89)
 # - remember: remember, forget, delay and cancel; subroutine: mob call with a character and an object
-# - strip: remove by vnum (the banner's light leaves the mob, not Decimus: #89) and all
+# - strip: remove by vnum and all; what Decimus wore comes off him (the C unequipped the mob: #89)
 # - fight: kill a player; then, with Decimus fighting the understudy, assist him (it attacks the understudy)
-# - flee: not fighting, it goes (a fighting mob doesn't hear the cue: speech triggers wait for its default
-#   position)
+# - flee: not fighting, it stays (the C's test was the wrong way round: #89). The coward (30007), attacked by
+#   Decimus, flees on its fight trigger
+# - brawl: mob kill on a mobile: the stage manager attacks the understudy (the C refused any mobile: #89)
 @place mobcmds.are mobcmds.are
 @place area-mobcmds.lst area.lst
 @updates area,violence
@@ -72,3 +74,13 @@ peace
 @pulse 12
 say flee
 @state
+say brawl
+@pulse 12
+@as god
+peace
+@mob 30007 3001
+@as dec
+@pulse 12
+kill coward
+@pulse 24
+look

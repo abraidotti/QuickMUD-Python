@@ -107,27 +107,27 @@ rng 52188 f645e8fb
 step 35 "say spells"
 out god "\n\rDecimus says 'spells'\n\rThe understudy appears to be blinded.\n\rA Magic Mushroom suddenly appears.\n\rA small sword glows blue.\n\rThe stage manager says 'spells done'\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 out pupil "\n\rDecimus says 'spells'\n\rThe understudy appears to be blinded.\n\rA Magic Mushroom suddenly appears.\n\rA small sword glows blue.\n\rThe stage manager says 'spells done'\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out dec "You say 'spells'\n\rYou feel someone protecting you.\n\rYou feel better!\n\rThe understudy appears to be blinded.\n\rA Magic Mushroom suddenly appears.\n\rA small sword glows blue.\n\rThe stage manager says 'spells done'\n\r\n\r<1000hp 102m 106mv> \xff\xf9"
+out dec "You say 'spells'\n\rYou feel someone protecting you.\n\rYou feel better!\n\rThe understudy appears to be blinded.\n\rA Magic Mushroom suddenly appears.\n\rYou feel righteous.\n\rA small sword glows blue.\n\rThe stage manager says 'spells done'\n\r\n\r<1000hp 102m 106mv> \xff\xf9"
 rng 52191 7657d141
 step 36 "@pulse 24"
 rng 52191 7657d141
 step 37 "say hurt"
 out god "\n\rDecimus says 'hurt'\n\rThe stage manager says 'hurt done'\n\r\n\r<99hp 100m 100mv> \xff\xf9"
 out pupil "\n\rDecimus says 'hurt'\n\rThe stage manager says 'hurt done'\n\r\n\r<28hp 102m 106mv> \xff\xf9"
-out dec "You say 'hurt'\n\rThe stage manager says 'hurt done'\n\r\n\r<906hp 102m 106mv> \xff\xf9"
-rng 52207 006c184d
+out dec "You say 'hurt'\n\rThe stage manager says 'hurt done'\n\r\n\r<911hp 102m 106mv> \xff\xf9"
+rng 52201 e29a76d2
 step 38 "@pulse 4"
-rng 52207 006c184d
+rng 52201 e29a76d2
 step 39 "say remember"
 out god "\n\rDecimus says 'remember'\n\rThe stage manager says 'I remember Decimus.'\n\rThe stage manager says 'I remember someone.'\n\rThe stage manager says 'A delay is set.'\n\rThe stage manager says 'No delay now.'\n\rThe stage manager says 'remember done'\n\r\n\r<99hp 100m 100mv> \xff\xf9"
 out pupil "\n\rDecimus says 'remember'\n\rThe stage manager says 'I remember Decimus.'\n\rThe stage manager says 'I remember someone.'\n\rThe stage manager says 'A delay is set.'\n\rThe stage manager says 'No delay now.'\n\rThe stage manager says 'remember done'\n\r\n\r<28hp 102m 106mv> \xff\xf9"
-out dec "You say 'remember'\n\rThe stage manager says 'I remember Decimus.'\n\rThe stage manager says 'I remember someone.'\n\rThe stage manager says 'A delay is set.'\n\rThe stage manager says 'No delay now.'\n\rThe stage manager says 'remember done'\n\r\n\r<906hp 102m 106mv> \xff\xf9"
-rng 52207 006c184d
+out dec "You say 'remember'\n\rThe stage manager says 'I remember Decimus.'\n\rThe stage manager says 'I remember someone.'\n\rThe stage manager says 'A delay is set.'\n\rThe stage manager says 'No delay now.'\n\rThe stage manager says 'remember done'\n\r\n\r<911hp 102m 106mv> \xff\xf9"
+rng 52201 e29a76d2
 step 40 "say subroutine"
 out god "\n\rDecimus says 'subroutine'\n\rThe stage manager says 'Called for Decimus with bottle, and something.'\n\rThe stage manager says 'Called for someone with something, and something.'\n\rThe stage manager says 'subroutine done'\n\r\n\r<99hp 100m 100mv> \xff\xf9"
 out pupil "\n\rDecimus says 'subroutine'\n\rThe stage manager says 'Called for Decimus with bottle, and something.'\n\rThe stage manager says 'Called for someone with something, and something.'\n\rThe stage manager says 'subroutine done'\n\r\n\r<28hp 102m 106mv> \xff\xf9"
-out dec "You say 'subroutine'\n\rThe stage manager says 'Called for Decimus with bottle, and something.'\n\rThe stage manager says 'Called for someone with something, and something.'\n\rThe stage manager says 'subroutine done'\n\r\n\r<906hp 102m 106mv> \xff\xf9"
-rng 52207 006c184d
+out dec "You say 'subroutine'\n\rThe stage manager says 'Called for Decimus with bottle, and something.'\n\rThe stage manager says 'Called for someone with something, and something.'\n\rThe stage manager says 'subroutine done'\n\r\n\r<911hp 102m 106mv> \xff\xf9"
+rng 52201 e29a76d2
 step 41 "@state"
 state room 3001 light 2 people player player player mob mob mob
 state exit 0 to 3054 info 0 key -1
@@ -140,7 +140,9 @@ state   obj carried 3704 wear 11 timer 0 cost 0 values 1 1 1 0 0
 state   obj carried 3702 wear 16 timer 0 cost 360 values 1 1 6 3 0
 state   obj carried 3703 wear 5 timer 0 cost 0 values 1 1 1 0 0
 state   obj carried 3716 wear 0 timer 0 cost 0 values 0 0 197 0 0
-state char Decimus 10 pos 8 hit 906/1000 mana 102/102 move 106/106 wait 0 daze 0 exp 2088 gold 0 silver 0 act 65536 affected_by 0 train 1 on 0 stats 19 13 13 13 13
+state char Decimus 10 pos 8 hit 911/1000 mana 102/102 move 106/106 wait 0 daze 0 exp 2088 gold 0 silver 0 act 65536 affected_by 0 train 1 on 0 stats 19 13 13 13 13
+state   affect 3 level 40 duration 46 location 24 modifier -5 bitvector 0
+state   affect 3 level 40 duration 46 location 18 modifier 5 bitvector 0
 state   affect 2 level 40 duration 24 location 17 modifier -20 bitvector 0
 state   obj carried 3162 wear -1 timer 0 cost 500 values 1 0 0 0 0
 state   obj carried 3704 wear 11 timer 0 cost 0 values 1 1 1 0 0
@@ -150,19 +152,19 @@ state   obj carried 3716 wear 0 timer 0 cost 0 values 0 0 197 0 0
 state char mob 30005 pos 8 hit 1074/1074 mana 1000/1000 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 51 act 3 affected_by 8 train 0 on 0 stats 21 21 21 21 21
 state   affect 34 level 40 duration 40 location 0 modifier 0 bitvector 8
 state   obj carried 3021 wear -1 timer 0 cost 250 values 1 1 5 1 0
-state char mob 30006 pos 8 hit 163/165 mana 100/100 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 62 act 3 affected_by 1 train 0 on 0 stats 12 12 12 12 12
+state char mob 30006 pos 8 hit 164/165 mana 100/100 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 62 act 3 affected_by 1 train 0 on 0 stats 12 12 12 12 12
 state   affect 4 level 40 duration 41 location 18 modifier -4 bitvector 1
 state char mob 3011 pos 8 hit 3999/4000 mana 500/500 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 2621443 affected_by 35652140 train 0 on 0 stats 27 21 22 24 25
 state   affect 56 level 45 duration -1 location 2 modifier 4 bitvector 2097152
 state   obj carried 3005 wear 16 timer 0 cost 5600 values 1 4 10 21 48
 state obj floor 3001 wear -1 timer 0 cost 5 values 16 16 1 0 0
 state obj floor 20 wear -1 timer 0 cost 0 values 20 40 0 0 0
-rng 52207 006c184d
+rng 52201 e29a76d2
 step 42 "say strip"
 out god "\n\rDecimus says 'strip'\n\rThe stage manager says 'strip done'\n\r\n\r<99hp 100m 100mv> \xff\xf9"
 out pupil "\n\rDecimus says 'strip'\n\rThe stage manager says 'strip done'\n\r\n\r<28hp 102m 106mv> \xff\xf9"
-out dec "You say 'strip'\n\rThe stage manager says 'strip done'\n\r\n\r<906hp 102m 106mv> \xff\xf9"
-rng 52207 006c184d
+out dec "You say 'strip'\n\rThe stage manager says 'strip done'\n\r\n\r<911hp 102m 106mv> \xff\xf9"
+rng 52201 e29a76d2
 step 43 "@state"
 state room 3001 light 1 people player player player mob mob mob
 state exit 0 to 3054 info 0 key -1
@@ -175,28 +177,30 @@ state   obj carried 3704 wear 11 timer 0 cost 0 values 1 1 1 0 0
 state   obj carried 3702 wear 16 timer 0 cost 360 values 1 1 6 3 0
 state   obj carried 3703 wear 5 timer 0 cost 0 values 1 1 1 0 0
 state   obj carried 3716 wear 0 timer 0 cost 0 values 0 0 197 0 0
-state char Decimus 10 pos 8 hit 906/1000 mana 102/102 move 106/106 wait 0 daze 0 exp 2088 gold 0 silver 0 act 65536 affected_by 0 train 1 on 0 stats 19 13 13 13 13
+state char Decimus 10 pos 8 hit 911/1000 mana 102/102 move 106/106 wait 0 daze 0 exp 2088 gold 0 silver 0 act 65536 affected_by 0 train 1 on 0 stats 19 13 13 13 13
+state   affect 3 level 40 duration 46 location 24 modifier -5 bitvector 0
+state   affect 3 level 40 duration 46 location 18 modifier 5 bitvector 0
 state   affect 2 level 40 duration 24 location 17 modifier -20 bitvector 0
 state char mob 30005 pos 8 hit 1074/1074 mana 1000/1000 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 51 act 3 affected_by 8 train 0 on 0 stats 21 21 21 21 21
 state   affect 34 level 40 duration 40 location 0 modifier 0 bitvector 8
 state   obj carried 3021 wear -1 timer 0 cost 250 values 1 1 5 1 0
-state char mob 30006 pos 8 hit 163/165 mana 100/100 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 62 act 3 affected_by 1 train 0 on 0 stats 12 12 12 12 12
+state char mob 30006 pos 8 hit 164/165 mana 100/100 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 62 act 3 affected_by 1 train 0 on 0 stats 12 12 12 12 12
 state   affect 4 level 40 duration 41 location 18 modifier -4 bitvector 1
 state char mob 3011 pos 8 hit 3999/4000 mana 500/500 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 2621443 affected_by 35652140 train 0 on 0 stats 27 21 22 24 25
 state   affect 56 level 45 duration -1 location 2 modifier 4 bitvector 2097152
 state   obj carried 3005 wear 16 timer 0 cost 5600 values 1 4 10 21 48
 state obj floor 3001 wear -1 timer 0 cost 5 values 16 16 1 0 0
 state obj floor 20 wear -1 timer 0 cost 0 values 20 40 0 0 0
-rng 52207 006c184d
+rng 52201 e29a76d2
 step 44 "say fight"
 out god "\n\rDecimus says 'fight'\n\rThe stage manager's punch scratches Decimus.\n\rThe stage manager says 'fight done'\n\r\n\r<99hp 100m 100mv> \xff\xf9"
 out pupil "\n\rDecimus says 'fight'\n\rThe stage manager's punch scratches Decimus.\n\rThe stage manager says 'fight done'\n\r\n\r<28hp 102m 106mv> \xff\xf9"
-out dec "You say 'fight'\n\rThe stage manager's punch scratches you.\n\rThe stage manager says 'fight done'\n\rThe stage manager is in excellent condition. \n\r\n\r<896hp 102m 106mv> \xff\xf9"
-rng 52215 fb0af434
+out dec "You say 'fight'\n\rThe stage manager's punch scratches you.\n\rThe stage manager says 'fight done'\n\rThe stage manager is in excellent condition. \n\r\n\r<903hp 102m 106mv> \xff\xf9"
+rng 52212 ab082cc6
 step 45 "@pulse 48"
 out god "\n\rThe stage manager's punch scratches Decimus.\n\rDecimus's punch misses the stage manager.\n\r\n\r<99hp 100m 100mv> \xff\xf9\n\rThe stage manager's punch scratches Decimus.\n\rDecimus's punch scratches the stage manager.\n\r\n\r<99hp 100m 100mv> \xff\xf9\n\rThe stage manager's punch scratches Decimus.\n\rDecimus's punch misses the stage manager.\n\r\n\r<99hp 100m 100mv> \xff\xf9\n\rThe stage manager's punch scratches Decimus.\n\rDecimus's punch scratches the stage manager.\n\r\n\r<99hp 100m 100mv> \xff\xf9"
 out pupil "\n\rThe stage manager's punch scratches Decimus.\n\rDecimus's punch misses the stage manager.\n\r\n\r<28hp 102m 106mv> \xff\xf9\n\rThe stage manager's punch scratches Decimus.\n\rDecimus's punch scratches the stage manager.\n\r\n\r<28hp 102m 106mv> \xff\xf9\n\rThe stage manager's punch scratches Decimus.\n\rDecimus's punch misses the stage manager.\n\r\n\r<28hp 102m 106mv> \xff\xf9\n\rThe stage manager's punch scratches Decimus.\n\rDecimus's punch scratches the stage manager.\n\r\n\r<28hp 102m 106mv> \xff\xf9"
-out dec "\n\rThe stage manager's punch scratches you.\n\rYour punch misses the stage manager.\n\rThe stage manager is in excellent condition. \n\r\n\r<889hp 102m 106mv> \xff\xf9\n\rThe stage manager's punch scratches you.\n\rYour punch scratches the stage manager.\n\rThe stage manager has a few scratches. \n\r\n\r<881hp 102m 106mv> \xff\xf9\n\rThe stage manager's punch scratches you.\n\rYour punch misses the stage manager.\n\rThe stage manager has a few scratches. \n\r\n\r<871hp 102m 106mv> \xff\xf9\n\rThe stage manager's punch scratches you.\n\rYour punch scratches the stage manager.\n\rThe stage manager has a few scratches. \n\r\n\r<862hp 102m 106mv> \xff\xf9"
+out dec "\n\rThe stage manager's punch scratches you.\n\rYour punch misses the stage manager.\n\rThe stage manager is in excellent condition. \n\r\n\r<896hp 102m 106mv> \xff\xf9\n\rThe stage manager's punch scratches you.\n\rYour punch scratches the stage manager.\n\rThe stage manager has a few scratches. \n\r\n\r<888hp 102m 106mv> \xff\xf9\n\rThe stage manager's punch scratches you.\n\rYour punch misses the stage manager.\n\rThe stage manager has a few scratches. \n\r\n\r<878hp 102m 106mv> \xff\xf9\n\rThe stage manager's punch scratches you.\n\rYour punch scratches the stage manager.\n\rThe stage manager has a few scratches. \n\r\n\r<869hp 102m 106mv> \xff\xf9"
 rng 52282 7f705121
 step 46 "@as god"
 rng 52282 7f705121
@@ -210,14 +214,14 @@ rng 52282 7f705121
 step 50 "kill understudy"
 out god "\n\rDecimus's punch misses the understudy.\n\r\n\r<99hp 100m 100mv> \xff\xf9"
 out pupil "\n\rDecimus's punch misses the understudy.\n\r\n\r<28hp 102m 106mv> \xff\xf9"
-out dec "Your punch misses the understudy.\n\rThe understudy has a few scratches. \n\r\n\r<862hp 102m 106mv> \xff\xf9"
+out dec "Your punch misses the understudy.\n\rThe understudy has a few scratches. \n\r\n\r<869hp 102m 106mv> \xff\xf9"
 rng 52288 06fa3ebe
 step 51 "say fight"
 rng 52288 06fa3ebe
 step 52 "@pulse 24"
 out god "\n\rThe understudy's punch misses Decimus.\n\rDecimus's punch scratches the understudy.\n\r\n\r<99hp 100m 100mv> \xff\xf9\n\rDecimus says 'fight'\n\rThe stage manager's punch scratches Decimus.\n\rThe stage manager says 'fight done'\n\r\n\r<99hp 100m 100mv> \xff\xf9\n\rThe stage manager's punch scratches Decimus.\n\rThe understudy's punch misses Decimus.\n\rDecimus's punch scratches the understudy.\n\r\n\r<99hp 100m 100mv> \xff\xf9"
 out pupil "\n\rThe understudy's punch misses Decimus.\n\rDecimus's punch scratches the understudy.\n\r\n\r<28hp 102m 106mv> \xff\xf9\n\rDecimus says 'fight'\n\rThe stage manager's punch scratches Decimus.\n\rThe stage manager says 'fight done'\n\r\n\r<28hp 102m 106mv> \xff\xf9\n\rThe stage manager's punch scratches Decimus.\n\rThe understudy's punch misses Decimus.\n\rDecimus's punch scratches the understudy.\n\r\n\r<28hp 102m 106mv> \xff\xf9"
-out dec "\n\rThe understudy's punch misses you.\n\rYour punch scratches the understudy.\n\rThe understudy has a few scratches. \n\r\n\r<862hp 102m 106mv> \xff\xf9You say 'fight'\n\rThe stage manager's punch scratches you.\n\rThe stage manager says 'fight done'\n\rThe understudy has a few scratches. \n\r\n\r<853hp 102m 106mv> \xff\xf9\n\rThe stage manager's punch scratches you.\n\rThe understudy's punch misses you.\n\rYour punch scratches the understudy.\n\rThe understudy has a few scratches. \n\r\n\r<846hp 102m 106mv> \xff\xf9"
+out dec "\n\rThe understudy's punch misses you.\n\rYour punch scratches the understudy.\n\rThe understudy has a few scratches. \n\r\n\r<869hp 102m 106mv> \xff\xf9You say 'fight'\n\rThe stage manager's punch scratches you.\n\rThe stage manager says 'fight done'\n\rThe understudy has a few scratches. \n\r\n\r<860hp 102m 106mv> \xff\xf9\n\rThe stage manager's punch scratches you.\n\rThe understudy's punch misses you.\n\rYour punch scratches the understudy.\n\rThe understudy has a few scratches. \n\r\n\r<853hp 102m 106mv> \xff\xf9"
 rng 52342 20cf5bb5
 step 53 "@as god"
 rng 52342 20cf5bb5
@@ -229,12 +233,12 @@ rng 52342 20cf5bb5
 step 56 "@pulse 12"
 rng 52342 20cf5bb5
 step 57 "say flee"
-out god "\n\rDecimus says 'flee'\n\rThe stage manager leaves north.\n\r\n\r<99hp 100m 100mv> \xff\xf9"
-out pupil "\n\rDecimus says 'flee'\n\rThe stage manager leaves north.\n\r\n\r<28hp 102m 106mv> \xff\xf9"
-out dec "You say 'flee'\n\rThe stage manager leaves north.\n\r\n\r<846hp 102m 106mv> \xff\xf9"
-rng 52343 d815c170
+out god "\n\rDecimus says 'flee'\n\r\n\r<99hp 100m 100mv> \xff\xf9"
+out pupil "\n\rDecimus says 'flee'\n\r\n\r<28hp 102m 106mv> \xff\xf9"
+out dec "You say 'flee'\n\r\n\r<853hp 102m 106mv> \xff\xf9"
+rng 52342 20cf5bb5
 step 58 "@state"
-state room 3001 light 1 people player player player mob mob
+state room 3001 light 1 people player player player mob mob mob
 state exit 0 to 3054 info 0 key -1
 state exit 2 to 3005 info 0 key -1
 state exit 4 to 3700 info 0 key 0
@@ -245,13 +249,52 @@ state   obj carried 3704 wear 11 timer 0 cost 0 values 1 1 1 0 0
 state   obj carried 3702 wear 16 timer 0 cost 360 values 1 1 6 3 0
 state   obj carried 3703 wear 5 timer 0 cost 0 values 1 1 1 0 0
 state   obj carried 3716 wear 0 timer 0 cost 0 values 0 0 197 0 0
-state char Decimus 10 pos 8 hit 846/1000 mana 102/102 move 106/106 wait 0 daze 0 exp 2088 gold 0 silver 0 act 65536 affected_by 0 train 1 on 0 stats 19 13 13 13 13
+state char Decimus 10 pos 8 hit 853/1000 mana 102/102 move 106/106 wait 0 daze 0 exp 2088 gold 0 silver 0 act 65536 affected_by 0 train 1 on 0 stats 19 13 13 13 13
+state   affect 3 level 40 duration 46 location 24 modifier -5 bitvector 0
+state   affect 3 level 40 duration 46 location 18 modifier 5 bitvector 0
 state   affect 2 level 40 duration 24 location 17 modifier -20 bitvector 0
-state char mob 30006 pos 8 hit 161/165 mana 100/100 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 62 act 3 affected_by 1 train 0 on 0 stats 12 12 12 12 12
+state char mob 30005 pos 8 hit 1072/1074 mana 1000/1000 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 51 act 3 affected_by 8 train 0 on 0 stats 21 21 21 21 21
+state   affect 34 level 40 duration 40 location 0 modifier 0 bitvector 8
+state   obj carried 3021 wear -1 timer 0 cost 250 values 1 1 5 1 0
+state char mob 30006 pos 8 hit 162/165 mana 100/100 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 62 act 3 affected_by 1 train 0 on 0 stats 12 12 12 12 12
 state   affect 4 level 40 duration 41 location 18 modifier -4 bitvector 1
 state char mob 3011 pos 8 hit 3999/4000 mana 500/500 move 100/100 wait 0 daze 0 exp 0 gold 0 silver 0 act 2621443 affected_by 35652140 train 0 on 0 stats 27 21 22 24 25
 state   affect 56 level 45 duration -1 location 2 modifier 4 bitvector 2097152
 state   obj carried 3005 wear 16 timer 0 cost 5600 values 1 4 10 21 48
 state obj floor 3001 wear -1 timer 0 cost 5 values 16 16 1 0 0
 state obj floor 20 wear -1 timer 0 cost 0 values 20 40 0 0 0
-rng 52343 d815c170
+rng 52342 20cf5bb5
+step 59 "say brawl"
+out god "\n\rDecimus says 'brawl'\n\rThe stage manager's punch scratches the understudy.\n\rThe stage manager says 'brawl done'\n\r\n\r<99hp 100m 100mv> \xff\xf9"
+out pupil "\n\rDecimus says 'brawl'\n\rThe stage manager's punch scratches the understudy.\n\rThe stage manager says 'brawl done'\n\r\n\r<28hp 102m 106mv> \xff\xf9"
+out dec "You say 'brawl'\n\rThe stage manager's punch scratches the understudy.\n\rThe stage manager says 'brawl done'\n\r\n\r<853hp 102m 106mv> \xff\xf9"
+rng 52352 9b7fd95e
+step 60 "@pulse 12"
+out god "\n\rThe stage manager's punch grazes the understudy.\n\r\n\r<99hp 100m 100mv> \xff\xf9"
+out pupil "\n\rThe stage manager's punch grazes the understudy.\n\r\n\r<28hp 102m 106mv> \xff\xf9"
+out dec "\n\rThe stage manager's punch grazes the understudy.\n\r\n\r<853hp 102m 106mv> \xff\xf9"
+rng 52368 5611e2b1
+step 61 "@as god"
+rng 52368 5611e2b1
+step 62 "peace"
+out god "Ok.\n\r\n\r<99hp 100m 100mv> \xff\xf9"
+rng 52368 5611e2b1
+step 63 "@mob 30007 3001"
+rng 52384 0b22180c
+step 64 "@as dec"
+rng 52384 0b22180c
+step 65 "@pulse 12"
+rng 52384 0b22180c
+step 66 "kill coward"
+out god "\n\rDecimus's punch misses the coward.\n\r\n\r<99hp 100m 100mv> \xff\xf9"
+out pupil "\n\rDecimus's punch misses the coward.\n\r\n\r<28hp 102m 106mv> \xff\xf9"
+out dec "Your punch misses the coward.\n\rThe coward is in excellent condition. \n\r\n\r<853hp 102m 106mv> \xff\xf9"
+rng 52389 8e0a9522
+step 67 "@pulse 24"
+out god "\n\rThe coward's punch misses Decimus.\n\rThe coward leaves south.\n\r\n\r<99hp 100m 100mv> \xff\xf9"
+out pupil "\n\rThe coward's punch misses Decimus.\n\rThe coward leaves south.\n\r\n\r<28hp 102m 106mv> \xff\xf9"
+out dec "\n\rThe coward's punch misses you.\n\rThe coward leaves south.\n\r\n\r<853hp 102m 106mv> \xff\xf9"
+rng 52405 005ae656
+step 68 "look"
+out dec "The Temple Of Mota\n\r  You are in the southern end of the temple hall in the Temple of Mota.\n\rThe temple has been constructed from giant marble blocks, eternal in\n\rappearance, and most of the walls are covered by ancient wall paintings\n\rpicturing gods, giants and peasants.\n\r   Large steps lead down through the grand temple gate, descending the huge\n\rmound upon which the temple is built and ends on the temple square below.\n\r   Equally large steps lead UP through a small door into the ENTRANCE to MUD \n\rSCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.\n\r     A beer bottle has been left here.\n\r     A delicious magic mushroom is here.\n\rSmokegod the Smoke Test is here.\n\rPupil the Recruit is here.\n\rA stage manager runs the show from here.\n\rAn understudy waits in the wings.\n\rHassan is here, waiting to dispense some justice.\n\r\n\r<853hp 102m 106mv> \xff\xf9"
+rng 52405 005ae656

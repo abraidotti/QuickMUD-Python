@@ -1,0 +1,32 @@
+# Mob programs where the C crashed (#131), from the fixture area tools/fixtures/files/mobcmds.are (mobprog.are's
+# world has no string space left for them), put in place with @place, with area_update running.
+# In the temple (3001): Decimus (10), Smokegod (60) and the stagehand (30008).
+# - act "xyzzy": the trigger's second argument is the text Decimus said, which $t, $T, $E, $M and $S read as a
+#   character and $p and $P as an object: now they're "someone" and "something", and exists and isvisible are false.
+#   The line's trailing $ read past its end; now it's dropped
+# - speech "echo": 400 $I codes expand past MAX_STRING_LENGTH, which overflowed the C's buffer; now the line is cut,
+#   and the program goes on
+# - speech "verbose": a first word past MAX_INPUT_LENGTH overflowed the C's buffer for it; now it's cut, and the
+#   program goes on
+# tests/test_mobprog.py has the rest of #131: a line past MAX_STRING_LENGTH (the boot's string space has no room for
+# one in an area file), an hpcnt trigger on a mob with max_hit 0, and mob force all and vforce going on past a
+# character a forced command frees.
+@place mobcmds.are mobcmds.are
+@place area-mobcmds.lst area.lst
+@connect god
+Smokegod
+smoke123
+@return
+@return
+holylight
+@connect dec
+Decimus
+psswrd
+@return
+@return
+@as god
+@mob 30008 3001
+@as dec
+say xyzzy
+say echo
+say verbose

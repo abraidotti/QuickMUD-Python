@@ -71,8 +71,8 @@ out god "\n\rDecimus says 'bogus'\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 out dec "You say 'bogus'\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51925 7edc2a82
 step 22 "say ping"
-out god "\n\rDecimus says 'ping'\n\r\n\r<100hp 100m 100mv> \xff\xf9"
-out dec "You say 'ping'\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out god "\n\rDecimus says 'ping'\n\rThe broken golem says 'pong'\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out dec "You say 'ping'\n\rThe broken golem says 'pong'\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51925 7edc2a82
 step 23 "say also"
 out god "\n\rDecimus says 'also'\n\r\n\r<100hp 100m 100mv> \xff\xf9"
@@ -109,3 +109,7 @@ state   obj carried 3703 wear 5 timer 0 cost 0 values 1 1 1 0 0
 state   obj carried 3716 wear 0 timer 0 cost 0 values 0 0 197 0 0
 state obj floor 3135 wear -1 timer 0 cost 0 values 0 0 0 0 0
 rng 51925 7edc2a82
+step 27 "look"
+out god "\n\rDecimus has arrived.\n\rThe herald says 'Welcome, Decimus. I'll announce you as Decimus.'\n\rThe herald says 'Make way for Decimus, of level less than 51.'\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out dec "The Temple Of Mota\n\r  You are in the southern end of the temple hall in the Temple of Mota.\n\rThe temple has been constructed from giant marble blocks, eternal in\n\rappearance, and most of the walls are covered by ancient wall paintings\n\rpicturing gods, giants and peasants.\n\r   Large steps lead down through the grand temple gate, descending the huge\n\rmound upon which the temple is built and ends on the temple square below.\n\r   Equally large steps lead UP through a small door into the ENTRANCE to MUD \n\rSCHOOL.  (type 'up' to go to MUD SCHOOL.)  A small plaque is on this wall.\n\rA herald stands here, ready to announce you.\n\rA broken golem creaks here.\n\rSmokegod the Smoke Test is here.\n\rHassan is here, waiting to dispense some justice.\n\rThe herald says 'Welcome, Decimus. I'll announce you as Decimus.'\n\rThe herald says 'Make way for Decimus, of level less than 51.'\n\r\n\r<29hp 102m 104mv> \xff\xf9"
+rng 51926 ad863a1b
