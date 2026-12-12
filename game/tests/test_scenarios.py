@@ -84,27 +84,6 @@ class WhereTheCCrashes(unittest.TestCase):
         self.assertEqual(out[-2], 'step 7 "%s"' % to)
         self.assertTrue(out[-1].startswith("stopped CWouldCrash: board.c handle_con_note_to:"), out[-1])
 
-    def test_a_long_prefix(self):
-        # do_prefix sprintfs "Prefix changed to %s.\r\n" into buf[MAX_INPUT_LENGTH] (256), and never sends it: a
-        # 235-character prefix overflows it, and glibc aborts with "buffer overflow detected" (abraidotti/QuickMUD-Python#69).
-        text = "@connect god\nSmokegod\nsmoke123\n@return\n@return\nprefix say\nprefix %s\nlook\n" % ("x" * 235)
-        out = play_fresh(text, REPO)
-        self.assertEqual(out[-2], 'step 7 "prefix %s"' % ("x" * 235))
-        self.assertTrue(out[-1].startswith("stopped CWouldCrash: act_wiz.c do_prefix:"), out[-1])
-
-    def test_forcing_players_to_quit_past_a_pet(self):
-        # A player's pet loads just after them in char_list. force players takes the next character before each
-        # command, so when Decimus quits and his kitten is freed, the loop goes on through freed memory. The C doesn't
-        # crash here: it stops short, and Outlaw, after the kitten, is never forced (abraidotti/QuickMUD-Python#72).
-        text = ("@connect out\nOutlaw\npsswrd\n@return\n@return\n"
-                "@connect dec\nDecimus\npsswrd\n@return\n@return\n@mob 3090 3001\n@charm pet\nquit\n"
-                "@connect dec2\nDecimus\npsswrd\n@return\n@return\n"
-                "@connect god\nSmokegod\nsmoke123\n@return\n@return\nforce players quit\nlook\n")
-        out = play_fresh(text, REPO)
-        self.assertEqual(out[-2], 'step 24 "force players quit"')
-        self.assertTrue(out[-1].startswith("stopped CWouldCrash: act_wiz.c do_force: the command freed the next"),
-                        out[-1])
-
 
 class Difference(unittest.TestCase):
     C = ['step 1 "look"', 'out a "Welcome to QuickMUD-Python."', "rng 1 0", 'step 2 "sc"', 'out a "scan"', "rng 1 0"]

@@ -871,9 +871,8 @@ def do_prefix(ch, argument: str) -> None:
         ch.prefix = ""
         return
     # sic: the C writes "Prefix changed to ..." or "Prefix set to ..." into buf and never sends it (#68)
+    # buf is MAX_STRING_LENGTH: the argument is one input line, so the message always fits
     buf = ("Prefix changed to %s.\r\n" if ch.prefix else "Prefix set to %s.\r\n") % argument  # format: sprintf
-    if len(buf) >= C.MAX_INPUT_LENGTH:  # into buf[MAX_INPUT_LENGTH], with its NUL
-        raise CWouldCrash("act_wiz.c do_prefix: the message overflows buf[MAX_INPUT_LENGTH]")
     ch.prefix = argument
 
 
@@ -2073,16 +2072,17 @@ def do_rset(ch, argument: str) -> None:
 # -- force ---------------------------------------------------------------------------------------------------------
 
 def _force_each(ch, buf: str, argument: str, whom) -> None:
-    """force players' and force gods' loop: the C walks char_list by the next pointer it took before each
-    command, so a command that frees that next character (a player quitting frees their pet, loaded just after
-    them) sends the loop through freed memory (#72)."""
+    """force players' and force gods' loop: the C walks char_list by the next pointer it takes before each
+    command. That's the next player, past any mobs: a mob after this one may be its pet, which quit frees."""
     from quickmud.commands.interp import interpret
 
     chars = game_module.current.char_list
     vch = chars[0] if chars else None
     while vch is not None:
-        at = chars.index(vch)
-        vch_next = chars[at + 1] if at + 1 < len(chars) else None
+        at = chars.index(vch) + 1
+        while at < len(chars) and chars[at].is_npc:
+            at += 1
+        vch_next = chars[at] if at < len(chars) else None
         if whom(vch):
             act(buf, ch, None, vch, C.TO_VICT)
             interpret(vch, argument)

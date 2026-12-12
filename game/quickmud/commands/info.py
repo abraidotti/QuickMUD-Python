@@ -1500,21 +1500,24 @@ def do_memory(ch, argument: str) -> None:
 
 # C: db.c do_dump
 def do_dump(ch, argument: str) -> None:
-    """mem.dmp, mob.dmp and obj.dmp, and nothing said. mob.dmp and obj.dmp are as the C writes them. mem.dmp has
-    the C's counts, but its byte figures are Python's (a count times one object's size) and its free lists are
-    empty: a difference kept on purpose (#91, decision 6), as the C's come from sizeof and its free lists."""
-    from quickmud.core.errors import CWouldCrash
+    """mem.dmp, mob.dmp and obj.dmp, and then a line saying so. mob.dmp and obj.dmp are as the C writes them.
+    mem.dmp has the C's counts, but its byte figures are Python's (a count times one object's size) and its free
+    lists are empty: a difference kept on purpose (#91, decision 6), as the C's come from sizeof and its free lists.
+    A file that can't be opened stops the dump there, and says so (2.4b6-fixed's dump_open)."""
     from quickmud.entities import game as game_module
     from quickmud.entities.game import c_path
 
     game = game_module.current
     index = game.index
 
-    def write(name: str, text: str) -> None:
+    def write(name: str, text: str) -> bool:
         try:
             c_path(game, name).write_bytes(text.encode("latin-1"))
-        except OSError:
-            raise CWouldCrash(f"db.c do_dump: can't open {name}, and fprintf gets a NULL file") from None
+        except OSError as e:
+            print(f"{name}: {e.strerror}", file=sys.stderr)  # perror (name)
+            send_to_char("Couldn't open %s, so the dump stops there.\n\r" % name, ch)
+            return False
+        return True
 
     def size(things) -> int:
         return sys.getsizeof(things[0]) if things else 0
@@ -1539,11 +1542,15 @@ def do_dump(ch, argument: str) -> None:
            "Affects    %4d (%8d bytes), %2d free (%d bytes)\n" % (affects, affects * size(all_affects), 0, 0),
            "Rooms    %4d (%8d bytes)\n" % (game.top.rooms, game.top.rooms * size(rooms)),
            "Exits    %4d (%8d bytes)\n" % (game.top.exits, game.top.exits * size(exits))]
-    write("mem.dmp", "".join(out))
+    if not write("mem.dmp", "".join(out)):
+        return
     # "start printing out mobile data": every prototype, by vnum
-    write("mob.dmp", "\nMobile Analysis\n---------------\n" + "".join(
-        "#%-4d %3d active %3d killed     %s\n" % (p.vnum, p.count, p.killed, p.short_descr)
-        for _, p in sorted(index.mobs.items())))
-    write("obj.dmp", "\nObject Analysis\n---------------\n" + "".join(
-        "#%-4d %3d active %3d reset      %s\n" % (p.vnum, p.count, p.reset_num, p.short_descr)
-        for _, p in sorted(index.objs.items())))
+    if not write("mob.dmp", "\nMobile Analysis\n---------------\n" + "".join(
+            "#%-4d %3d active %3d killed     %s\n" % (p.vnum, p.count, p.killed, p.short_descr)
+            for _, p in sorted(index.mobs.items()))):
+        return
+    if not write("obj.dmp", "\nObject Analysis\n---------------\n" + "".join(
+            "#%-4d %3d active %3d reset      %s\n" % (p.vnum, p.count, p.reset_num, p.short_descr)
+            for _, p in sorted(index.objs.items()))):
+        return
+    send_to_char("Dumped to mem.dmp, mob.dmp and obj.dmp.\n\r", ch)

@@ -13,7 +13,6 @@ from __future__ import annotations
 
 from quickmud.commands.interp import one_argument
 from quickmud.core.cint import c_div, sh_int
-from quickmud.core.errors import CWouldCrash
 from quickmud.core.log import bug
 from quickmud.core.strings import str_cmp
 from quickmud.data import constants as C
@@ -966,6 +965,11 @@ def get_random_room(ch):
             return room
 
 
+# do_enter's static portal_led: the portal a leader is leading followers through, which they leave for the leader
+# to fade, as the leader's call still reads it after theirs
+_portal_led = [None]
+
+
 # C: act_enter.c do_enter
 def do_enter(ch, argument: str) -> None:
     """'RT Enter portals'."""
@@ -1048,14 +1052,13 @@ def do_enter(ch, argument: str) -> None:
                 fch = fch_next
                 continue
             act("You follow $N.", fch, None, ch, C.TO_CHAR)
+            portal_led_before = _portal_led[0]
+            _portal_led[0] = portal
             do_enter(fch, argument)
-            if not any(o is portal for o in game.object_list):
-                # The follower took the last charge and extract_obj freed the portal; the C reads it on (#42).
-                raise CWouldCrash("act_enter.c do_enter: a follower used up the portal, and the C reads it after "
-                                  "extract_obj freed it")
+            _portal_led[0] = portal_led_before
         fch = fch_next
 
-    if portal.value[0] == -1:
+    if portal.value[0] == -1 and portal is not _portal_led[0]:
         act("$p fades out of existence.", ch, portal, None, C.TO_CHAR)
         if ch.in_room is old_room:
             act("$p fades out of existence.", ch, portal, None, C.TO_ROOM)

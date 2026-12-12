@@ -1,9 +1,6 @@
 """handler.c's functions: moving characters and objects about, affects, finding things by name, and what a
 character can see, carry and do (skills, trust, age). db.c's get_extra_descr is here too.
 
-Where the C reads outside its memory (get_skill's daze with sn -1, before the start of skill_table), these raise
-CWouldCrash.
-
 Part of QuickMUD-Python, derived from DikuMUD (c) 1990-91 Sebastian Hammer, Michael Seifert, Hans Henrik Staerfeldt,
 Tom Madsen and Katja Nyboe; Merc (c) 1992-93 Michael Chastain, Michael Quan and Mitchell Tse; and ROM 2.4
 (c) 1993-98 Russ Taylor. Ported from src/handler.c, src/db.c. Licence terms: README.md#licence-terms and doc/.
@@ -12,7 +9,6 @@ Tom Madsen and Katja Nyboe; Merc (c) 1992-93 Michael Chastain, Michael Quan and 
 from __future__ import annotations
 
 from quickmud.core.cint import c_div, int32, sh_int
-from quickmud.core.errors import CWouldCrash
 from quickmud.core.log import bug
 from quickmud.core.strings import lower, str_cmp, str_prefix
 from quickmud.net.act import act
@@ -725,11 +721,10 @@ def reset_char(ch: Char) -> None:
 
 # C: handler.c get_skill
 def get_skill(ch: Char, sn: int) -> int:
-    """A dazed character with sn -1 (an exotic weapon's) reads skill_table[-1] in the C, before the array: that
-    raises CWouldCrash."""
+    """The character's skill at sn, as a percentage; sn -1 is the level-based shorthand."""
     if sn == -1:  # "shorthand for level based skills"
         skill = c_div(ch.level * 5, 2)
-    elif sn < -1 or sn > C.MAX_SKILL:
+    elif sn < -1 or sn >= C.MAX_SKILL:
         bug("Bad sn %d in get_skill.", sn)
         skill = 0
     elif not ch.is_npc:
@@ -770,9 +765,13 @@ def get_skill(ch: Char, sn: int) -> int:
         else:
             skill = 0
     if ch.daze > 0:
-        if sn == -1:
-            raise CWouldCrash("handler.c get_skill: daze with sn -1 reads skill_table[-1]")
-        skill = c_div(skill, 2) if SKILL_TABLE[sn].spell_fun != "spell_null" else c_div(2 * skill, 3)
+        from quickmud.systems.magic import spell_fun
+
+        # sn -1 is a level-based skill, and a bad sn was logged above
+        if 0 <= sn < C.MAX_SKILL and spell_fun(sn) != "spell_null":
+            skill = c_div(skill, 2)
+        else:
+            skill = c_div(2 * skill, 3)
     if not ch.is_npc and ch.pcdata.condition[C.COND_DRUNK] > 10:
         skill = c_div(9 * skill, 10)
     return 0 if skill < 0 else (100 if skill > 100 else skill)

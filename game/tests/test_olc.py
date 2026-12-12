@@ -243,23 +243,41 @@ class StringSpaceAndOdds(unittest.TestCase):
         with log.capture(), self.assertRaises(SystemExit):
             slot_lookup(99999, booting=True)
 
-    def test_a_dazed_exotic_weapon_reads_before_the_table(self):
+    def test_a_dazed_level_based_skill_and_a_bad_sn(self):
+        # sn -1 is the level-based shorthand: dazed, it's two thirds, as a skill (#104). MAX_SKILL is one past the
+        # table, and -1000 far before it: bad sns, logged, and not read, dazed or not. (Python's [-1] is recall,
+        # whose spell_fun is spell_null, so sn -1 alone can't show the daze branch reading the table.)
         from quickmud.entities.handler import get_skill
-        from quickmud.entities.things import new_char
+        from quickmud.entities.things import new_char, new_pcdata
 
         ch = new_char(0)
-        ch.daze = 1
-        with self.assertRaises(CWouldCrash):
-            get_skill(ch, -1)
+        ch.pcdata = new_pcdata()
+        ch.level, ch.daze = 12, 1
+        self.assertEqual(get_skill(ch, -1), 20)  # 12 * 5 / 2 = 30, dazed: 2 * 30 / 3
+        with log.capture() as lines:
+            self.assertEqual(get_skill(ch, C.MAX_SKILL), 0)
+            self.assertEqual(get_skill(ch, -1000), 0)
+        self.assertEqual(lines, ["[*****] BUG: Bad sn %d in get_skill." % C.MAX_SKILL,
+                                 "[*****] BUG: Bad sn -1000 in get_skill."])
 
-    def test_improving_an_exotic_weapon_reads_before_the_table(self):
+    def test_improving_an_exotic_weapon_does_nothing(self):
+        # An exotic weapon's sn is -1, no skill: check_improve returns (#104). Python's [-1] would read
+        # skill_table's last row (recall, learnable at level 1) and learned's last slot, which is set here, so
+        # reading them would draw a random number.
+        import copy
+
+        from quickmud.core import rng
         from quickmud.entities.things import new_char, new_pcdata
         from quickmud.systems.skills import check_improve
 
         ch = new_char(0)
         ch.pcdata = new_pcdata()
-        with self.assertRaises(CWouldCrash):  # not the last skill, as Python's [-1] would read
-            check_improve(ch, -1, False, 2)  # latent: no caller passes -1 (#104)
+        ch.level = 10
+        ch.pcdata.learned[-1] = 50
+        before = copy.deepcopy(rng._rng.__dict__)
+        check_improve(ch, -1, True, 2)
+        self.assertEqual(rng._rng.__dict__, before)
+        self.assertEqual((ch.pcdata.learned[-1], ch.exp), (50, 0))
 
 
 class Saving(unittest.TestCase):

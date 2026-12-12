@@ -148,21 +148,18 @@ class BugLineTest(unittest.TestCase):
         self.assertEqual(rd.diagnostics[0].log_lines(),
                          ["[*****] FILE: t.are LINE: 1", "[*****] BUG: CHECK_POS : size == -1 < 0"])
 
-    def test_a_bug_past_the_last_newline_hangs(self):
-        # bug() counts lines with while (getc (fpArea) != '\n'), which never ends on a last line with no newline
-        # (tools/fixtures/boot/cases/eof_no_newline.are: the C game spins there)
+    def test_a_bug_past_the_last_newline_counts_that_line(self):
+        # bug() counts lines up to each newline or the end of the file, so a last line with no newline counts
+        # (tools/fixtures/boot/cases/eof_no_newline.are: the C game used to spin there, #109)
         rd = r("first\nno newline")
         rd.pos = 6  # the start of the last line: the loop stops after one line (ftell is 6)
         self.assertEqual(rd.bug_line(), 1)
-        rd.pos = 7  # one past it: the loop has to read the last line, and finds no newline
-        with self.assertRaises(AreaParseError):
-            rd.bug_line()
+        rd.pos = 7  # one past it: the loop reads the last line, up to the end of the file
+        self.assertEqual(rd.bug_line(), 2)
         rd.pos = len(rd.text)
-        with self.assertRaises(AreaParseError) as e:
-            rd.bug("Fread_string: EOF")
-        self.assertIn("hangs", e.exception.message)
-        self.assertEqual(e.exception.log, [])  # it prints nothing: not even its own FILE line
-        self.assertEqual(rd.diagnostics, [])
+        rd.bug("Fread_string: EOF")
+        self.assertEqual(rd.diagnostics[0].log_lines(),
+                         ["[*****] FILE: t.are LINE: 2", "[*****] BUG: Fread_string: EOF"])
 
 
 class WrapTest(unittest.TestCase):
