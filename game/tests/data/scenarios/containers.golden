@@ -130,7 +130,9 @@ step 42 "put vest box"
 out dec "It won't fit.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
 step 43 "put all.pants box"
-out dec "\n\r<29hp 102m 106mv> \xff\xf9"
+out dec "You put a pair of leather pants in a box.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out quin "\n\rDecimus puts a pair of leather pants in a box.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out god "\n\rDecimus puts a pair of leather pants in a box.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 51895 7f5599b5
 step 44 "@state"
 state room 3001 light 2 people player player player mob
@@ -150,7 +152,6 @@ state   obj carried 1345 wear -1 timer 0 cost 1000 values 750 0 0 50 50
 state   obj carried 616 wear -1 timer 0 cost 270 values 1 2 2 0 0
 state   obj carried 3064 wear -1 timer 0 cost 136 values 1 2 2 0 0
 state   obj carried 3063 wear -1 timer 0 cost 136 values 1 2 2 0 0
-state   obj carried 3062 wear -1 timer 0 cost 136 values 1 2 2 0 0
 state   obj carried 3162 wear -1 timer 0 cost 500 values 1 0 0 0 0
 state   obj carried 3704 wear 11 timer 0 cost 0 values 1 1 1 0 0
 state   obj carried 3702 wear 16 timer 0 cost 360 values 1 1 6 3 0
@@ -162,11 +163,10 @@ state   obj carried 3005 wear 16 timer 0 cost 5600 values 1 4 10 21 48
 state obj floor 23 wear -1 timer 0 cost 0 values 100 16 0 50 100
 state obj floor 5007 wear -1 timer 0 cost 20 values 100 5 0 10 100
 state obj floor 3033 wear -1 timer 0 cost 30 values 10 0 0 5 100
+state   obj in 3062 wear -1 timer 0 cost 136 values 1 2 2 0 0
 rng 51895 7f5599b5
 step 45 "put pants box"
-out dec "You put a pair of leather pants in a box.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out quin "\n\rDecimus puts a pair of leather pants in a box.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out god "\n\rDecimus puts a pair of leather pants in a box.\n\r\n\r<100hp 100m 100mv> \xff\xf9"
+out dec "You do not have that item.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
 step 46 "put pants box"
 out dec "You do not have that item.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
@@ -591,7 +591,7 @@ step 129 "put all pit"
 out dec "\n\rSmokegod puts a pair of leather pants in the donation pit.\n\rSmokegod puts a pair of leather boots in the donation pit.\n\rSmokegod puts the One Ring in the donation pit.\n\r\n\r<29hp 102m 105mv> \xff\xf9"
 out quin "\n\rSmokegod puts a pair of leather pants in the donation pit.\n\rSmokegod puts a pair of leather boots in the donation pit.\n\rSmokegod puts the One Ring in the donation pit.\n\r\n\r<29hp 102m 105mv> \xff\xf9"
 out god "You put a pair of leather pants in the donation pit.\n\rYou put a pair of leather boots in the donation pit.\n\rYou put the One Ring in the donation pit.\n\r\n\r<100hp 100m 99mv> \xff\xf9"
-rng 51900 e9723077
+rng 51904 da7aaa40
 step 130 "@state"
 state room 3054 light 2 people player player player mob
 state exit 2 to 3001 info 0 key -1
@@ -612,7 +612,13 @@ state   obj carried 3716 wear 0 timer 0 cost 0 values 0 0 197 0 0
 state char mob 3012 pos 8 hit 1000/1000 mana 1000/1000 move 100/100 wait 0 daze 0 exp 0 gold 34 silver 3307 act 69271555 affected_by 168 train 0 on 0 stats 22 21 24 22 21
 state   affect 80 level 40 duration -1 location 0 modifier 0 bitvector 128
 state obj floor 3010 wear -1 timer 0 cost 0 values 10000 0 0 1000 100
-state   obj in 1105 wear -1 timer 0 cost 0 values 0 0 0 0 0
-state   obj in 3063 wear -1 timer 0 cost 0 values 1 2 2 0 0
-state   obj in 3062 wear -1 timer 0 cost 0 values 1 2 2 0 0
-rng 51900 e9723077
+state   obj in 1105 wear -1 timer 103 cost 0 values 0 0 0 0 0
+state   obj in 3063 wear -1 timer 183 cost 0 values 1 2 2 0 0
+state   obj in 3062 wear -1 timer 142 cost 0 values 1 2 2 0 0
+rng 51904 da7aaa40
+step 131 "put all pit"
+out god "You aren't carrying anything that fits.\n\r\n\r<100hp 100m 99mv> \xff\xf9"
+rng 51904 da7aaa40
+step 132 "put all.sword pit"
+out god "You aren't carrying anything that fits.\n\r\n\r<100hp 100m 99mv> \xff\xf9"
+rng 51904 da7aaa40

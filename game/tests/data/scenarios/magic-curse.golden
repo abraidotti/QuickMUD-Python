@@ -40,19 +40,19 @@ out pick "You hold a small wand in your hand.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 out dec "\n\rPickpocket holds a small wand in his hand.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51895 7f5599b5
 step 14 "zap decimus"
-out pick "You zap Decimus with a small wand.\n\rSomehting isn't right...\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out pick "You zap Decimus with a small wand.\n\rSomething isn't right...\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 out dec "\n\rPickpocket zaps you with a small wand.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51897 86bbd2a0
 step 15 "@pulse 24"
 rng 51897 86bbd2a0
 step 16 "zap decimus"
-out pick "You zap Decimus with a small wand.\n\rSomehting isn't right...\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out pick "You zap Decimus with a small wand.\n\rSomething isn't right...\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 out dec "\n\rPickpocket zaps you with a small wand.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51899 d1eb3d36
 step 17 "@pulse 24"
 rng 51899 d1eb3d36
 step 18 "zap decimus"
-out pick "You zap Decimus with a small wand.\n\rSomehting isn't right...\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out pick "You zap Decimus with a small wand.\n\rSomething isn't right...\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 out dec "\n\rPickpocket zaps you with a small wand.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51901 51250113
 step 19 "@pulse 24"
@@ -64,6 +64,6 @@ rng 51904 da7aaa40
 step 21 "@pulse 24"
 rng 51904 da7aaa40
 step 22 "zap decimus"
-out pick "You zap Decimus with a small wand.\n\rSomehting isn't right...\n\rYour a small wand explodes into fragments.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out dec "\n\rPickpocket zaps you with a small wand.\n\rPickpocket's a small wand explodes into fragments.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out pick "You zap Decimus with a small wand.\n\rSomething isn't right...\n\rA small wand explodes into fragments.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out dec "\n\rPickpocket zaps you with a small wand.\n\rA small wand explodes into fragments.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51906 1b2d656f

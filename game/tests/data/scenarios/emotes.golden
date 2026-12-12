@@ -133,7 +133,7 @@ out god "\n\rDecimus smiles at Quint\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 51895 7f5599b5
 step 34 "pmote likes Quintus Quintus Quin"
 out dec "Decimus likes Quintus Quintus Quin\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out quin "\n\rDecimus likes you you \n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out quin "\n\rDecimus likes you you Quin\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 out hero "\n\rDecimus likes Quintus Quintus Quin\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 out god "\n\rDecimus likes Quintus Quintus Quin\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 51895 7f5599b5
@@ -145,8 +145,8 @@ out god "\n\rDecimus waves to Heroic and Quin\n\r\n\r<100hp 100m 100mv> \xff\xf9
 rng 51895 7f5599b5
 step 36 "pmote hugs Quintus and Heroic and Hero"
 out dec "Decimus hugs Quintus and Heroic and Hero\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out quin "\n\rDecimus hugs yountus and Heroic and Hero\n\r\n\r<29hp 102m 106mv> \xff\xf9"
-out hero "\n\rDecimus hugs Quintus and you and \n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out quin "\n\rDecimus hugs you and Heroic and Hero\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out hero "\n\rDecimus hugs Quintus and you and Hero\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 out god "\n\rDecimus hugs Quintus and Heroic and Hero\n\r\n\r<100hp 100m 100mv> \xff\xf9"
 rng 51895 7f5599b5
 step 37 "pmote waves at quintus in lower case."
@@ -251,7 +251,7 @@ step 58 "rent"
 out dec "There is no rent here.  Just save and quit.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51920 c09b44b3
 step 59 "qui"
-out dec "From now on, you will only hear says and emotes.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
+out dec "If you want to QUIT, you have to spell it out.\n\r\n\r<29hp 102m 106mv> \xff\xf9"
 rng 51920 c09b44b3
 step 60 "delet"
 out dec "You must type the full command to delete yourself.\n\r\n\r<29hp 102m 106mv> \xff\xf9"

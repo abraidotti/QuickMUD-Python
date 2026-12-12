@@ -158,10 +158,9 @@ def do_replay(ch, argument: str) -> None:
     clear_buf(ch.pcdata.buffer)
 
 
-def _channel(ch, argument: str, bit: int, on: str, off: str, mine: str, theirs: str, min_pos: int,
-             empty_is_sent: bool = False) -> None:
+def _channel(ch, argument: str, bit: int, on: str, off: str, mine: str, theirs: str, min_pos: int) -> None:
     """The public channels: no text toggles the channel; text turns it on and goes to everyone playing who hasn't
-    turned it off and isn't in quiet mode. With empty_is_sent (auction), no text toggles and then sends anyway."""
+    turned it off and isn't in quiet mode."""
     if argument == "":
         if ch.comm & bit:
             send_to_char(on, ch)
@@ -169,8 +168,7 @@ def _channel(ch, argument: str, bit: int, on: str, off: str, mine: str, theirs: 
         else:
             send_to_char(off, ch)
             ch.comm |= bit
-        if not empty_is_sent:
-            return
+        return
     else:
         if ch.comm & C.COMM_QUIET:
             send_to_char("You must turn off quiet mode first.\n\r", ch)
@@ -189,10 +187,9 @@ def _channel(ch, argument: str, bit: int, on: str, off: str, mine: str, theirs: 
 
 # C: act_comm.c do_auction
 def do_auction(ch, argument: str) -> None:
-    # sic: with no text, the C toggles the channel and then auctions the empty text all the same (#50)
     _channel(ch, argument, C.COMM_NOAUCTION, "{aAuction channel is now ON.{x\n\r",
              "{aAuction channel is now OFF.{x\n\r", "{aYou auction '{A%s{a'{x\n\r", "{a$n auctions '{A$t{a'{x",
-             C.POS_DEAD, empty_is_sent=True)
+             C.POS_DEAD)
 
 
 # C: act_comm.c do_gossip
@@ -315,13 +312,13 @@ def do_tell(ch, argument: str) -> None:
     from quickmud.entities.handler import get_char_world, is_awake, is_immortal
     from quickmud.systems.mobprog import has_trigger, mp_act_trigger
 
-    if ch.comm & C.COMM_NOTELL or ch.comm & C.COMM_DEAF:
+    if ch.comm & C.COMM_NOTELL:
         send_to_char("Your message didn't get through.\n\r", ch)
         return
     if ch.comm & C.COMM_QUIET:
         send_to_char("You must turn off quiet mode first.\n\r", ch)
         return
-    if ch.comm & C.COMM_DEAF:  # sic: never true here, as the first test took deaf players (#52)
+    if ch.comm & C.COMM_DEAF:
         send_to_char("You must turn off deaf mode first.\n\r", ch)
         return
     argument, arg = one_argument(argument)
@@ -444,7 +441,6 @@ def do_emote(ch, argument: str) -> None:
 def do_pmote(ch, argument: str) -> None:
     """An emote that each player in the room sees with their own name turned into "you" (and "Name's" into
     "your")."""
-    matches = 0  # sic: once, not for each player, so a partial match runs on into the next one's name (#54)
     if not ch.is_npc and ch.comm & C.COMM_NOEMOTE:
         send_to_char("You can't show your emotions.\n\r", ch)
         return
@@ -466,15 +462,17 @@ def do_pmote(ch, argument: str) -> None:
             act("$N $t", vch, argument, ch, C.TO_CHAR)
             MOB_TRIGGER[0] = True
             continue
-        temp, matches = name_to_you(argument, at, name, matches)
+        temp, _, tail = name_to_you(argument, at, name, 0)  # each player's name is matched afresh
+        temp += tail  # a name cut short by the end of the text
         MOB_TRIGGER[0] = False
         act("$N $t", vch, temp, ch, C.TO_CHAR)
         MOB_TRIGGER[0] = True
 
 
-def name_to_you(argument: str, at: int, name: str, matches: int) -> tuple[str, int]:
+def name_to_you(argument: str, at: int, name: str, matches: int) -> tuple[str, int, str]:
     """do_pmote's and do_smote's loop: argument with name (first found at `at`) turned into "you", "Name's" into
-    "your" and "Names" into "you", and the match count it ends with (the C's matches outlives one player)."""
+    "your" and "Names" into "you"; the match count it ends with (do_smote's matches outlives one player); and the
+    partial match the text ended in, which do_smote drops."""
     temp, last, n = [argument[:at]], [], 0  # n: where the C's name pointer is in vch->name
     for letter in argument[at:]:
         if letter == "'" and matches == len(name):
@@ -500,8 +498,7 @@ def name_to_you(argument: str, at: int, name: str, matches: int) -> tuple[str, i
         temp.append(letter)
         last = []
         n = 0
-    # sic: a partial match left in last at the end is dropped (#54)
-    return "".join(temp), matches
+    return "".join(temp), matches, "".join(last)
 
 
 # C: act_comm.c do_pose
@@ -532,7 +529,6 @@ def do_rent(ch, argument: str) -> None:
 
 # C: act_comm.c do_qui
 def do_qui(ch, argument: str) -> None:
-    # sic: never runs, as "qui" finds quiet first in the command table (#55)
     send_to_char("If you want to QUIT, you have to spell it out.\n\r", ch)
 
 
@@ -608,8 +604,7 @@ def do_follow(ch, argument: str) -> None:
         stop_follower(game, ch)
         return
     if not victim.is_npc and victim.act & C.PLR_NOFOLLOW and not is_immortal(ch):
-        # sic: act adds its own line end, so this sends an empty line after it (#53)
-        act("$N doesn't seem to want any followers.\n\r", ch, None, victim, C.TO_CHAR)
+        act("$N doesn't seem to want any followers.", ch, None, victim, C.TO_CHAR)
         return
     ch.act &= ~C.PLR_NOFOLLOW
     if ch.master is not None:
@@ -817,8 +812,7 @@ def do_split(ch, argument: str) -> None:
     elif share_silver == 0:
         buf = "$n splits %d gold coins. Your share is %d gold." % (amount_gold, share_gold)
     else:
-        # sic: act adds its own line end, so this sends an empty line after it (#53)
-        buf = ("$n splits %d silver and %d gold coins, giving you %d silver and %d gold.\n\r"
+        buf = ("$n splits %d silver and %d gold coins, giving you %d silver and %d gold."
                % (amount_silver, amount_gold, share_silver, share_gold))
     for gch in list(ch.in_room.people):
         if gch is not ch and is_same_group(gch, ch) and not is_affected(gch, C.AFF_CHARM):

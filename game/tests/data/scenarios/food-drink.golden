@@ -232,7 +232,7 @@ rng 51895 7f5599b5
 step 60 "@as pick"
 rng 51895 7f5599b5
 step 61 "pour skin decimus"
-out pick "They aren't holding anything.\n\r<29hp 102m 105mv> \xff\xf9"
+out pick "They aren't holding anything.\n\r\n\r<29hp 102m 105mv> \xff\xf9"
 rng 51895 7f5599b5
 step 62 "@obj 3417 3005 20 0 0 0 0"
 rng 51895 7f5599b5

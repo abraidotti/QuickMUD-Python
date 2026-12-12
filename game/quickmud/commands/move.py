@@ -480,10 +480,13 @@ def do_pick(ch, argument: str) -> None:
             if obj.value[4] < 0:
                 send_to_char("It can't be unlocked.\n\r", ch)
                 return
+            if not obj.value[1] & C.EX_LOCKED:
+                send_to_char("It's already unlocked.\n\r", ch)
+                return
             if obj.value[1] & C.EX_PICKPROOF:
                 send_to_char("You failed.\n\r", ch)
                 return
-            obj.value[1] &= ~C.EX_LOCKED  # the C doesn't check that it was locked (#43)
+            obj.value[1] &= ~C.EX_LOCKED
             act("You pick the lock on $p.", ch, obj, None, C.TO_CHAR)
             act("$n picks the lock on $p.", ch, obj, None, C.TO_ROOM)
             check_improve(ch, gsn, True, 2)
@@ -588,7 +591,7 @@ def do_stand(ch, argument: str) -> None:
         else:
             w = _where(obj, C.STAND_AT, C.STAND_ON)
             act(f"You stand {w} $p.", ch, obj, None, C.TO_CHAR)
-            act("$n stands on $p." if w == "in" else f"$n stands {w} $p.", ch, obj, None, C.TO_ROOM)  # sic (#44)
+            act(f"$n stands {w} $p.", ch, obj, None, C.TO_ROOM)
         ch.position = C.POS_STANDING
     elif ch.position == C.POS_STANDING:
         send_to_char("You are already standing.\n\r", ch)
@@ -692,13 +695,12 @@ def do_sit(ch, argument: str) -> None:
             act("$n wakes and sits up.", ch, None, None, C.TO_ROOM)
         else:
             act_new(f"You wake and sit {w} $p.", ch, obj, None, C.TO_CHAR, C.POS_DEAD)
-            act("$n wakes and sits at $p." if w == "on" else f"$n wakes and sits {w} $p.", ch, obj, None,
-                C.TO_ROOM)  # sic: "at" for "on" (#44)
+            act(f"$n wakes and sits {w} $p.", ch, obj, None, C.TO_ROOM)
         ch.position = C.POS_SITTING
     elif ch.position == C.POS_RESTING:
         if obj is None:
             send_to_char("You stop resting.\n\r", ch)
-        elif w in ("at", "on"):  # sic: furniture you sit in says nothing (#44)
+        else:
             act(f"You sit {w} $p.", ch, obj, None, C.TO_CHAR)
             act(f"$n sits {w} $p.", ch, obj, None, C.TO_ROOM)
         ch.position = C.POS_SITTING
@@ -774,7 +776,7 @@ def do_wake(ch, argument: str) -> None:
         act("You can't wake $M!", ch, None, victim, C.TO_CHAR)
         return
     act_new("$n wakes you.", ch, None, victim, C.TO_VICT, C.POS_SLEEPING)
-    do_stand(ch, "")  # sic: the C stands ch, not the victim (#41)
+    do_stand(victim, "")
 
 
 # C: act_move.c do_sneak

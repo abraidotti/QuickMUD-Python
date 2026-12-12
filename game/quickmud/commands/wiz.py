@@ -140,7 +140,7 @@ def do_smote(ch, argument: str) -> None:
             send_to_char(argument, vch)
             send_to_char("\n\r", vch)
             continue
-        temp, matches = name_to_you(argument, at, vch.name, matches)
+        temp, matches, _ = name_to_you(argument, at, vch.name, matches)  # sic: drops the partial match at the end (#54)
         send_to_char(temp, vch)
         send_to_char("\n\r", vch)
 

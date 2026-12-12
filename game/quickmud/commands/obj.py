@@ -251,21 +251,24 @@ def do_put(ch, argument: str) -> None:
         _put_messages(ch, obj, container)
         return
     # "'put all container' or 'put all.obj container'"
+    found = False
     for obj in list(ch.carrying):
         if ((len(arg1) == 3 or is_name(arg1[4:], obj.name)) and can_see_obj(ch, obj)
                 and weight_mult(obj) == 100 and obj.wear_loc == C.WEAR_NONE and obj is not container
                 and can_drop_obj(ch, obj)
                 and get_obj_weight(obj) + get_true_weight(container) <= container.value[0] * 10
-                and get_obj_weight(obj) < container.value[3] * 10):  # sic: < here, > for one object (#57)
-            if pit and not can_wear(obj, C.ITEM_TAKE):  # sic: the object's take flag, not the pit's (#58)
+                and get_obj_weight(obj) <= container.value[3] * 10):
+            if pit and not can_wear(container, C.ITEM_TAKE):
                 if obj.timer:
                     obj.extra_flags |= C.ITEM_HAD_TIMER
                 else:
                     obj.timer = number_range(100, 200)
             obj_from_char(obj)
             obj_to_obj(obj, container)
+            found = True
             _put_messages(ch, obj, container)
-    # sic: nothing matched says nothing (#57)
+    if not found:
+        send_to_char("You aren't carrying anything that fits.\n\r", ch)
 
 
 def _dissolves(ch, obj) -> None:
@@ -780,7 +783,7 @@ def do_pour(ch, argument: str) -> None:
             return
         into = get_eq_char(vch, C.WEAR_HOLD)
         if into is None:
-            send_to_char("They aren't holding anything.", ch)  # sic: no line end (#60)
+            send_to_char("They aren't holding anything.\n\r", ch)
             return
     if into.item_type != C.ITEM_DRINK_CON:
         send_to_char("You can only pour into other drink containers.\n\r", ch)
@@ -951,8 +954,7 @@ def do_sacrifice(ch, argument: str) -> None:
         send_to_char("Mota gives you %d silver coins for your sacrifice.\n\r" % silver, ch)
     ch.silver += silver
     if ch.act & C.PLR_AUTOSPLIT:  # "AUTOSPLIT code"
-        # sic: charmed followers count here, though do_split leaves them out (#61)
-        members = sum(1 for gch in ch.in_room.people if is_same_group(gch, ch))
+        members = sum(1 for gch in ch.in_room.people if not is_affected(gch, C.AFF_CHARM) and is_same_group(gch, ch))
         if members > 1 and silver > 1:
             do_split(ch, "%d" % silver)
     act("$n sacrifices $p to Mota.", ch, obj, None, C.TO_ROOM)
@@ -1005,9 +1007,8 @@ def do_steal(ch, argument: str) -> None:
         send_to_char("Oops.\n\r", ch)  # "Failure."
         affect_strip(ch, GSN["gsn_sneak"])
         ch.affected_by &= ~C.AFF_SNEAK
-        # sic: act adds its own line end, so these send an empty line after them (#60)
-        act("$n tried to steal from you.\n\r", ch, None, victim, C.TO_VICT)
-        act("$n tried to steal from $N.\n\r", ch, None, victim, C.TO_NOTVICT)
+        act("$n tried to steal from you.", ch, None, victim, C.TO_VICT)
+        act("$n tried to steal from $N.", ch, None, victim, C.TO_NOTVICT)
         pick = number_range(0, 3)
         if pick == 1:
             buf = _STEAL_YELLS[1] % (ch.name, "her" if ch.sex == 2 else "his")  # format: sprintf
@@ -1184,9 +1185,8 @@ def do_brandish(ch, argument: str) -> None:
                 check_improve(ch, gsn, True, 2)
     staff.value[2] -= 1
     if staff.value[2] <= 0:
-        # sic: "Your $p" and "$n's $p" put "a burnt staff" after them (#60)
-        act("$n's $p blazes bright and is gone.", ch, staff, None, C.TO_ROOM)
-        act("Your $p blazes bright and is gone.", ch, staff, None, C.TO_CHAR)
+        act("$p blazes bright and is gone.", ch, staff, None, C.TO_ROOM)
+        act("$p blazes bright and is gone.", ch, staff, None, C.TO_CHAR)
         extract_obj(game_module.current, staff)
 
 
@@ -1239,9 +1239,8 @@ def do_zap(ch, argument: str) -> None:
             check_improve(ch, gsn, True, 2)
     wand.value[2] -= 1
     if wand.value[2] <= 0:
-        # sic: "Your $p" and "$n's $p" put "a small wand" after them (#60)
-        act("$n's $p explodes into fragments.", ch, wand, None, C.TO_ROOM)
-        act("Your $p explodes into fragments.", ch, wand, None, C.TO_CHAR)
+        act("$p explodes into fragments.", ch, wand, None, C.TO_ROOM)
+        act("$p explodes into fragments.", ch, wand, None, C.TO_CHAR)
         extract_obj(game_module.current, wand)
 
 
@@ -1423,7 +1422,7 @@ def do_buy(ch, argument: str) -> None:
     obj = get_obj_keeper(ch, keeper, arg)
     cost = get_cost(keeper, obj, True)
     if number < 1 or number > 99:
-        act("$n tells you 'Get real!", keeper, None, ch, C.TO_VICT)  # sic: no closing quote (#60)
+        act("$n tells you 'Get real!'", keeper, None, ch, C.TO_VICT)
         return
     if cost <= 0 or not can_see_obj(ch, obj):
         act("$n tells you 'I don't sell that -- try 'list''.", keeper, None, ch, C.TO_VICT)
@@ -1440,12 +1439,12 @@ def do_buy(ch, argument: str) -> None:
             else:
                 break
         if count < number:
-            act("$n tells you 'I don't have that many in stock.", keeper, None, ch, C.TO_VICT)  # sic (#60)
+            act("$n tells you 'I don't have that many in stock.'", keeper, None, ch, C.TO_VICT)
             ch.reply = keeper
             return
     if ch.silver + ch.gold * 100 < cost * number:
         if number > 1:
-            act("$n tells you 'You can't afford to buy that many.", keeper, obj, ch, C.TO_VICT)  # sic (#60)
+            act("$n tells you 'You can't afford to buy that many.'", keeper, obj, ch, C.TO_VICT)
         else:
             act("$n tells you 'You can't afford to buy $p'.", keeper, obj, ch, C.TO_VICT)
         ch.reply = keeper
@@ -1564,7 +1563,7 @@ def do_sell(ch, argument: str) -> None:
         act("$n looks uninterested in $p.", keeper, obj, ch, C.TO_VICT)
         return
     if cost > keeper.silver + 100 * keeper.gold:
-        act("$n tells you 'I'm afraid I don't have enough wealth to buy $p.", keeper, obj, ch, C.TO_VICT)  # sic (#60)
+        act("$n tells you 'I'm afraid I don't have enough wealth to buy $p.'", keeper, obj, ch, C.TO_VICT)
         return
     act("$n sells $p.", ch, obj, None, C.TO_ROOM)
     roll = number_percent()  # "haggle"
@@ -1576,8 +1575,7 @@ def do_sell(ch, argument: str) -> None:
         cost = min(cost, keeper.silver + 100 * keeper.gold)
         check_improve(ch, gsn, True, 4)
     gold = c_div(cost, 100)
-    # sic: "piece" or "pieces" goes by the whole price, not the gold (#60)
-    act("You sell $p for %d silver and %d gold piece%s." % (cost - gold * 100, gold, "" if cost == 1 else "s"),
+    act("You sell $p for %d silver and %d gold piece%s." % (cost - gold * 100, gold, "" if gold == 1 else "s"),
         ch, obj, None, C.TO_CHAR)
     ch.gold += gold
     ch.silver += cost - gold * 100
