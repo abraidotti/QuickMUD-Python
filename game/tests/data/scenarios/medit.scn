@@ -1,16 +1,21 @@
 # The mob editor (olc.c's medit and do_medit, olc_act.c's medit_*) and the mob program editor (olc_mpcode.c), with
 # Planner (security 9) in Midgaard, and Delver (security 0). The string editor's "@" is sent as "x", a backspace,
 # "@" (see redit.scn).
-# - medit with no vnum, a bad one, create's refusals (its area message says "OEdit"); edit mobile 3062 (fido)
+# - medit with no vnum, a bad one, create's refusals (its area message says "MEdit"; the C said "OEdit", #100);
+#   edit mobile 3062 (fido)
 # - every field: name, short, long, desc, level, alignment, hitroll, wealth, damtype, group (and group show), sex,
 #   act (ACT_IS_NPC stays), affect, armor (one to four values), form, parts, imm, res, vuln, material, off,
-#   size, the three dice (cut at non-digits), race (its flags added), position, spec; each refusal
-# - shop: every subcommand, before and after assign, and remove
-# - mpedit: create (and its refusals), show, list, code in the string editor, create from inside; addmprog
-#   (its phrase is one lower-cased word) and delmprog (which clears the trigger's bit); changing a program's
-#   code tells each mob using it ("Editting mob"), and a fido loaded then answers "hello" with the new code;
-#   deleting one of two speech programs clears the speech bit, so the other no longer answers "bark"
-# - mpedit list: newest first, and not the program at the area's first vnum (ENTRE is strict)
+#   size, the three dice (cut at non-digits), race (the old race's flags taken away and the new one's added; the
+#   C only added, #100), position, spec; each refusal
+# - shop: every subcommand, before and after assign, and remove; show heads the trades even when slot 0 is
+#   empty (the C printed the heading only with slot 0, #100)
+# - mpedit: create (and its refusals, in English: the C's were in Spanish, #100), show, list, code in the string
+#   editor, create from inside; addmprog (its phrase is the rest of the line, case kept, as in area files; the C
+#   took one lower-cased word, #100) and delmprog; changing a program's code tells each mob using it ("Editing
+#   mob"), and a fido loaded then answers "Hello there" with the new code, but not "hello there" (speech
+#   triggers match case); deleting one of two speech programs leaves the speech bit, so the other still answers
+#   "bark" (the C cleared it, #100)
+# - mpedit list: newest first, including the program at the area's first vnum (the C's ENTRE left it out, #100)
 # - medit create 3013; the room editor's mshow; asave changed saves Midgaard; the prompt's %o and %O
 # - Delver can't edit or create mobs or programs, and nor can a mob
 @connect b
@@ -160,7 +165,7 @@ list
 list all
 done
 edit mobile 3062
-addmprog 3050 speech Hello
+addmprog 3050 speech Hello there
 addmprog 3051 greet 100
 show
 done
@@ -171,7 +176,8 @@ say Changed.
 x@
 done
 @mob 3062 3001
-say hello
+say hello there
+say Hello there
 edit mobile 3062
 addmprog 3051 speech bark
 delmprog 2

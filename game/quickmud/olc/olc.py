@@ -314,8 +314,9 @@ def do_redit(ch, argument: str) -> None:
 
 # C: olc.c display_resets
 def display_resets(ch) -> None:
-    """The room's resets, numbered. A reset naming something that isn't there makes its line, which is then never
-    sent (the C's continue skips the send); a give or equip names the last mob loaded."""
+    """The room's resets, numbered. A reset naming something that isn't there gets an error line ("Load Mobile - Bad
+    Mob 9999"), which the C made and never sent, its continue skipping the send (#96). A give or equip names the
+    last mob loaded."""
     from quickmud.commands.move import DIR_NAME
     from quickmud.core.errors import CWouldCrash
     from quickmud.olc.bits import flag_string
@@ -332,8 +333,12 @@ def display_resets(ch) -> None:
         c = rs.command
         if c == "M":
             p = index.get_mob_index(rs.arg1)
-            to = index.get_room_index(rs.arg3) if p is not None else None
-            if p is None or to is None:
+            if p is None:
+                send_to_char(final + "Load Mobile - Bad Mob %d\n\r" % rs.arg1, ch)
+                continue
+            to = index.get_room_index(rs.arg3)
+            if to is None:
+                send_to_char(final + "Load Mobile - Bad Room %d\n\r" % rs.arg3, ch)
                 continue
             mob = p
             final += "M[%5d] %-13.13s in room             R[%5d] %2d-%2d %-15.15s\n\r" % (
@@ -343,21 +348,30 @@ def display_resets(ch) -> None:
                 final = final[:5] + "P" + final[6:]
         elif c == "O":
             p = index.get_obj_index(rs.arg1)
-            to = index.get_room_index(rs.arg3) if p is not None else None
-            if p is None or to is None:
+            if p is None:
+                send_to_char(final + "Load Object - Bad Object %d\n\r" % rs.arg1, ch)
+                continue
+            to = index.get_room_index(rs.arg3)
+            if to is None:
+                send_to_char(final + "Load Object - Bad Room %d\n\r" % rs.arg3, ch)
                 continue
             final += "O[%5d] %-13.13s in room             R[%5d]       %-15.15s\n\r" % (
                 rs.arg1, _s(p.short_descr), rs.arg3, _s(to.name))
         elif c == "P":
             p = index.get_obj_index(rs.arg1)
-            into = index.get_obj_index(rs.arg3) if p is not None else None
-            if p is None or into is None:
+            if p is None:
+                send_to_char(final + "Put Object - Bad Object %d\n\r" % rs.arg1, ch)
+                continue
+            into = index.get_obj_index(rs.arg3)
+            if into is None:
+                send_to_char(final + "Put Object - Bad To Object %d\n\r" % rs.arg3, ch)
                 continue
             final += "O[%5d] %-13.13s inside              O[%5d] %2d-%2d %-15.15s\n\r" % (
                 rs.arg1, _s(p.short_descr), rs.arg3, rs.arg2, rs.arg4, _s(into.short_descr))
         elif c in ("G", "E"):
             p = index.get_obj_index(rs.arg1)
             if p is None:
+                send_to_char(final + "Give/Equip Object - Bad Object %d\n\r" % rs.arg1, ch)
                 continue
             if mob is None:
                 final += "Give/Equip Object - No Previous Mobile\n\r"
@@ -377,6 +391,7 @@ def display_resets(ch) -> None:
         elif c == "R":
             to = index.get_room_index(rs.arg1)
             if to is None:
+                send_to_char(final + "Randomize Exits - Bad Room %d\n\r" % rs.arg1, ch)
                 continue
             final += "R[%5d] Exits are randomized in %s\n\r" % (rs.arg1, _s(to.name))
         else:
@@ -401,9 +416,9 @@ def add_reset(room, reset, index: int) -> None:
 # C: olc.c do_resets
 def do_resets(ch, argument: str) -> None:
     """resets: list the room's resets, or (with a slot number) delete one, or add a mob, object or random-exits
-    reset. A missing wear location counts as "inside" (an empty word is a prefix of every word), with object 1
-    as the container unless one is given."""
-    from quickmud.core.errors import CWouldCrash
+    reset. An object reset needs a position, and an "inside" one an object and a container that are there. #96: the
+    C took a missing position as "inside" (an empty word is a prefix of every word), with object 1 as the
+    container, added a reset for an object that isn't there, and crashed on a container that isn't."""
     from quickmud.entities.handler import is_builder
     from quickmud.olc.mem import free_reset_data, new_reset_data
 
@@ -450,10 +465,14 @@ def do_resets(ch, argument: str) -> None:
             rs.arg4 = atoi(arg5) if is_number(arg5) else 1  # "Min #"
         else:
             rs.arg1 = atoi(arg3)
+            if arg4 == "":
+                _resets_syntax(ch)
+                return
             if str_prefix(arg4, "inside"):  # "Inside another object."
                 temp = index.get_obj_index(atoi(arg5) if is_number(arg5) else 1)
-                if temp is None:
-                    raise CWouldCrash("olc.c do_resets: the container named isn't there (temp is NULL)")
+                if index.get_obj_index(atoi(arg3)) is None or temp is None:
+                    send_to_char("Vnum doesn't exist.\n\r", ch)
+                    return
                 if temp.item_type not in (C.ITEM_CONTAINER, C.ITEM_CORPSE_NPC):
                     send_to_char("Object 2 is not a container.\n\r", ch)
                     return
@@ -489,12 +508,16 @@ def do_resets(ch, argument: str) -> None:
         room.area.area_flags |= C.AREA_CHANGED
         send_to_char("Random exits reset added.\n\r", ch)
     else:
-        send_to_char("Syntax: RESET <number> OBJ <vnum> <wear_loc>\n\r", ch)
-        send_to_char("        RESET <number> OBJ <vnum> inside <vnum> [limit] [count]\n\r", ch)
-        send_to_char("        RESET <number> OBJ <vnum> room\n\r", ch)
-        send_to_char("        RESET <number> MOB <vnum> [max #x area] [max #x room]\n\r", ch)
-        send_to_char("        RESET <number> DELETE\n\r", ch)
-        send_to_char("        RESET <number> RANDOM [#x exits]\n\r", ch)
+        _resets_syntax(ch)
+
+
+def _resets_syntax(ch) -> None:
+    send_to_char("Syntax: RESET <number> OBJ <vnum> <wear_loc>\n\r", ch)
+    send_to_char("        RESET <number> OBJ <vnum> inside <vnum> [limit] [count]\n\r", ch)
+    send_to_char("        RESET <number> OBJ <vnum> room\n\r", ch)
+    send_to_char("        RESET <number> MOB <vnum> [max #x area] [max #x room]\n\r", ch)
+    send_to_char("        RESET <number> DELETE\n\r", ch)
+    send_to_char("        RESET <number> RANDOM [#x exits]\n\r", ch)
 
 
 # C: olc.c oedit
@@ -592,8 +615,8 @@ def medit(ch, argument: str) -> None:
 
 # C: olc.c do_medit
 def do_medit(ch, argument: str) -> None:
-    """medit <vnum> or medit create <vnum> (the create syntax check looks at the word "create", not the vnum, so
-    only a vnum of 0 or none gets it; its area message says "OEdit")."""
+    """medit <vnum> or medit create <vnum>. #100: the C's create syntax check looked at the word "create", not the
+    vnum (only a vnum of 0 or none got it, by way of value == 0), and its area message said "OEdit"."""
     from quickmud.entities.handler import is_builder
 
     argument, arg1 = one_argument(argument)
@@ -612,12 +635,12 @@ def do_medit(ch, argument: str) -> None:
         return
     if str_cmp(arg1, "create"):
         value = atoi(argument)
-        if arg1 == "" or value == 0:
+        if argument == "" or value == 0:
             send_to_char("Syntax:  edit mobile create [vnum]\n\r", ch)
             return
         area = act.get_vnum_area(value)
         if area is None:
-            send_to_char("OEdit:  That vnum is not assigned an area.\n\r", ch)
+            send_to_char("MEdit:  That vnum is not assigned an area.\n\r", ch)
             return
         if not is_builder(ch, area):
             send_to_char("Insufficient security to modify mobs.\n\r", ch)

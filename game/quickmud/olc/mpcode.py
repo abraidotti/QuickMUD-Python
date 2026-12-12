@@ -99,22 +99,22 @@ def do_mpedit(ch, argument: str) -> None:
             return
         area = get_vnum_area(vnum)
         if area is None:
-            send_to_char("MPEdit : VNUM no asignado a ningun area.\n\r", ch)
+            send_to_char("MPEdit : That vnum is not assigned an area.\n\r", ch)
             return
         if not is_builder(ch, area):
-            send_to_char("MPEdit : Insuficiente seguridad para editar area.\n\r", ch)
+            send_to_char("MPEdit : Insufficient security to edit area.\n\r", ch)
             return
         ch.desc.pEdit = MprogCode(index, vnum)
         ch.desc.editor = ED_MPCODE
         return
     if str_cmp(command, "create"):
         if argument == "":
-            send_to_char("Sintaxis : mpedit create [vnum]\n\r", ch)
+            send_to_char("Syntax:  mpedit create [vnum]\n\r", ch)
             return
         mpedit_create(ch, argument)
         return
-    send_to_char("Sintaxis : mpedit [vnum]\n\r", ch)
-    send_to_char("           mpedit create [vnum]\n\r", ch)
+    send_to_char("Syntax:  mpedit [vnum]\n\r", ch)
+    send_to_char("         mpedit create [vnum]\n\r", ch)
 
 
 # C: olc_mpcode.c mpedit_create
@@ -125,14 +125,14 @@ def mpedit_create(ch, argument: str) -> bool:
     index = _game().index
     value = atoi(argument)
     if argument == "" or value < 1:
-        send_to_char("Sintaxis : mpedit create [vnum]\n\r", ch)
+        send_to_char("Syntax:  mpedit create [vnum]\n\r", ch)
         return False
     area = get_vnum_area(value)
     if area is None:
-        send_to_char("MPEdit : VNUM no asignado a ningun area.\n\r", ch)
+        send_to_char("MPEdit : That vnum is not assigned an area.\n\r", ch)
         return False
     if not is_builder(ch, area):
-        send_to_char("MPEdit : Insuficiente seguridad para crear MobProgs.\n\r", ch)
+        send_to_char("MPEdit : Insufficient security to create MobProgs.\n\r", ch)
         return False
     if index.get_mprog_index(value) is not None:
         send_to_char("MPEdit: Code vnum already exists.\n\r", ch)
@@ -166,8 +166,8 @@ def mpedit_code(ch, argument: str) -> bool:
 
 # C: olc_mpcode.c mpedit_list
 def mpedit_list(ch, argument: str) -> bool:
-    """The programs, newest first: all of them, or those strictly inside this area's vnums (ENTRE leaves out its
-    first and last vnum). * marks the ones the builder may edit, ? those in no area."""
+    """The programs, newest first: all of them, or those in this area's vnums (#100: the C's ENTRE left out the
+    area's first and last vnum). * marks the ones the builder may edit, ? those in no area."""
     from quickmud.entities.handler import is_builder
     from quickmud.olc.act import get_vnum_area
 
@@ -176,7 +176,7 @@ def mpedit_list(ch, argument: str) -> bool:
     area = ch.in_room.area
     out, count = [], 1
     for vnum in reversed(list(index.mprog_code)):
-        if every or area.min_vnum < vnum < area.max_vnum:
+        if every or area.min_vnum <= vnum <= area.max_vnum:
             ad = get_vnum_area(vnum)
             mark = "?" if ad is None else "*" if is_builder(ch, ad) else " "
             out.append("[%3d] (%s) %5d\n\r" % (count, mark, vnum))

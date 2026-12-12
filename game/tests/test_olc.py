@@ -101,21 +101,22 @@ class StringEditor(unittest.TestCase):
     def test_format_string(self):
         from quickmud.olc.strings import format_string
 
-        self.assertEqual(format_string("hello.  there\n\r"), "Hello.  There \n\r")  # the trailing space stays
+        self.assertEqual(format_string("hello.  there\n\r"), "Hello.  There\n\r")  # no trailing space (#96)
         self.assertEqual(format_string('a (b.) c "d." e'), 'A (b.)  C "d."  E\n\r')
         self.assertEqual(format_string("x... y"), "X...  Y\n\r")
         wrapped = format_string("word " * 30)
         self.assertTrue(all(len(line) <= 77 for line in wrapped.split("\n\r")))
         with log.capture() as lines:
-            self.assertEqual(format_string("a" * 80)[:78], "A" + "a" * 74 + "-\n\r")  # a character is lost
+            self.assertEqual(format_string("a" * 80), "A" + "a" * 74 + "-\n\r" + "a" * 5 + "\n\r")  # none lost (#96)
         self.assertIn("No spaces", "".join(lines))
 
-    def test_format_string_reads_before_its_buffer(self):
+    def test_format_string_at_the_start_of_its_buffer(self):
         from quickmud.olc.strings import format_string
 
-        for text in ("", " leading", "\nx", ". x"):
-            with self.subTest(text=text), self.assertRaises(CWouldCrash):
-                format_string(text)
+        # The C read before its buffer for these (#96); now the start of the text is taken as a space.
+        for text, out in (("", ""), (" leading", "Leading\n\r"), ("\nx", "X\n\r"), (". x", ".  X\n\r")):
+            with self.subTest(text=text):
+                self.assertEqual(format_string(text), out)
 
     def test_lines(self):
         from quickmud.olc.strings import first_arg, merc_getline, numlines, string_lineadd, string_linedel
@@ -176,25 +177,31 @@ class RoomEditor(unittest.TestCase):
         add_reset(room, e, -3)  # negative: last
         self.assertEqual([r.command for r in room.resets], ["B", "D", "A", "C", "E"])
 
-    def test_an_exit_to_nowhere_crashes(self):
+    def test_an_exit_to_nowhere(self):
         from quickmud.olc.act import change_exit
         from quickmud.olc.mem import new_exit
 
-        self.room.exit[1] = new_exit()  # to_room None
-        for line in ("door", "delete"):
-            with self.subTest(line), self.assertRaises(CWouldCrash):
-                change_exit(self.ch, line, 1)
+        self.room.exit[1] = new_exit()  # to_room None: the C crashed on its far side (#96)
+        self.ch.desc.outbuf = ""
+        self.assertTrue(change_exit(self.ch, "door", 1))
+        self.assertEqual((self.ch.desc.outbuf, self.room.exit[1].rs_flags), ("Exit flag toggled.\n\r", C.EX_ISDOOR))
+        self.ch.desc.outbuf = ""
+        self.assertTrue(change_exit(self.ch, "delete", 1))
+        self.assertEqual((self.ch.desc.outbuf, self.room.exit[1]), ("Exit unlinked.\n\r", None))
 
-    def test_removing_no_shop_crashes(self):
+    def test_removing_no_shop_and_a_negative_slot(self):
         from quickmud.olc.act import medit_shop
 
         self.ch.desc.pEdit = next(iter(self.game.index.mobs.values()))
         self.ch.desc.pEdit.shop = None
-        with self.assertRaises(CWouldCrash):
-            medit_shop(self.ch, "remove")
+        self.ch.desc.outbuf = ""
+        self.assertFalse(medit_shop(self.ch, "remove"))  # the C crashed (#100)
+        self.assertEqual(self.ch.desc.outbuf, "That mobile has no shop.\n\r")
         medit_shop(self.ch, "assign")
-        with self.assertRaises(CWouldCrash):
-            medit_shop(self.ch, "type -1 food")  # before the array in the C, not its last slot
+        self.ch.desc.outbuf = ""
+        self.assertFalse(medit_shop(self.ch, "type -1 food"))  # the C wrote before the array (#100)
+        self.assertEqual(self.ch.desc.outbuf, "Syntax:  shop type [#x0-4] [item type]\n\r")
+        self.assertEqual(list(self.ch.desc.pEdit.shop.buy_type), [0] * C.MAX_TRADE)
 
     def test_dice_are_cut_at_non_digits(self):
         from quickmud.olc.act import _dice_parts
@@ -203,12 +210,55 @@ class RoomEditor(unittest.TestCase):
         self.assertEqual(_dice_parts("3 d 4 + 5x9"), ("3", "4", "5"))
         self.assertEqual(_dice_parts("d6"), ("", "6", ""))
 
-    def test_resets_inside_nothing_crashes(self):
+    def test_resets_inside_nothing(self):
         from quickmud.olc.olc import do_resets
 
         self.room.area.security = 0
-        with self.assertRaises(CWouldCrash):
-            do_resets(self.ch, "1 obj 1 inside 99999")
+        obj = next(iter(self.game.index.objs))
+        before = list(self.room.resets)
+        for line in ("1 obj %d inside 99999" % obj, "1 obj 99999 inside %d" % obj):  # the C crashed on the first (#96)
+            with self.subTest(line):
+                self.ch.desc.outbuf = ""
+                do_resets(self.ch, line)
+                self.assertEqual(self.ch.desc.outbuf, "Vnum doesn't exist.\n\r")
+                self.assertEqual(self.room.resets, before)
+
+    def test_a_bad_reset_is_listed(self):
+        from quickmud.olc.olc import display_resets
+
+        self.room.resets = [Reset("O", 99999, 0, self.room.vnum, 0)]
+        self.ch.desc.outbuf = ""
+        display_resets(self.ch)
+        self.assertIn("[ 1] Load Object - Bad Object 99999\n\r", self.ch.desc.outbuf)  # the C never sent it (#96)
+
+    def test_oreset_onto_a_mob(self):
+        from quickmud.entities.create import create_mobile, create_object
+        from quickmud.entities.handler import char_to_room, get_eq_char, obj_to_char
+        from quickmud.olc.act import redit_oreset
+
+        index = self.game.index
+        guard = create_mobile(self.game, index.mobs[30000])
+        guard.alignment = 0  # or the holy sword zaps him
+        char_to_room(guard, self.room)
+        obj_to_char(create_object(self.game, index.objs[30012], 0), guard)  # carried, not worn
+        self.room.resets = []
+        for line, vnum, command in (("30012 guard none", 30012, "G"), ("30011 guard wield", 30011, "E")):
+            with self.subTest(line):
+                count = index.objs[vnum].count
+                self.assertTrue(redit_oreset(self.ch, line))
+                self.assertEqual(index.objs[vnum].count, count + 1)  # the C made two (#96)
+                rs = self.room.resets[-1]
+                self.assertEqual((rs.command, rs.arg1, rs.arg2), (command, vnum, -1))  # no limit (#134 decision 4)
+        self.assertEqual(sorted(o.index.vnum for o in guard.carrying), [30011, 30012, 30012])
+        self.assertEqual(get_eq_char(guard, C.WEAR_WIELD).index.vnum, 30011)
+
+    def test_oreset_onto_a_player(self):
+        from quickmud.olc.act import redit_oreset
+
+        self.room.resets = []
+        self.ch.desc.outbuf = ""
+        self.assertFalse(redit_oreset(self.ch, "30012 tester none"))  # the C crashed (#96)
+        self.assertEqual((self.ch.desc.outbuf, self.room.resets), ("REdit:  That's not a mobile.\n\r", []))
 
 
 class StringSpaceAndOdds(unittest.TestCase):

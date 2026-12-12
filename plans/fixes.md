@@ -23,7 +23,7 @@ Each PR saves again the goldens it changes (`port scenarios --save --only NAME`)
 - [x] **5. Add-ons, small** (about 25 items)
 - [x] **6. Mob programs**
 - [x] **7a. OLC: saving, the area and help editors**, and #133 (decisions in #134)
-- [ ] **7b. OLC: the room, string, object and mob editors** (decisions in #134)
+- [x] **7b. OLC: the room, string, object and mob editors** (decisions in #134)
 
 ### 1. Stock: player commands and messages
 

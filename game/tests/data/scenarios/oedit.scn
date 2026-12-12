@@ -3,15 +3,17 @@
 # "@" (see redit.scn).
 # - oedit with no vnum, a bad one, create's refusals; edit object 3011 (bread); show, commands, version
 # - name, short (lower-cased first letter), long (upper-cased), weight, cost, level, material, condition, extra,
-#   wear and type, with their refusals
-# - addaffect and addapply with each refusal (addapply checks the bits before the modifier, and "object" names
-#   its bits from the apply locations), then delaffect by number
+#   wear and type, with their refusals (condition needs a number: the C took "abc" as 0, #98)
+# - addaffect and addapply with each refusal (addapply checks the bits before the modifier); addapply refuses
+#   "object" and "weapon", whose bits the C saved without bits or as a line the loader rejects (#98); then
+#   delaffect by number
 # - extra descriptions: add, edit, format, delete, and keywords not found
 # - v0-v4 on food (a value it doesn't have shows its help), then a new object (3007) through every item type:
-#   light, wand, staff, portal, furniture, scroll, potion, pill, armor, weapon, container (key refusals), drink,
-#   fountain, money, and trash (no values at all)
-# - asave changed saves Midgaard; the room editor's oshow; after a save, creating an object, and setting a
-#   value on trash (which has none), each mark the area changed again
+#   light, wand, staff, portal, furniture, scroll, potion, pill, armor, weapon, container (key refusals), drink
+#   (a liquid by prefix; one not found is refused, where the C set water, #98), fountain, money, and trash (no
+#   values at all); a spell not set shows "none" (the C showed "reserved", #98)
+# - asave changed saves Midgaard; the room editor's oshow; after a save, creating an object marks the area
+#   changed again, and setting a value on trash (which has none) doesn't (the C marked it, #98)
 # - Delver can't edit or create
 @connect b
 Planner
@@ -46,6 +48,7 @@ level 3
 material
 material grain
 condition
+condition abc
 condition 101
 condition 100
 condition 50
@@ -174,7 +177,7 @@ v4 100
 type drink
 v0 10
 v1 5
-v2 wine
+v2 red
 v2 bogus
 v3 x
 v4 x

@@ -85,15 +85,17 @@ def string_append(ch, target) -> None:
 
 # C: string.c string_add
 def string_add(ch, argument: str) -> None:
-    """A line typed in the string editor: a dot command, the end (@; a ~ was already made a - by smash_tilde, so it
-    never ends it), or one more line of text. Ending a mob program's code gives it to every mob whose programs use
-    that vnum (they hold a copy of the code, as the C's share its pointer)."""
+    """A line typed in the string editor: a dot command, the end (~ or @, as the banner says: the C looked for the ~
+    after smash_tilde had made it a -, so it never ended the editor: #96), or one more line of text. Ending a mob
+    program's code gives it to every mob whose programs use that vnum (they hold a copy of the code, as the C's
+    share its pointer)."""
     from quickmud.commands.interp import one_argument
     from quickmud.core.strings import atoi, smash_tilde, str_cmp
     from quickmud.net.output import send_to_char
     from quickmud.olc import ED_MPCODE
 
     d = ch.desc
+    ends = argument[:1] in ("~", "@")  # before smash_tilde, which makes a ~ a - (#134 decision 5)
     argument = smash_tilde(argument)  # "Thanks to James Seng"
     if argument[:1] == ".":
         argument, arg1 = one_argument(argument)
@@ -141,7 +143,7 @@ def string_add(ch, argument: str) -> None:
         else:
             send_to_char("SEdit:  Invalid dot command.\n\r", ch)
         return
-    if argument[:1] in ("~", "@"):
+    if ends:
         if d.editor == ED_MPCODE:  # "for the mobprogs"
             from quickmud.olc.save import _hash_order
 
@@ -150,7 +152,7 @@ def string_add(ch, argument: str) -> None:
                 for mob in _hash_order(_game().index.mobs.values()):
                     for prog in mob.mprogs:
                         if prog.vnum == mpc.vnum:
-                            send_to_char("Editting mob %d.\n\r" % mob.vnum, ch)
+                            send_to_char("Editing mob %d.\n\r" % mob.vnum, ch)  # "Editting" (#100)
                             prog.code = mpc.code
         d.pString = None
         return
@@ -165,15 +167,15 @@ def string_add(ch, argument: str) -> None:
 
 
 class _Buf:
-    """format_string's first buffer: the C reads back from i - 1, i - 2 and i - 3, and before the start of the
-    buffer (undefined) when there are fewer characters than that."""
+    """format_string's first buffer, read back from i - 1, i - 2 and i - 3. Before its start it reads as spaces, so
+    leading spaces and line ends are dropped; the C read before the buffer there (#96)."""
 
     def __init__(self):
         self.c: list[str] = []
 
     def at(self, k: int) -> str:
         if k < 0:
-            raise CWouldCrash("string.c format_string: reads before the start of its buffer")
+            return " "
         return self.c[k] if k < len(self.c) else "\0"
 
     def put(self, k: int, ch: str) -> None:
@@ -262,12 +264,9 @@ def format_string(oldstring: str) -> str:
         else:
             bug("No spaces", 0)
             out += rdesc[:75] + "-\n\r"
-            rdesc = rdesc[76:]  # the character at 75 is lost
-    # The C's loop to trim trailing blanks starts on the terminator, so it trims nothing.
-    out += rdesc
-    if len(out) < 2:
-        raise CWouldCrash("string.c format_string: a result under two characters is read before its start")
-    if out[-2] != "\n":
+            rdesc = rdesc[75:]  # the C skipped the character at 75 (#96)
+    out += rdesc.rstrip(" \n\r")  # trailing blanks: the C's loop started on the terminator, and trimmed none (#96)
+    if out and (len(out) < 2 or out[-2] != "\n"):  # the C read before the start of a result under two (#96)
         out += "\n\r"
     return _fits(out, "format_string")
 
